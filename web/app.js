@@ -10,6 +10,8 @@ const COL = {
   Testing: C.Color.fromCssColorString('#facc15'),
   Offline: C.Color.fromCssColorString('#6b7280'),
   pick: C.Color.fromCssColorString('#ffffff'),
+  rx: C.Color.fromCssColorString('#c084fc'),
+  rxHf: C.Color.fromCssColorString('#7c6f9c'),
 };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,6 +35,8 @@ viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(19, 45, 2.2e7) });
 // turned the camera position into NaN and stopped rendering.
 const satPoints = scene.primitives.add(new C.PointPrimitiveCollection({ blendOption: C.BlendOption.TRANSLUCENT }));
 const stationPoints = scene.primitives.add(new C.PointPrimitiveCollection({ blendOption: C.BlendOption.TRANSLUCENT }));
+const receiverPoints = scene.primitives.add(new C.PointPrimitiveCollection({ blendOption: C.BlendOption.TRANSLUCENT }));
+let receivers = []; // public internet receivers (WebSDR, OpenWebRX, KiwiSDR), an extra way to listen
 const overlay = viewer.entities; // orbit line, footprint, links for the current selection
 
 let sats = [], stations = [], recent = [], selected = null;
@@ -237,11 +241,12 @@ function showPasses(st) {
   }, 30);
 }
 
-function nearestStations(lat, lng, n = 5) {
+function nearest(list, lat, lng, n = 5) {
   const rad = Math.PI / 180;
   const dist = (g) => 6371 * Math.acos(Math.min(1, Math.sin(lat * rad) * Math.sin(g.lat * rad) + Math.cos(lat * rad) * Math.cos(g.lat * rad) * Math.cos((g.lng - lng) * rad)));
-  return stations.filter((g) => g.status !== 'Offline').map((g) => ({ g, km: dist(g) })).sort((a, b) => a.km - b.km).slice(0, n);
+  return list.map((g) => ({ g, km: dist(g) })).sort((a, b) => a.km - b.km).slice(0, n);
 }
+const nearestStations = (lat, lng) => nearest(stations.filter((g) => g.status !== 'Offline'), lat, lng);
 
 function renderStation(st, liveOnly) {
   const up = overhead(st);
@@ -251,10 +256,17 @@ function renderStation(st, liveOnly) {
       `<tr><td><span class="link" data-sat="${esc(o.s.id)}">${esc(o.s.name)}</span></td><td>${o.el.toFixed(0)}°</td>
        <td>${o.hearable.slice(0, 3).map((t) => `${esc(t.mode || '?')} ${mhz(t.dl)}`).join('<br>')}</td></tr>`).join('') + '</table>' : '');
   if (liveOnly) { const el = $('live'); if (el) el.innerHTML = liveHtml; return; }
-  const head = st.place
+  const head = st.web
+    ? `<h2>${esc(st.name)}</h2><div class="sub">Public internet receiver · ${st.lat.toFixed(2)}°, ${st.lng.toFixed(2)}° · run by its owner, not by SatNOGS</div>
+       <h3>Listen live</h3><table>${st.rx.map((r) => `<tr><td><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.label || r.url)}</a></td>
+         <td>${esc(r.type)}${r.type === 'KiwiSDR' ? '<br><small>shortwave only</small>' : r.vu ? '<br><small>mentions VHF/UHF</small>' : ''}</td></tr>`).join('')}</table>
+       <div class="sub">Opens the owner's own page; you tune it yourself. The directory does not list frequency coverage, so the lists below assume ${st.hf ? 'shortwave (0–30 MHz)' : 'the 2 m and 70 cm satellite bands'}.</div>`
+    : st.place
     ? `<h2>From here</h2><div class="sub">${st.lat.toFixed(2)}°, ${st.lng.toFixed(2)}° · any antenna, horizon ${st.horizon}°</div>
        <h3>Nearest active stations</h3><table>${nearestStations(st.lat, st.lng).map((o) =>
-         `<tr><td><span class="link" data-st="${o.g.id}">${esc(o.g.name)}</span></td><td>${Math.round(o.km).toLocaleString()} km</td><td>${o.g.status}</td></tr>`).join('')}</table>`
+         `<tr><td><span class="link" data-st="${o.g.id}">${esc(o.g.name)}</span></td><td>${Math.round(o.km).toLocaleString()} km</td><td>${o.g.status}</td></tr>`).join('')}</table>
+       ${receivers.length ? `<h3>Nearest public web receivers</h3><table>${nearest(receivers.filter((r) => !r.hf), st.lat, st.lng).map((o) =>
+         `<tr><td><span class="link" data-rx="${o.g.id}">${esc(o.g.name)}</span></td><td>${Math.round(o.km).toLocaleString()} km</td><td>${o.g.rx.some((r) => r.vu) ? 'VHF/UHF' : ''}</td></tr>`).join('')}</table>` : ''}`
     : `<h2>${esc(st.name)}</h2>
     <div class="sub">Station #${st.id} · ${esc(st.qth || '')} · ${st.lat.toFixed(2)}°, ${st.lng.toFixed(2)}° · ${st.alt} m</div>
     <div><span class="tag"><span class="dot" style="background:${COL[st.status].toCssColorString()}"></span>${st.status}</span>
@@ -264,7 +276,7 @@ function renderStation(st, liveOnly) {
     <h3>${st.place ? 'Receivable right now' : 'What it could hear right now'}</h3><div id="live">${liveHtml}</div>
     <h3>Passes in the next 2 hours</h3><div id="passes" class="sub">Computing…</div>
     ${st.desc ? `<h3>Owner's description</h3><div class="sub">${esc(st.desc)}</div>` : ''}
-    ${st.place ? '' : `<h3>Links</h3><a href="https://network.satnogs.org/stations/${st.id}/" target="_blank" rel="noopener">SatNOGS station page</a>`}`;
+    ${st.place || st.web ? '' : `<h3>Links</h3><a href="https://network.satnogs.org/stations/${st.id}/" target="_blank" rel="noopener">SatNOGS station page</a>`}`;
   $('info').style.display = 'block';
   showPasses(st);
 }
@@ -299,7 +311,7 @@ function select(kind, item, fly) {
   if (item.point) { item.point.show = true; item.point.pixelSize = 11; item.point.outlineColor = COL.pick; item.point.outlineWidth = 2; }
   if (kind === 'sat') renderSat(item); else renderStation(item);
   history.replaceState(null, '', kind === 'sat' ? (item.norad ? '#sat=' + item.norad : location.pathname)
-    : kind === 'place' ? `#at=${item.lat.toFixed(3)},${item.lng.toFixed(3)}` : '#station=' + item.id);
+    : kind === 'place' ? `#at=${item.lat.toFixed(3)},${item.lng.toFixed(3)}` : kind === 'rx' ? location.pathname : '#station=' + item.id);
   drawSelection();
   if (fly && item.point && item.point.position) {
     const c = C.Cartographic.fromCartesian(item.point.position);
@@ -359,15 +371,17 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction((e) => {
 
 $('close').onclick = () => select(null, null);
 $('body').addEventListener('click', (e) => {
-  const t = e.target.closest('[data-sat],[data-st]');
+  const t = e.target.closest('[data-sat],[data-st],[data-rx]');
   if (!t) return;
-  if (t.dataset.sat) select('sat', sats.find((s) => s.id === t.dataset.sat), true);
+  if (t.dataset.rx) select('rx', receivers.find((r) => r.id === t.dataset.rx), true);
+  else if (t.dataset.sat) select('sat', sats.find((s) => s.id === t.dataset.sat), true);
   else select('station', stations.find((g) => String(g.id) === t.dataset.st), true);
 });
 $('base').onchange = (e) => setBase(e.target.value);
 $('shade').onchange = (e) => { scene.globe.enableLighting = e.target.checked; };
 $('cover').onchange = (e) => setCoverage(e.target.checked);
 $('recent').onclick = renderRecent;
+$('websdr').onchange = (e) => { receiverPoints.show = e.target.checked; };
 
 $('q').addEventListener('input', () => {
   const q = $('q').value.trim().toLowerCase();
@@ -429,6 +443,19 @@ fetch('data/snapshot.json').then((r) => { if (!r.ok) throw new Error('snapshot '
   applyFilter();
   setInterval(() => { updateSatellites(); refreshSelection(); }, 1000);
   setBase('s2');
+  fetch('data/receivers.json').then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d) return;
+    const VU = [{ f0: 130e6, f1: 150e6 }, { f0: 400e6, f1: 470e6 }], HF = [{ f0: 0, f1: 30e6 }];
+    receivers = d.sites.map((x, i) => {
+      const hf = x.rx.every((r) => r.type === 'KiwiSDR');
+      const item = { web: true, hf, id: 'rx' + i, name: x.name || 'Web receiver', lat: x.lat, lng: x.lng, alt: 0, horizon: 10, ant: hf ? HF : VU, status: 'Receiver', rx: x.rx };
+      item.point = receiverPoints.add({ position: C.Cartesian3.fromDegrees(x.lng, x.lat), pixelSize: hf ? 3 : 5, color: hf ? COL.rxHf : COL.rx, id: { kind: 'rx', item } });
+      return item;
+    });
+    window.aoslos.receivers = receivers;
+    $('rxcredit').textContent = ' · receivers: receiverbook.de';
+    $('counts').textContent += ` · ${receivers.filter((r) => !r.hf).length} public web receivers (+${receivers.filter((r) => r.hf).length} shortwave)`;
+  }).catch(() => {});
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
   window.aoslos = { sats, stations, recent, select, overhead, stationsSeeing, passes }; // for the console and tests

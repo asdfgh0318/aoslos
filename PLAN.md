@@ -110,6 +110,11 @@ What it can do for us:
 
 Limits: a Meshtastic radio on 868 MHz cannot hear 400-436 MHz satellites, and satellite LoRa uses different settings, so the mesh is the backhaul, not the receiver. First step when we get there: one gateway (a Meshtastic node on USB next to a station computer) and a small bridge script, tested with Adam's own station.
 
+### Requests from the end of the session (22 Dec), not researched yet
+
+- **Public web receivers (WebSDR, OpenWebRX, KiwiSDR) as part of the network.** Started: `ingest/receivers.py` builds the list from receiverbook.de (1,215 sites: 440 OpenWebRX, 103 WebSDR, 691 KiwiSDR; 94 sites mention VHF/UHF), and the page has a layer with a panel per receiver (links to listen live, satellites overhead, passes) and "nearest public web receivers" for a clicked point. The automated test of this layer had not finished when the session ended: run it before relying on it. The directory states no terms of reuse, so the list is not in git; ask its operator before a public launch. The directory does not list frequency coverage, so the panel assumes the 2 m and 70 cm bands.
+- **Shadowcut modules: tracking the shadow fleet and vessels that disappear from AIS.** Adam asked to add these. Not looked at yet: find the Shadowcut code (Adam's project?), see what it needs (AIS feeds, Sentinel-1 detections as in `gnss-spoof-check`), and note that aisstream.io was reported to shut down on 31 Dec 2026 (research 06), so an AIS source has to be chosen first.
+
 Also to do: tests in the repo (the browser test lives only in a scratch folder), a web worker for propagation, pin the CDN libraries or vendor them, write to Libre Space and to the overwatch author before any public launch.
 
 ## Workflow for the next session

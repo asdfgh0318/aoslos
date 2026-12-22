@@ -62,6 +62,7 @@
     <button id="recent" type="button">Recently heard</button>
   </div>
   <label class="chk"><input id="offline" type="checkbox"> Show offline stations</label>
+  <label class="chk"><input id="websdr" type="checkbox" checked> Public web receivers (WebSDR, OpenWebRX, KiwiSDR)</label>
   <label class="chk"><input id="cover" type="checkbox"> Station coverage for a 550 km orbit</label>
   <label class="chk"><input id="shade" type="checkbox" checked> Day and night shading</label>
   <p style="margin:8px 0 0">Click anywhere on the Earth to see what can be heard from there.</p>
@@ -69,7 +70,8 @@
     <span class="dot" style="background:#5ec8ff"></span>satellite with an active transmitter<br>
     <span class="dot" style="background:#56677a"></span>satellite, no active transmitter<br>
     <span class="dot" style="background:#4ade80"></span>station online
-    <span class="dot" style="background:#facc15;margin-left:10px"></span>testing
+    <span class="dot" style="background:#facc15;margin-left:10px"></span>testing<br>
+    <span class="dot" style="background:#c084fc"></span>public web receiver, listen live in a browser
   </div>
 </div>
 
@@ -77,7 +79,7 @@
 
 <div id="foot" class="box">Data: <a href="https://db.satnogs.org" target="_blank" rel="noopener">SatNOGS DB</a> and
   <a href="https://network.satnogs.org" target="_blank" rel="noopener">SatNOGS Network</a>, CC BY-SA 4.0, Libre Space Foundation ·
-  snapshot <span id="gen">–</span> · map: <span id="basecredit">–</span></div>
+  snapshot <span id="gen">–</span> · map: <span id="basecredit">–</span><span id="rxcredit"></span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.124/Build/Cesium/Cesium.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
