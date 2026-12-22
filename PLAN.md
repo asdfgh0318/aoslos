@@ -44,7 +44,20 @@ What the research allows:
 - Signals in direct range of a station that do not go through a satellite are not in SatNOGS at all. That is the node agent again.
 - Law and privacy (report 05): amateur-service traffic is the safe scope. No callsign-to-name lookups, no distress-beacon identities or positions, short retention, a takedown route. Voice transcription of amateur contacts had no legal opinion; treat as open.
 
-Pipeline to build (server side, Python):
+**Requirement (Adam, 22 Dec): listening to everyone who uses the available repeaters must be live.** The SatNOGS route above is minutes late, so it is the archive and fallback, not the answer. Live needs a stream that exists while the pass is happening:
+
+| Live source | What it gives | State |
+|---|---|---|
+| QO-100 (Es'hail-2) narrowband transponder through the public BATC WebSDR at Goonhilly | a geostationary amateur transponder, on the air all day over Europe, Africa and western Asia; no pass to wait for | exists today (research 05); check the WebSDR's terms for automated listening before building on it |
+| Public OpenWebRX / WebSDR receivers that cover 145 and 435 MHz (about 550 sites listed) | live audio from a receiver under the satellite during a pass | exists, but each is tuned by its visitors; no API or terms found, so first step is a "listen live" link to the nearest receiver with the frequency filled in |
+| Our own node agent on consenting stations | the real solution: tune to the repeater downlink with Doppler correction when a pass starts, stream Opus audio to our server | to build; must yield to scheduled SatNOGS observations |
+| Adam's station | first test node for the agent | not permanent yet |
+
+Live pipeline: pass predictor says which repeater is over which live receiver now -> audio stream (Opus) -> browser plays it -> the same stream goes through streaming speech-to-text and the Morse decoder in chunks of a few seconds -> text, callsigns and call-for-help flags appear on the globe with a delay of seconds. So the speech model must also be judged on streaming use on a CPU, not only on accuracy.
+
+Order: (1) QO-100 live with transcription, because it needs no pass and no node; (2) live links to public receivers per pass; (3) node agent on one station, then opt-in for others. Scope stays the amateur service.
+
+Pipeline to build for the archive route (server side, Python):
 
 1. `comms/find.py`: list voice and Morse transmitters from the snapshot (modes FM, FMN, SSB/USB/LSB, CW; type Transponder or Transceiver for voice), then poll good observations for those satellites with the token. Cache; never re-fetch an observation.
 2. `comms/fetch.py`: download each observation's audio once into `data/audio/` (not in git).
