@@ -56,6 +56,19 @@ Known risks: satellite FM audio is noisy with several people talking at once, so
 | 7 | Meshtastic | text-only alerts and heartbeats | after 6 |
 | 8 | Radiosondes (SondeHub), APRS | extra open layers | nothing new |
 
+### Meshtastic for the ground segment (module 7, detail)
+
+Research (report 02): no SatNOGS station is linked to Meshtastic today, and nobody runs a working Meshtastic-to-satellite relay; this would be new work. Meshtastic carries short text at hundreds of bits per second with a 10% airtime limit in the EU bands, so no audio, images or raw signal.
+
+What it can do for us:
+
+1. **Results out of an off-grid station.** A station with no internet decodes a pass locally and sends the short result (callsign, decoded Morse, a telemetry line, "heard ISS at 14:02") over the mesh to a node that has internet, which posts it to Aoslos.
+2. **Alerts into the mesh.** "ISS repeater pass in 10 minutes", "voice heard on SO-50", pushed to local Meshtastic users through a gateway node or the public MQTT broker.
+3. **Station health.** Heartbeat and status from remote stations.
+4. **A map layer** of Meshtastic nodes next to ground stations (the public MQTT feed exists; no documented map API was found).
+
+Limits: a Meshtastic radio on 868 MHz cannot hear 400-436 MHz satellites, and satellite LoRa uses different settings, so the mesh is the backhaul, not the receiver. First step when we get there: one gateway (a Meshtastic node on USB next to a station computer) and a small bridge script, tested with Adam's own station.
+
 Also to do: tests in the repo (the browser test lives only in a scratch folder), a web worker for propagation, pin the CDN libraries or vendor them, write to Libre Space and to the overwatch author before any public launch.
 
 ## Workflow for the next session
