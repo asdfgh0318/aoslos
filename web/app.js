@@ -24,12 +24,16 @@ const viewer = new C.Viewer('globe', {
   selectionIndicator: false, requestRenderMode: false,
 });
 const scene = viewer.scene;
+window.__viewer = viewer;
 scene.globe.enableLighting = true;
 scene.skyAtmosphere.show = true;
 viewer.camera.setView({ destination: C.Cartesian3.fromDegrees(19, 45, 2.2e7) });
 
-const satPoints = scene.primitives.add(new C.PointPrimitiveCollection());
-const stationPoints = scene.primitives.add(new C.PointPrimitiveCollection());
+// Points are drawn in the translucent pass so they are left out of the depth pick that
+// mouse-wheel zoom uses; with opaque points, zooming with a satellite under the cursor
+// turned the camera position into NaN and stopped rendering.
+const satPoints = scene.primitives.add(new C.PointPrimitiveCollection({ blendOption: C.BlendOption.TRANSLUCENT }));
+const stationPoints = scene.primitives.add(new C.PointPrimitiveCollection({ blendOption: C.BlendOption.TRANSLUCENT }));
 const overlay = viewer.entities; // orbit line, footprint, links for the current selection
 
 let sats = [], stations = [], selected = null;
@@ -49,7 +53,7 @@ function updateSatellites() {
   for (const s of sats) {
     if (!s.rec) continue;
     const p = ecfOf(s, now, gmst);
-    if (!p) { s.point.show = false; continue; }
+    if (!p) { s.ecf = null; s.point.show = false; continue; }
     s.ecf = p;
     s.point.position = new C.Cartesian3(p.x * 1000, p.y * 1000, p.z * 1000);
   }
@@ -96,7 +100,7 @@ function applyFilter() {
   let shown = 0;
   for (const s of sats) {
     if (!s.point) continue;
-    s.point.show = matches(s);
+    s.point.show = !!s.ecf && matches(s); // never show a satellite whose orbit could not be computed
     if (s.point.show) shown++;
   }
   for (const st of stations) st.point.show = filter.offline || st.status !== 'Offline';
@@ -174,7 +178,7 @@ function renderSat(s) {
     <div>${s.cc ? `<span class="tag">${esc(s.cc)}</span>` : ''}${s.op ? `<span class="tag">${esc(s.op)}</span>` : ''}
       ${s.launched ? `<span class="tag">launched ${s.launched}</span>` : ''}
       <span class="tag">${s.decoder ? 'telemetry decoder available' : 'no telemetry decoder'}</span></div>
-    <h3>Now</h3><div id="live">${s.rec ? '' : 'No orbit data in SatNOGS DB, so it is not drawn on the globe.'}</div>
+    <h3>Now</h3><div id="live">${s.rec ? '' : s.far ? 'More than 100,000 km from Earth, so it is not drawn on the globe.' : 'No orbit data in SatNOGS DB, so it is not drawn on the globe.'}</div>
     <h3>What it transmits (${active} active of ${s.tx.length})</h3>${txTable(s.tx)}
     <h3>Links</h3><a href="https://db.satnogs.org/satellite/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">SatNOGS DB entry</a>
     ${s.norad ? ` · <a href="https://network.satnogs.org/observations/?norad=${s.norad}" target="_blank" rel="noopener">recent observations</a>` : ''}
@@ -290,7 +294,14 @@ fetch('data/snapshot.json').then((r) => { if (!r.ok) throw new Error('snapshot '
     });
   }
   fillSelect('svc', svc); fillSelect('mode', mode);
-  updateSatellites(); applyFilter();
+  updateSatellites();
+  // Objects beyond 100,000 km (two in the catalogue) make Cesium's depth partitioning fail when
+  // the camera is close to the ground, so they stay in the catalogue but are not drawn.
+  for (const s of sats) {
+    if (!s.ecf || Math.hypot(s.ecf.x, s.ecf.y, s.ecf.z) < 1e5) continue;
+    satPoints.remove(s.point); s.point = null; s.rec = null; s.ecf = null; s.far = true;
+  }
+  applyFilter();
   setInterval(() => { updateSatellites(); refreshSelection(); }, 1000);
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
