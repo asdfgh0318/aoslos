@@ -187,6 +187,7 @@ function renderSat(s) {
     ${s.norad ? ` · <a href="https://network.satnogs.org/observations/?norad=${s.norad}" target="_blank" rel="noopener">recent observations</a>` : ''}
     ${s.web ? ` · <a href="${esc(s.web)}" target="_blank" rel="noopener">website</a>` : ''}`;
   $('info').style.display = 'block';
+  runPanelHooks('sat', s);
   updateSatLive(s);
 }
 
@@ -278,6 +279,7 @@ function renderStation(st, liveOnly) {
     ${st.desc ? `<h3>Owner's description</h3><div class="sub">${esc(st.desc)}</div>` : ''}
     ${st.place || st.web ? '' : `<h3>Links</h3><a href="https://network.satnogs.org/stations/${st.id}/" target="_blank" rel="noopener">SatNOGS station page</a>`}`;
   $('info').style.display = 'block';
+  runPanelHooks(st.web ? 'rx' : st.place ? 'place' : 'station', st);
   showPasses(st);
 }
 
@@ -407,6 +409,47 @@ function openFromHash() {
   if (item && !(selected && selected.item === item)) select(m[1], item, true);
 }
 
+/* ---------- modules ----------
+   A module is one file web/modules/<name>.js that calls aoslos.register({ id, init(api) }).
+   Modules never edit this file; they use the api object below. Missing files are skipped. */
+const MODULES = ['interpreters', 'comms', 'gapmap', 'telemetry', 'images', 'nav', 'mesh', 'shadow'];
+const panelHooks = { sat: [], station: [], place: [], rx: [] };
+function runPanelHooks(kind, item) {
+  for (const fn of panelHooks[kind]) {
+    try { const html = fn(item); if (html) $('body').insertAdjacentHTML('beforeend', html); } catch (err) { console.error('panel hook', err); }
+  }
+}
+const api = {
+  C, viewer, scene, esc, mhz, overhead, passes, nearest, stationsSeeing, ecfOf, select,
+  get sats() { return sats; }, get stations() { return stations; }, get receivers() { return receivers; },
+  get recent() { return recent; }, get selected() { return selected; },
+  /* Replace the right-hand panel with your own HTML (clears the current selection). */
+  showPanel(html) { select(null, null); $('body').innerHTML = html; $('info').style.display = 'block'; },
+  /* Add a checkbox under the search box; fn(checked) runs on change. Returns the input. */
+  addToggle(label, checked, fn) {
+    const l = document.createElement('label'); l.className = 'chk';
+    const i = document.createElement('input'); i.type = 'checkbox'; i.checked = !!checked;
+    i.onchange = () => fn(i.checked); l.append(i, ' ' + label); $('modules').append(l); return i;
+  },
+  /* Add a button under the search box. Returns the button. */
+  addButton(label, fn) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; $('modbuttons').append(b); return b; },
+  /* fn(item) returns HTML appended to the panel of kind 'sat' | 'station' | 'place' | 'rx'. */
+  onPanel(kind, fn) { panelHooks[kind].push(fn); },
+  /* Pop-up notice, bottom right. opts: { onClick, ms (default 12000, 0 = stays), cls ('alert' for calls for help) }. */
+  toast(html, opts = {}) {
+    const t = document.createElement('div'); t.className = 'toast ' + (opts.cls || ''); t.innerHTML = html;
+    t.onclick = () => { if (opts.onClick) opts.onClick(); t.remove(); };
+    $('toasts').prepend(t);
+    if (opts.ms !== 0) setTimeout(() => t.remove(), opts.ms || 12000);
+    return t;
+  },
+};
+function loadModules() {
+  window.aoslos.api = api;
+  window.aoslos.register = (m) => { try { m.init(api); console.info('module loaded:', m.id); } catch (err) { console.error('module failed:', m.id, err); } };
+  for (const name of MODULES) { const el = document.createElement('script'); el.src = `modules/${name}.js`; document.body.appendChild(el); }
+}
+
 /* ---------- load ---------- */
 
 function fillSelect(id, counts) {
@@ -458,5 +501,6 @@ fetch('data/snapshot.json').then((r) => { if (!r.ok) throw new Error('snapshot '
   }).catch(() => {});
   openFromHash();
   window.addEventListener('hashchange', openFromHash);
-  window.aoslos = { sats, stations, recent, select, overhead, stationsSeeing, passes }; // for the console and tests
+  window.aoslos = { sats, stations, recent, select, overhead, stationsSeeing, passes };
+  loadModules(); // for the console and tests
 }).catch((err) => { $('counts').textContent = 'Could not load data/snapshot.json (' + err.message + '). Run ingest/snapshot.py first.'; });

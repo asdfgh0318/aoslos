@@ -2,3 +2,6 @@ ingest/cache/
 web/data/snapshot.json
 __pycache__/
 web/data/receivers.json
+data/
+.venvs/
+node_modules/
