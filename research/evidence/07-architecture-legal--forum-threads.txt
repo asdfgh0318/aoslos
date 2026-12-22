@@ -1,0 +1,57 @@
+##### A tiny satellite "control room" built on SatNOGS telemetry, decoded locally with satnogs-decoders — feedback + polling-cadence sanity check
+-- confinia 2026-07-21
+Hi all — first post here. I’ve built a small open-data satellite control room on top of SatNOGS, and wanted to show it here first, since it’s your data and your decoders doing the heavy lifting.
+Live demo: https://overwatch.confinia.io/#57175 (CUBEBEL-2)
+How it works: https://overwatch.confinia.io/article.html
+A MapLibre globe with 23 satellites (the ones I found currently decodable with satnogs-decoders), each clickable into Grafana dashboards of battery and temperature values decoded locally from the raw frames. My favorite part: selecting a satellite draws lines to the ground stations that heard it in the last 7 days — the volunteer network made visible.
+Everything is cached in Postgres on my side — visitors never hit SatNOGS; my ingest polls /api/telemetry/ gently (~23 requests per 30 min). If that cadence bothers anyone, or there’s a better route for frame history, tell me and I’ll adapt.
+Feedback very welcome. And thanks for all of this — none of it exists without Libre Space and the station operators.
+-- SM0TGU 2026-07-21
+That was pretty cool!
+-- confinia 2026-07-21
+Thanks Lars! If you operate one of the SatNOGS stations, some of the orange reception lines on the globe may literally be yours — clicking one shows which frame the station decoded and where the satellite was at that moment. The whole feature exists to make the volunteer network visible.
+Small update since the original post: the source went public today (AGPL) — https://github.com/confinia/overwatch — and there’s a free API if anyone wants the decoded/normalized values without running the stack: https://overwatch.confinia.io/api/v1
+-- KD9KCK 2026-07-21
+This is very cool. This thread might be of interest to you, since your dealing with demote data as well.
+
+  
+    
+    
+    
+      [Data Analysis] Global Reception Patterns of Satellite JOVH-8612-8312-2052-1559 
+    
+  
+  
+    I have analyzed the telemetry data (ID: JOVH-8612-8312-2052-1559) provided by the SatNOGS community. By visualizing these extensive reception logs, I aimed to illustrate how the ground station network tracks this satellite on a global scale. 
+1. Global Distribution of Receiving Stations The plot below shows the geographical distribution of the top 20 receiving stations. A significant concentration of reception activity is observed across Europe, highlighting the density and coverage of the SatNO…
+  
+
+
+Since your using MapLibre, I am wandering how hard it is to deal with interval based data with it. (Having it track the satellite) are you precomputing positions or computing them each update. (Asking since I am looking into porting my Network activity map from CesiumJS (I build CZML json files every 15min) to using MapLibre, and I am using Cesium’s interpolared intervals which MapLibre has no equivalance of)
+-- confinia 2026-07-21
+Precomputed, server-side. An ingest service runs SGP4 (python-sgp4) over cached CelesTrak elements and writes one position row per satellite every 15 s into Postgres (7-day rolling window). The globe polls a small /api/satellites endpoint every 15 s and just setData()s the GeoJSON source — no client-side propagation, no interpolation. At globe zoom the 15 s hops aren’t visible; the ground track is the same table replayed (/api/track/{norad}).
+So the honest answer to “interval data in MapLibre”: I side-stepped it. MapLibre has nothing like Cesium’s time-dynamic CZML/interpolated properties — the database is my interpolation buffer. For your port, two options I’d consider:
+
+
+keep the CZML pipeline but sample it into plain GeoJSON snapshots and swap them with setData() on your playback clock — fine up to thousands of points;
+
+
+or go client-side: satellite.js gives you SGP4 in the browser, so for tens of satellites you can compute exact positions per animation frame straight from TLEs — smoother than any interpolation, no intervals needed. For non-orbital interval data (reception activity), a property filter on a time field steps a slider fast enough.
+
+
+The JOVH analysis you linked is close to something that shipped today, prompted by this thread: station search. Type a callsign on https://overwatch.confinia.io and you get that station’s receptions across the tracked fleet drawn on the globe — shareable, e.g. https://overwatch.confinia.io/#station:UX5UL-KO50ei (1,236 frames, 16 s
+##### Satnogs + Openwebrx server
+-- ea5wa 2020-07-03
+I’m just testing a new Satnogs with a sdrplay RSP1.
+Could be possible to have running Satnogs and Openwebrx sdr server at the same time?
+Would be nice to have the possibility to listen our Satnogs receivers without crashing Satnogs observations.
+73’s EA5WA Juan Carlos
+##### SAN Network — Looking for feed contributors and ground-station collaborators
+-- sannetwork 2026-11-28
+ Help grow the SAN Network!
+We’re looking for contributors willing to share aviation, maritime and space tracking feeds.
+Running an ADS-B receiver, AIS station, SDR setup or satellite ground station? We’d love to connect and explore how your feed could become part of SAN Network.
+Interested? Reply here with your setup and general coverage area, or contact us through our website. Please don’t share passwords, API keys or private connection details in the chat.
+ https://sannetwork.net
+Let’s build a more connected picture of our skies, seas and space—together!
+SAN-Network-Were-Live-EN1122×1402 505 KB

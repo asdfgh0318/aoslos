@@ -1,0 +1,132 @@
+g mode
+|-
+| Yellow
+| Station is online, available and in testing mode
+|-
+| Black
+| Station is online but unavailable
+|-
+| Red
+| Station is offline
+|}
+
+The values of these three properties define the permissions of the station owners, which can be read in the [[#Network Permissions Matrix|permissions matrix]].
+
+==Network Permissions Matrix==
+
+{| class="wikitable" style="text-align:center"
+|-
+! User
+! View and discuss observation
+! Vet artifacts<br />(currently only waterfall image)
+! Delete future observation
+! Schedule observation
+|-
+| Non Authenticated
+| All
+| None
+| None
+| None
+|-
+| Authenticated
+| All
+| None
+| None
+| None
+|-
+| Station Owner (Future)
+| All
+| None
+| None
+| None
+|-
+| Station Owner (Offline)
+| All
+| Own (stations or observations)
+| Own (stations or observations)
+| None
+|-
+| Station Owner (Online & Unavailable)
+| All
+| Own (stations or observations)
+| Own (stations or observations)
+| Own (stations)
+|-
+| Station Owner (Online, Available & Testing)
+| All
+| Own (stations or observations)
+| Own (stations or observations)
+| Own (stations)
+|-
+| Station Owner (Online, Available & Non-testing)
+| All
+| All
+| Own (stations or observations)
+| All (online & available stations)
+|-
+| Operator
+| All
+| All
+| Own (stations or observations)
+| All (online & available stations)
+|-
+| Moderator
+| All
+| All
+| All
+| All (for unavailable stations after an agreement with the station owner)
+|-
+| Admin
+| All
+| All
+| All
+| All (for unavailable stations after an agreement with the station owner)
+|}
+Examples:
+
+*Authenticated user can view and discuss on all the observations but can not vet artifacts, delete an observation and schedule observation.
+
+*Station Owner with at least one online and available station can view and discuss on all observations, can vet artifacts, delete observations on stations that owns or have scheduled and schedule observations to all online an available stations.
+
+[[Category:Operate]]
+[[Category:Hardware]]
+[[Category:Software]]
+eft and back to right *is* a space object (satellite). It is not the one we are tracking though (different TLE, thus this type if curve).''
+</gallery>
+
+You can see more in [[Taxonomy_of_Observations]].
+
+==Network Station Status==
+
+There are three different properties that define the station status:
+
+
+If the station is connected with the Network or not (online/offline), this is set in the is_connected field. The field value is calculated automatically after Network checking if there is any recent "new jobs" request from the station.
+
+
+If the station is available for being used (for scheduling) by the Network or not, this is set in the is_available field. Station owner can set the value of this field by editing the station's, specifically in the Settings section by using the Available checkbox.
+
+
+If the station is under testing (functionality, performance or configuration), this is set in the testing field. Station owner can set the value of this field by editing the station's, specifically in the Settings section by using the Testing checkbox.
+
+{| class="wikitable" 
+|-
+! scope="col" |Colour
+! scope="col" |Status
+|-
+| Green
+| Station is online, available and not in testing mode
+|-
+| Yellow
+| Station is online, available and in testing mode
+|-
+| Black
+| Station is online but unavailable
+|-
+| Red
+| Station is offline
+|}
+
+The values of these three properties define the permissions of the station owners, which can be read in the [[#Network Permissions Matrix|permissions matrix]].
+
+

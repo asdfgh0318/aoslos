@@ -1,0 +1,45 @@
+== satnogs/satnogs-network
+None 2018-12-17T15:04:52Z True None
+== satnogs/satnogs-db
+None 2018-12-17T15:09:54Z True None
+== satnogs/satnogs-client
+None 2018-12-17T15:08:21Z True None
+== satnogs/gr-satnogs
+None 2018-12-17T14:53:47Z True None
+== satnogs/satnogs-decoders
+None None None Not Found
+== satnogs-network
+https://gitlab.com/librespacefoundation/satnogs/satnogs-network 2026-12-21T09:18:46.669Z None None
+LICENSE@master
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+== satnogs-db
+https://gitlab.com/librespacefoundation/satnogs/satnogs-db 2026-12-21T19:04:33.969Z None None
+LICENSE@master
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+== satnogs-client
+https://gitlab.com/librespacefoundation/satnogs/satnogs-client 2026-11-19T08:22:55.691Z None None
+LICENSE@master
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+== gr-satnogs
+https://gitlab.com/librespacefoundation/satnogs/gr-satnogs 2026-12-05T06:57:05.336Z None None
+LICENSE@master
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+== satnogs-decoders
+https://gitlab.com/librespacefoundation/satnogs/satnogs-decoders 2026-12-19T20:19:51.889Z None None
+LICENSE@master
+                    GNU AFFERO GENERAL PUBLIC LICENSE
+                       Version 3, 19 November 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>

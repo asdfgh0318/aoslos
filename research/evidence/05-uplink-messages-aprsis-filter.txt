@@ -1,0 +1,23 @@
+ filter r/33/-97/200 t/n 
+ by prefixing the filter parameter with a hyphen (-). This tells the filter to approve
+ For instance, to get all stations within 200 km of me except stations with the prefix
+ or as a separate comment line (#filter r/33/-97/200). The preferred method is to
+			 r/lat/lon/dist
+ Pass posits and objects within dist km from lat/lon. 
+ Prefix filter
+ Budlist filter
+ Object filter
+ Pass all objects with the exact name of obj1, obj2, ... (* wild card allowed) 
+ Strict Object filter
+ Pass all objects with the exact name of obj1, obj2, ... (* wild card allowed) (|
+ Objects are always 9 characters and Items are 3 to 9 characters. There can only
+ o = Objects 
+ n = NWS format messages and objects 
+ pass passcode [ 
+ passcode=computed passcode for your callsign. -1 is used for 
+ to provide the proper passcode to their individual users on a request basis. This is to aid in
+ While the algorithm to generate the passcode is available 
+ algorithm; otherwise, contact the software author for your passcode. 
+ user AE5PL-TS pass -1 vers testsoftware 1.0_05 filter r/33.25/-96.5/50 
+ CR/LF sequence. Only verified (valid passcode) clients may send data to APRS-IS. 
+ Callsigns (preceeding hyphen if present) are converted to upper case for passcode calculation. 

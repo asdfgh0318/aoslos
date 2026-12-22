@@ -1,0 +1,16 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 22 Dec 2026 18:55:49 GMT
+content-type: application/json
+content-length: 1588988
+vary: Accept, Cookie
+allow: GET, HEAD, OPTIONS
+content-security-policy: img-src 'self' https://*.gravatar.com https://*.mapbox.com https://*.google-analytics.com data: blob: https://db-satnogs.freetls.fastly.net; script-src 'self' https://*.google-analytics.com 'unsafe-eval' https://db-satnogs.freetls.fastly.net; default-src 'self' https://*.mapbox.com 'unsafe-inline' https://db-satnogs.freetls.fastly.net; frame-src blob:; child-src blob:; worker-src 'self' blob:
+x-frame-options: DENY
+strict-transport-security: max-age=63072000
+referrer-policy: same-origin
+x-content-type-options: nosniff
+x-download-options: noopen
+x-permitted-cross-domain-policies: none
+x-xss-protection: 1; mode=block
+

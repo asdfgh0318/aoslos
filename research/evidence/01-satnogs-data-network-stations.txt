@@ -1,0 +1,43 @@
+stations total 4646
+['altitude', 'antenna', 'client_version', 'created', 'description', 'future_observations', 'horizon_hard_limit', 'id', 'image', 'is_available', 'is_connected', 'last_seen', 'lat', 'lng', 'min_culmination', 'min_culmination_hard_limit', 'min_horizon', 'name', 'observations', 'owner', 'qthlocator', 'status', 'success_rate', 'target_utilization', 'testing']
+{
+ "id": 1,
+ "name": "Hackerspace.gr 1",
+ "altitude": 104,
+ "min_horizon": 40,
+ "horizon_hard_limit": false,
+ "min_culmination": 10,
+ "min_culmination_hard_limit": false,
+ "lat": 38.01697,
+ "lng": 23.7314,
+ "qthlocator": "KM18ua",
+ "antenna": [
+  {
+   "frequency": 400000000,
+   "frequency_max": 460000000,
+   "band": "UHF",
+   "antenna_type": "cross-yagi",
+   "antenna_type_name": "Cross Yagi"
+  }
+ ],
+ "created": "2015-07-22T13:26:49Z",
+ "last_seen": "2022-10-05T12:49:26Z",
+ "observations": 10624,
+ "future_observations": 0,
+ "description": "Yaesu 5500, usrp b200, 2x X-Quad  Antenna 432 MHz, Power splitter, LNA (https://gitlab.com/rf-modules/rf-low-noise-amplifier), RF-Switch (https://gitlab.com/rf-modules/rf-modules), RF Power Amplifier (RA07H4047M)",
+ "client_version": "1.6",
+ "target_utilization": 100,
+ "image": "https://network-satnogs.freetls.fastly.net/media/ground_stations/269750681_642106180166521_5486265361356106346_n.jpg",
+ "success_rate": 72,
+ "owner": "aris12",
+ "is_connected": false,
+ "is_available": false,
+ "testing": true,
+ "status": "Offline"
+}
+Counter({'Offline': 4285, 'Online': 315, 'Testing': 46})
+countries 116 [('', 1779), ('1.8.1', 641), ('1.6', 244), ('2.1.2', 243), ('1.9.3', 238)]
+latest last_seen 2026-12-22T17:58:27Z
+online with lat/lng 315
+antenna count dist Counter({1: 2595, 2: 1288, 0: 479, 3: 155, 4: 94, 5: 18, 6: 9, 8: 3, 10: 2, 11: 1, 9: 1, 7: 1})
+has altitude 4646

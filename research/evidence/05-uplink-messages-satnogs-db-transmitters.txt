@@ -1,0 +1,117 @@
+SatNOGS DB API https://db.satnogs.org/api/transmitters/?satellite__norad_cat_id=<N> fetched 2026-12-22 (trimmed)
+== NORAD 27607
+  Mode V/U FM Voice CTCSS 67.0 Hz | FM | dl 436795000 | ul 145850000 | inv False | active | alive True | upd 2019-06-15 | svc Unknown
+  Mode V TLM | FM | dl 149025000 | ul None | inv False | active | alive True | upd 2022-07-08 | svc Unknown
+== NORAD 25544
+  Mode V APRS | AFSK | dl 145825000 | ul 145825000 | inv False | active | alive True | upd 2019-06-16 | svc Unknown
+  Mode V/V FM (crew R2+3) | FM | dl 145800000 | ul 144490000 | inv False | active | alive True | upd 2019-06-16 | svc Unknown
+  Mode V/V FM (crew R1) | FM | dl 145800000 | ul 145200000 | inv False | active | alive True | upd 2019-06-16 | svc Unknown
+  TEMP Off-Frequency SSTV | SSTV | dl 145480000 | ul None | inv False | inactive | alive False | upd 2019-06-16 | svc Unknown
+  VHF-1 Soyuz Communication - FMN | FMN | dl 143625000 | ul None | inv False | active | alive True | upd 2019-06-16 | svc Unknown
+  VHF-2 Soyuz Communication - FMN | FMN | dl 130167000 | ul None | inv False | active | alive True | upd 2019-06-16 | svc Unknown
+  Tomsk-TPU-120 | FM | dl 437023000 | ul None | inv False | inactive | alive False | upd 2019-06-16 | svc Unknown
+  Tanusha FM | FM | dl 437050000 | ul None | inv False | inactive | alive False | upd 2019-06-16 | svc Unknown
+  Soyuz / Orlan space suit | FM | dl 121750000 | ul None | inv False | active | alive True | upd 2019-10-22 | svc Unknown
+  Mystery transmitter 137.6257MHz | CW | dl 137625700 | ul None | inv False | active | alive True | upd 2020-03-19 | svc Unknown
+  ISS CCSDS Data 1 | QPSK | dl 2265000000 | ul None | inv False | active | alive True | upd 2020-06-28 | svc Aeronautical
+  Mode V/V APRS | AFSK | dl 145825000 | ul 145825000 | inv False | inactive | alive False | upd 2020-09-15 | svc Amateur
+  IORS Telemetry | FSK | dl 437800000 | ul None | inv False | active | alive True | upd 2020-09-15 | svc Amateur
+  ICARUS Animal-Tracker Experiment | PSK | dl 468100000 | ul None | inv False | active | alive True | upd 2020-10-06 | svc Radiolocation
+  UHF School Contact Downlink (Backup During SSTV ev | FM | dl 437525000 | ul None | inv False | inactive | alive False | upd 2021-06-27 | svc Amateur
+  Control Module "Zarya" | FM | dl 632000000 | ul None | inv False | active | alive True | upd 2021-07-26 | svc Unknown
+  Service Module "Zvezda" (Upper side band) | FM | dl 630128000 | ul None | inv False | active | alive True | upd 2021-08-13 | svc Unknown
+  Mode U - Possibly Voice | FM | dl 435400000 | ul None | inv False | active | alive True | upd 2022-06-06 | svc Unknown
+  Suit 1 | FM | dl 121100000 | ul None | inv False | active | alive True | upd 2022-08-16 | svc Unknown
+  Suit 2 | FM | dl 121275000 | ul None | inv False | active | alive True | upd 2022-08-16 | svc Unknown
+  Mode U/V FM Voice | FM | dl 145800000 | ul 437800000 | inv False | inactive | alive False | upd 2022-08-16 | svc Unknown
+  Mode U APRS Digi | AFSK | dl 437550000 | ul 437550000 | inv False | inactive | alive False | upd 2022-08-16 | svc Unknown
+  EMU Alt | FSK | dl 417100000 | ul None | inv False | active | alive True | upd 2022-12-19 | svc Unknown
+  Mode S1 | FM | dl 2425000000 | ul None | inv False | active | alive True | upd 2023-01-01 | svc Unknown
+  Mode S2 | FM | dl 2375000000 | ul None | inv False | active | alive True | upd 2023-01-01 | svc Unknown
+  EVA/WVS | FM | dl 400575000 | ul None | inv False | active | alive True | upd 2023-01-01 | svc Inter-satellite
+  Rassvet | FM | dl 637500000 | ul None | inv False | active | alive True | upd 2023-01-01 | svc Unknown
+  CUCU (SpaceX COTS UHF Communication Unit) | BPSK | dl 400500000 | ul None | inv False | active | alive True | upd 2023-02-17 | svc Inter-satellite
+  SpaceX Dragon Wideband Telemetry | BPSK | dl 2205500000 | ul None | inv False | active | alive True | upd 2023-02-17 | svc Unknown
+  SpaceX Dragon narrowband telemetry | BPSK | dl 2216000000 | ul None | inv False | active | alive True | upd 2023-02-17 | svc Unknown
+  SpaceX Falcon Wideband Telemetry | BPSK | dl 2213500000 | ul None | inv False | active | alive True | upd 2023-02-17 | svc Unknown
+  Suit 3 | FMN | dl 139208000 | ul None | inv False | active | alive True | upd 2023-08-09 | svc Aeronautical
+  CW Soyuz-TM and Progress M1 beacon | FM | dl 922750000 | ul None | inv False | active | alive True | upd 2023-08-23 | svc Radionavigational
+  Soyuz-TM and Progress M-1 TLM | FM | dl 166000000 | ul None | inv False | active | alive True | upd 2023-08-23 | svc Inter-satellite
+  Regul | CW | dl 922763000 | ul None | inv False | active | alive True | upd 2023-08-23 | svc Inter-satellite
+  TORU S1 | AM | dl 2860000000 | ul None | inv False | active | alive True | upd 2023-08-23 | svc Unknown
+  Toru S2 | AM | dl 2725000000 | ul None | inv False | active | alive True | upd 2023-08-23 | svc Unknown
+  Kvant | FMN | dl 768975000 | ul None | inv False | active | alive True | upd 2023-08-23 | svc Unknown
+  Falcon 9 CCSDS 2272.5 | GMSK | dl 2272500000 | ul None | inv False | active | alive True | upd 2023-08-29 | svc Aeronautical
+  Falcon 9 CCSDS 2232.5 | GMSK | dl 2232500000 | ul None | inv False | active | alive True | upd 2023-08-29 | svc Aeronautical
+  EMU (695000) | FSK | dl 414200000 | ul None | inv False | active | alive True | upd 2023-10-13 | svc Inter-satellite
+  Mode U - SSTV | SSTV | dl 437800000 | ul None | inv False | active | alive True | upd 2023-12-26 | svc Amateur
+  Mode S - HamTV DVB-S | DVB-S2 | dl 2395000000 | ul None | inv False | active | alive True | upd 2024-04-05 | svc Unknown
+  Mode PD120 FRAM2 Ham ISS simulation | SSTV | dl 437550000 | ul None | inv False | inactive | alive False | upd 2025-02-17 | svc Amateur
+  Mode U - Imaging | SSTV | dl 437800000 | ul None | inv False | inactive | alive False | upd 2025-02-24 | svc Unknown
+  Mode V/U FM - Voice Repeater CTCSS 67.0 Hz | FM | dl 437800000 | ul 145990000 | inv False | active | alive True | upd 2025-07-02 | svc Amateur
+  Mode V Imaging | SSTV | dl 145800000 | ul None | inv False | active | alive True | upd 2025-10-02 | svc Amateur
+  Mode U APRS test | AFSK | dl 437825000 | ul 437825000 | inv False | active | alive True | upd 2026-02-24 | svc Amateur
+  Mode U - SSTV - Robot-36 | SSTV | dl 437550000 | ul None | inv False | active | alive True | upd 2026-05-07 | svc Amateur
+  Ku Band Digital Data Downlink | QPSK | dl 15003400000 | ul None | inv False | active | alive True | upd 2026-06-27 | svc Space Operation
+== NORAD 43017
+  DUV TLM | DUV | dl 145960000 | ul None | inv False | active | alive True | upd 2026-06-26 | svc Amateur
+  Mode U/V FM Voice (no CTCSS any longer) | FM | dl 145960000 | ul 435250000 | inv False | active | alive True | upd 2026-06-26 | svc Amateur
+== NORAD 43678
+  Mode S | FM | dl 2284991000 | ul None | inv False | active | alive True | upd 2023-08-20 | svc Unknown
+  FM VOICE | FM | dl 145900000 | ul 437500000 | inv False | active | alive True | upd 2024-06-28 | svc Amateur
+  CW Beacon | CW | dl 145900000 | ul None | inv False | active | alive True | upd 2024-06-28 | svc Amateur
+  AFSK1k2 | AFSK | dl 145900000 | ul 437500000 | inv False | inactive | alive False | upd 2026-02-27 | svc Amateur
+== NORAD 44909
+  Mode U - Beacon | CW | dl 435605000 | ul None | inv False | active | alive True | upd 2026-04-06 | svc Unknown
+  Mode U | FSK | dl 435315000 | ul None | inv False | active | alive True | upd 2026-04-06 | svc Unknown
+  Mode V/U - Transponder | USB | dl 435610000 | ul 145935000 | inv True | active | alive True | upd 2026-04-06 | svc Amateur
+  Doka-B | DOKA | dl 435215000 | ul None | inv False | active | alive True | upd 2026-04-06 | svc Unknown
+  Mode U Audio | BPSK | dl 435660000 | ul None | inv False | active | alive True | upd 2026-04-06 | svc Amateur
+== NORAD 53106
+  Mode U TLM 4k8 GMSK | FSK AX.100 Mode 5 | dl 435310000 | ul None | inv False | inactive | alive False | upd 2022-07-14 | svc Unknown
+  Mode U TLM 1k2 GMSK | FSK AX.100 Mode 5 | dl 435310000 | ul None | inv False | active | alive True | upd 2022-07-15 | svc Amateur
+  Mode U - FSK 300 AX.100 | FSK AX.100 Mode 5 | dl 435310000 | ul None | inv False | active | alive True | upd 2022-09-10 | svc Amateur
+  Mode U PKT 1k2 GMSK | FSK AX.100 Mode 5 | dl 435310000 | ul 435310000 | inv False | active | alive True | upd 2023-03-30 | svc Amateur
+== NORAD 43700
+  BPSK400 Upper Beacon | BPSK | dl 10489795000 | ul None | inv False | active | alive True | upd 2019-04-18 | svc Unknown
+  CW Lower Beacon | CW | dl 10489550000 | ul None | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  CW Only Transpoder | CW | dl 10489555000 | ul 2400055000 | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  Narrowband digimodes(500Hz max BW) | FM | dl 10489600000 | ul 2400100000 | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  digimodes(2700Hz max BW) | FM | dl 10489620000 | ul 2400120000 | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  Mixed modes(2700Hz max BW) | FM | dl 10489640000 | ul 2400140000 | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  SSB Only Transpoder | FM | dl 10489690000 | ul 2400190000 | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  CW Only Transpoder | CW | dl 10489505000 | ul 2400005000 | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  Narrowband digimodes(500Hz max BW) | FM | dl 10489540000 | ul 2400040000 | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  digimodes(2700Hz max BW) | FM | dl 10489580000 | ul 2400080000 | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  SSB Only Transpoder | FM | dl 10489650000 | ul 2400150000 | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  SSB Only Transpoder | FM | dl 10489755000 | ul 2400255000 | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  BPSK400 Middle Beacon | BPSK | dl 10489745000 | ul None | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  Mixed modes(2700Hz max BW) | FM | dl 10489850000 | ul 2400350000 | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  CW Experimental Beacon | CW | dl 10489995000 | ul None | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  BPSK400 Middle Beacon | BPSK | dl 10489745000 | ul None | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  BPSK400 Lower Beacon | BPSK | dl 10489550000 | ul None | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  Experimental Beacon | FM | dl 10489995000 | ul None | inv False | active | alive True | upd 2020-03-18 | svc Unknown
+  CW Upper Beacon | CW | dl 10489795000 | ul None | inv False | inactive | alive False | upd 2020-03-18 | svc Unknown
+  International Emergency Frequency | USB | dl 10489860000 | ul 2400360000 | inv False | active | alive True | upd 2020-03-26 | svc Unknown
+  IS0GRB Winlink Server | OFDM | dl 10489635000 | ul None | inv False | active | alive True | upd 2021-09-16 | svc Amateur
+  IS0GRB Winlink Server | OFDM | dl 10489635000 | ul None | inv False | active | alive True | upd 2021-09-16 | svc Amateur
+  CW Lower Beacon | CW | dl 10489503000 | ul None | inv False | active | alive True | upd 2026-04-12 | svc Amateur
+== NORAD 61781
+  Image download | QPSK | dl 10460000000 | ul None | inv False | active | alive True | upd 2024-11-01 | svc Amateur
+  Mode V/U - FM Transceiver | FM | dl 435400000 | ul 145850000 | inv False | active | alive True | upd 2024-11-01 | svc Amateur
+  Mode U - Telemetry | BPSK | dl 435400000 | ul None | inv False | active | alive True | upd 2024-11-01 | svc Amateur
+  Mode U - SSDV | BPSK | dl 436210000 | ul None | inv False | active | alive True | upd 2024-12-31 | svc Amateur
+== NORAD 40908
+  APRS Digipeater | AFSK | dl 144390000 | ul 144390000 | inv False | active | alive True | upd 2019-04-18 | svc Unknown
+  FM Transponder | FM | dl 437200000 | ul 144350000 | inv False | inactive | alive False | upd 2025-10-31 | svc Amateur
+  CW Beacon | CW | dl 437200000 | ul None | inv False | active | alive True | upd 2026-06-27 | svc Amateur
+  GFSK Telemetry | GFSK | dl 437225000 | ul None | inv False | active | alive True | upd 2026-06-27 | svc Amateur
+  BPSK Telemetry | BPSK | dl 437200000 | ul None | inv False | active | alive True | upd 2026-06-27 | svc Amateur
+== NORAD 43803
+  BPSK1k2 TLM | BPSK | dl 145840000 | ul None | inv False | active | alive True | upd 2020-10-18 | svc Amateur
+  U/V CW Transponder | CW | dl 145855000 | ul 435100000 | inv False | active | alive True | upd 2025-04-05 | svc Amateur
+  U/V SSB Transponder | USB | dl 145855000 | ul 435100000 | inv True | active | alive True | upd 2026-06-27 | svc Amateur
+== NORAD 24278
+  Mode U CW Beacon | CW | dl 435795000 | ul None | inv False | active | alive True | upd 2019-05-27 | svc Unknown
+  Mode V/U Linear Transponder | USB | dl 435800000 | ul 145900000 | inv True | active | alive True | upd 2019-06-15 | svc Unknown
+  Mode U Digitalker | FM | dl 435910000 | ul None | inv False | inactive | alive False | upd 2026-11-24 | svc Unknown

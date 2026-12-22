@@ -1,0 +1,1038 @@
+{
+ "59051": [
+  {
+   "id": 15710687,
+   "start": "2026-12-22T15:58:23Z",
+   "station_name": "VK4ATW - Discone",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSA__Cities_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_2_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_1_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_co.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_2_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected_.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_ma.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_co.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_1_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/15/15710687/data_15710687_MSU-MR_Filled_msu_mr_rgb_MSA_corrected.png"
+    }
+   ]
+  },
+  {
+   "id": 15713413,
+   "start": "2026-12-22T14:19:59Z",
+   "station_name": "Hamiltron",
+   "transmitter_mode": "LRPT",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/14/15713413/20261223_0317_METEOR-M2_4_2m.lrpt-rgb.png"
+    }
+   ]
+  },
+  {
+   "id": 15713987,
+   "start": "2026-12-22T13:29:23Z",
+   "station_name": "NKUA EVRIPOS - VHF",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_AVHRR_221_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_corrected_.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_msu_mr_3.9_um_Shortwave_IR_Uncalibrated.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/13/15713987/data_15713987_MSU-MR-1.png"
+    }
+   ]
+  },
+  {
+   "id": 15707786,
+   "start": "2026-12-22T07:35:29Z",
+   "station_name": "AstroUFRO (VHF + UHF)",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_18_se_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_17_MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_16_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_15__MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_14__rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_13_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_12_su_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_11_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_10_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_09_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_08_se_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_07_RR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_06__Uncalibrated__map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_05_ted__corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_04_ibrated__corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_03__IR__Uncalibrated_.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_02_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_01_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/7/15707786/data_15707786_2026-12-22T07-35-29_lrpt_00_MSU-MR-1.png"
+    }
+   ]
+  },
+  {
+   "id": 15706909,
+   "start": "2026-12-22T04:44:06Z",
+   "station_name": "VK4ATW - Discone",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_1_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_corr.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_corr.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSA__Cities_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibrat.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_corr.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected_.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibrat.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_corr.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_2_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_1_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibrat.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibrat.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected_m.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/4/15706909/data_15706909_MSU-MR_Filled_msu_mr_rgb_Channel_2_map.png"
+    }
+   ]
+  }
+ ],
+ "57166": [
+  {
+   "id": 15709758,
+   "start": "2026-12-22T11:04:49Z",
+   "station_name": "VK4ATW - Discone",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_2026-12-22T11-09-23"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_2_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_2_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_co.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSA__Cities_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_1_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected_.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_1_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_ma.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_co.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/11/15709758/data_15709758_MSU-MR_msu_mr_rgb_Channel_2.png"
+    }
+   ]
+  },
+  {
+   "id": 15711519,
+   "start": "2026-12-22T08:29:40Z",
+   "station_name": "NKUA EVRIPOS - VHF",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_AVHRR_221_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_corrected_m.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_msu_mr_3.9_um_Shortwave_IR_Uncalibrated.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15711519/data_15711519_MSU-MR-1.png"
+    }
+   ]
+  },
+  {
+   "id": 15708956,
+   "start": "2026-12-22T08:28:31Z",
+   "station_name": "Wroclaw Ground Station",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/8/15708956/upload_AVHRR_221_False_Color_uncalibrated.png"
+    }
+   ]
+  },
+  {
+   "id": 15706094,
+   "start": "2026-12-21T22:41:30Z",
+   "station_name": "VK4ATW - Discone",
+   "transmitter_mode": "FSK",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected_.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSA_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MCIR_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_co.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_1_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_2_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_MSU-MR-2.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_MSU-MR-1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_co.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MCIR.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color_ma.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_1_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_1.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MCIR_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_1_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSU-MR_124_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSA__Cities_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_3.9_um_Shortwave_IR_Uncalibrated.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_MSU-MR-4.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_3.9_um_Shortwave_IR_Uncalibra.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSA.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_MSA_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSA_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_2_corrected_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MCIR_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_MSU-MR_124_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_AVHRR_221_False_Color_cor.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_Channel_2_map.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_msu_mr_rgb_AVHRR_221_False_Color_corrected.png"
+    },
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/22/15706094/data_15706094_MSU-MR_Filled_msu_mr_rgb_Channel_1_map.png"
+    }
+   ]
+  },
+  {
+   "id": 15706912,
+   "start": "2026-12-21T21:03:14Z",
+   "station_name": "Hamiltron",
+   "transmitter_mode": "LRPT",
+   "status": "good",
+   "demoddata": [
+    {
+     "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/21/21/15706912/20261222_1001_METEOR-M2_3_2m.lrpt-rgb.png"
+    }
+   ]
+  }
+ ],
+ "25338": [],
+ "28654": [],
+ "33591": []
+}

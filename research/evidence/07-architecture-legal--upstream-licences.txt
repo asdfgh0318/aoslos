@@ -1,0 +1,7 @@
+jketterl/openwebrx/master/LICENSE.txt:                     GNU AFFERO GENERAL PUBLIC LICENSE                        Version 3, 19 November 2007   Copyright (C)
+SatDump/SatDump/master/LICENSE:                     GNU GENERAL PUBLIC LICENSE                        Version 3, 29 June 2007   Copyright (C) 2007 Free 
+daniestevez/gr-satellites/master/LICENSE:                     GNU GENERAL PUBLIC LICENSE                        Version 3, 29 June 2007   Copyright (C) 2007 Free 
+developmentseed/titiler/master/LICENSE: MIT License  Copyright (c) 2019 Development Seed  
+maplibre/maplibre-gl-js/master/LICENSE.txt: Copyright (c) 2023, MapLibre contributors  All rights reserved.  
+CesiumGS/cesium/master/LICENSE.md: Copyright 2011-2022 CesiumJS Contributors                                   Apache License                            Ve
+protomaps/PMTiles/master/LICENSE: The below license (BSD-3) applies to the reference implementations in this repository.  The PMTiles specification itself

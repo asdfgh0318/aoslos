@@ -1,0 +1,5 @@
+Source: https://www.nesdis.noaa.gov/news/suspension-of-poes-data-users-after-june-16-2025-and-decommissioning (fetched 2026-12-22)
+"NOAA-18 was decommissioned on June 6, 2025 at 1740 UTC due to an unrecoverable failure to the S-Band transmitter."
+"NOAA-15 was decommissioned on August 19, 2025 at 20:37 UTC and NOAA-19 was decommissioned on August 13, 2025 at 16:55 UTC."
+"APT/LRPT - service will be left enabled, but do not use this service for operational use"
+"HRPT - service will be left enabled for diagnostic flight use only (no operational use)"

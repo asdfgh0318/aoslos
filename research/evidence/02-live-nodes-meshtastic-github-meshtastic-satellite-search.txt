@@ -1,0 +1,18 @@
+meshsat/meshsat 112 2026-11-13 Open source gateway bridging Meshtastic LoRa, Iridium satellite, cellular SMS, APRS and TAK over a Reticulum routing layer. Keeps 
+meshsat/meshsat-android 26 2026-12-03 Standalone Android field gateway. Meshtastic, Iridium, APRS, SMS. No companion app, no cloud.
+DarrenEdwards111/MeshXT-Satellite 0 2026-02-16 Meshtastic to satellite gateway bridge — send mesh messages via Lacuna Space LoRa satellites with MeshXT compression
+AnnulusLabs/meshbridge 0 2026-03-24 Meshtastic-to-Satellite bridge — LoRa mesh nodes get global reach via phone satellite uplink
+danamald/neighborhood-intel-station 0 2026-02-17 RF intelligence dashboard — NOAA satellite imagery, weather station, Meshtastic mesh, RF spectrum
+meshsat/meshsat-esp32 2 2026-11-12 A pocket-sized MeshSat node: Meshtastic LoRa and a RockBLOCK 9603 Iridium modem in one small case. Hardware, wiring, bench firmwar
+SECT0101/NodeRED-TAK 2 2026-12-01 Node-RED flows that put free public data on the TAK map as CoT: weather and hazards, lightning, earthquakes, satellites, APRS, Mes
+maxhayim/ShackScreen 4 2026-10-21 ShackScreen is a launcher dashboard for the screen in your shack: space weather, POTA and DX spots, satellite passes, Meshtastic a
+sworrl/spectranode 0 2026-12-16 Self-hosted RF automation and signal console for RTL-SDRs, ADS-B, NOAA Weather Radio, channelized voice watch, satellite passes, H
+Gregarious-Games/resilience-mesh 1 2026-01-11 Decentralized agricultural logistics network for rural cooperatives and disaster resilience. LoRa/Meshtastic mesh, multi-language 
+meshsat/meshsat-ios 1 2026-11-12 An iPhone as a MeshSat gateway: Meshtastic mesh and Iridium satellite through a MeshSat node over one Bluetooth link. SwiftUI port
+meshsat/meshsat-linux 3 2026-11-03 MeshSat for Linux phones: the LoRa back cover as a node, the Bridge in your pocket, one package
+maxhayim/meshmonitor-orbitandlaunch-alert 1 2026-12-01 Orbit and Launch Alert is a lightweight MeshMonitor script providing emoji-based rocket launch notifications, satellite overpass p
+sylvain-hazera/assista-crise-code-bis 1 2026-12-22 Assista-Crise : gestion de crise et entraide pour les communes. Plan communal de sauvegarde (PCS), cellule de crise, entraide cito
+sserkantan/HamDeck-ESP32 1 2026-12-20 Multi-mode ham radio and aviation display for the ESP32-S3-LCD-EV-Board: ADS-B aircraft radar, APRS map, BrandMeister DMR monitor,
+robert-lukowski/hybrid-connectivity 1 2026-03-17 This project focuses on building an autonomous, off-grid communication node and Command Center. It integrates satellite downlink c
+Gregarious-Games/soberania 0 2026-01-11 Decentralized agricultural logistics mesh for off-grid food sovereignty. LoRa/Meshtastic stealth relay (GPS disabled), bidirection
+sinetec6969/hampi-dashboard 1 2026-10-02 Multi-mode RF monitoring dashboard for Raspberry Pi + RTL-SDR — DMR, ADS-B, airband AM, APRS, AX.25, SSTV, Meshtastic LoRa & satel

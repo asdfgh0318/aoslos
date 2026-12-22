@@ -1,0 +1,1 @@
+2026-12-22 network.satnogs.org/api/observations anonymous: HTTP 429 after ~8 requests in ~3 min; body: {"detail":"Request was throttled. Expected available in 3365 seconds."}

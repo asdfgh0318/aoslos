@@ -1,0 +1,27 @@
+== https://community.libre.space/search.json?q=live%20stream
+8787 Virgin Orbit Launcher One: Above the Clouds 2022-01-13 2022-01-13 https://community.libre.space/t/virgin-orbit-launcher-one-above-the-clouds-2022-01-13/8787
+1720 ARISS Contact - Bellefonte Area Middle School, Bellefonte, PA, direct via W3YA 2018-02-26 https://community.libre.space/t/ariss-contact-bellefonte-area-middle-school-bellefonte-pa-direct-via-w3ya/1720
+15230 SatNOGS DB Release : 1.76 2026-08-27 https://community.libre.space/t/satnogs-db-release-1-76/15230
+15375 Starship Flight 14 - Launch 2026-09-28T12:15:00 UTC (TUTORIAL SATTOOLS for noobs) 2026-09-28 https://community.libre.space/t/starship-flight-14-launch-2026-09-28t1200-utc-tutorial-sattools-for-noobs/15375
+2640 ARISS Contact - Pell Elementary School, Newport, RI, telebridge via ON4ISS 2018-10-03 https://community.libre.space/t/ariss-contact-pell-elementary-school-newport-ri-telebridge-via-on4iss/2640
+3043 ARISS Contact - Kenilworth School and Sixth Form, Kenilworth, United Kingdom, direct via GB4KHS 2018-12-19 https://community.libre.space/t/ariss-contact-kenilworth-school-and-sixth-form-kenilworth-united-kingdom-direct-via-gb4khs/3043
+6457 ARISS Contact - Don Bosco Haacht Technisch en Beroepsonderwijs, Haacht, Belgium, Multi-point telebridge via AB1OC 2020-07-10 https://community.libre.space/t/ariss-contact-don-bosco-haacht-technisch-en-beroepsonderwijs-haacht-belgium-multi-point-telebridge-via-ab1oc/6457
+2726 ARISS Contact - Martin-Andersen-Nexö-Gymnasium Dresden/DLR_School_Lab TU Dresden, Dresden, Germany, and Liborius-Gymnasium Dessau, Dessau-Roßlau, Germany, direct via DLØTSD and DKØLG 2018-10-24 https://community.libre.space/t/ariss-contact-martin-andersen-nexo-gymnasium-dresden-dlr-school-lab-tu-dresden-dresden-germany-and-liborius-gymnasium-dessau-dessau-rosslau-germany-direct-via-dlotsd-and-dkolg/2726
+== https://community.libre.space/search.json?q=globe
+2146 ARISS Contact - Sterrenschool De Globetrotter, Rotterdam, The Netherlands, telebridge via VK4KHZ 2018-05-31 https://community.libre.space/t/ariss-contact-sterrenschool-de-globetrotter-rotterdam-the-netherlands-telebridge-via-vk4khz/2146
+7141 Virgin Orbit LauncherOne - ELaNa 20 - 2021-01-17 2021-01-02 https://community.libre.space/t/virgin-orbit-launcherone-elana-20-2021-01-17/7141
+15069 A tiny satellite "control room" built on SatNOGS telemetry, decoded locally with satnogs-decoders — feedback + polling-cadence sanity check 2026-07-21 https://community.libre.space/t/a-tiny-satellite-control-room-built-on-satnogs-telemetry-decoded-locally-with-satnogs-decoders-feedback-polling-cadence-sanity-check/15069
+15675 LIVE SATELLITE COMMUNICATION DEMO @ HAMFEST INDIA 2026 – MANGALORE • 28 & 29 November 2026 2026-11-20 https://community.libre.space/t/live-satellite-communication-demo-hamfest-india-2026-mangalore-28-29-november-2026/15675
+29 New users welcome 2014-11-12 https://community.libre.space/t/new-users-welcome/29
+10572 UMKA-1 telescope satellite mission 2023-06-21 https://community.libre.space/t/umka-1-telescope-satellite-mission/10572
+15722 CubeSat C2: a self-hosted mission control stack for small teams. Feedback wanted on telemetry decoding 2026-12-05 https://community.libre.space/t/cubesat-c2-a-self-hosted-mission-control-stack-for-small-teams-feedback-wanted-on-telemetry-decoding/15722
+15699 SAN Network — Looking for feed contributors and ground-station collaborators 2026-11-28 https://community.libre.space/t/san-network-looking-for-feed-contributors-and-ground-station-collaborators/15699
+== https://community.libre.space/search.json?q=OpenWebRX
+6413 Satnogs + Openwebrx server 2020-07-03 https://community.libre.space/t/satnogs-openwebrx-server/6413
+5553 📡 CygnusRFI: An open-source RFI analysis tool for Ground Stations & Radio Telescopes 2020-02-23 https://community.libre.space/t/cygnusrfi-an-open-source-rfi-analysis-tool-for-ground-stations-radio-telescopes/5553
+14458 NUTSAT-3 Launch Information: 2026-02-25 https://community.libre.space/t/nutsat-3-launch-information/14458
+14069 Observation 12832288: ISS (25544) 2025-11-29 https://community.libre.space/t/observation-12832288-iss-25544/14069
+10738 New station in Australia (VK3) - Which band is most valuable? 2023-07-24 https://community.libre.space/t/new-station-in-australia-vk3-which-band-is-most-valuable/10738
+7853 Problems trying to update Satnogs-client 2021-05-02 https://community.libre.space/t/problems-trying-to-update-satnogs-client/7853
+13880 Sample rate of IQ UDP dump 2025-10-07 https://community.libre.space/t/sample-rate-of-iq-udp-dump/13880
+5536 Debian Buster - Ansible SatNOGS client install 2020-02-21 https://community.libre.space/t/debian-buster-ansible-satnogs-client-install/5536

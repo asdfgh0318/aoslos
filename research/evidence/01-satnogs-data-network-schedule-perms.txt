@@ -1,0 +1,124 @@
+88-
+89-
+90:def has_schedule_perms(user: UserOrAnon) -> bool:
+91-    """
+92-    This context flag will determine if user can schedule an observation.
+93-    That includes station owners, moderators, operators, admins.
+94-    see: https://wiki.satnogs.org/Operation#Network_permissions_matrix
+95-    """
+96-    if not user.is_authenticated:
+97-        return False
+98-    if user.groups.filter(name='Moderators').exists():
+99-        return True
+100-    if user.groups.filter(name='Operators').exists():
+101-        return True
+102-    if user.is_superuser:
+103-        return True
+104-    if user.connected_stations.exists():
+105-        return True
+106-    return False
+107-
+108-
+109-def get_scheduling_user_attributes(user: UserOrAnon) -> UserSchedulingAttrs:
+110-    """
+111-    Returns the user's attributes that determine their scheduling perms
+112-    """
+113-    is_authenticated = user.is_authenticated
+114-    if not is_authenticated:
+115-        return {
+    """SatNOGS Network Observation API view class"""
+    filterset_class = filters.ObservationViewFilter
+    pagination_class = pagination.ObservationCursorPagination
+
+    def get_permissions(self):
+        if self.action in ('update', 'create', 'destroy'):
+            self.permission_classes = [StationOwnerPermission]
+        return super().get_permissions()
+
+    def get_throttles(self):
+        self.throttle_classes = []
+        if self.action == 'list':
+            self.throttle_classes.append(GetObservationAnononymousRateThrottle)
+            self.throttle_classes.append(GetObservationAuthenticatedRateThrottle)
+        return super().get_throttles()
+
+    def get_queryset(self):
+        if self.action == 'update':
+            queryset = Observation.objects.select_for_update()
+        else:
+            queryset = Observation.objects.prefetch_related('demoddata').select_related(
+                'ground_station', "waterfall_status_user", "author"
+            )
+        if isinstance(queryset, QuerySet):
+            # Ensure queryset is re-evaluated on each request.
+            queryset = queryset.all()
+        return queryset
+
+    def get_serializer_class(self):
+        """Returns the right serializer depending on http method that is used"""
+        if self.action == 'create':
+            return serializers.NewObservationSerializer
+        if self.action == 'update':
+            return serializers.UpdateObservationSerializer
+        return serializers.ObservationSerializer
+
+    def list(self, request, *args, **kwargs):
+        if request.GET.get('page'):
+            data = [
+                {
+                    'error': (
+                        'Parameter \'page\' is now deprecated, please use \'Link\' header for'
+                        ' getting URLs for next/previous pages.'
+                    )
+                }
+            ]
+            response = Response(data, status=status.HTTP_400_BAD_REQUEST)
+            response.exception = True
+            return response
+
+        return super().list(request, *args, **kwargs)
+
+    def create(self, request, *args, **kwargs):
+        """Creates observations from a list of observation data"""
+        serializer = self.get_serializer(data=request.data, many=True, allow_empty=False)
+        try:
+            serializer.is_valid(raise_exception=True)
+            observations = serializer.save()
+        except SerializerValidationError as error:
+            return Response(error.detail, status=self._get_validation_error_status(error))
+        except ValueError as error:
+            return Response(str(error), status=status.HTTP_400_BAD_REQUEST)
+
+        serialized_obs = serializers.ObservationSerializer(observations, many=True)
+        return Response(serialized_obs.data, status=status.HTTP_200_OK)
+
+    @staticmethod
+    def _iter_validation_error_codes(detail):
+        if isinstance(detail, dict):
+            for value in detail.values():
+                yield from ObservationView._iter_validation_error_codes(value)
+            return
+        if isinstance(detail, list):
+            for value in detail:
+                yield from ObservationView._iter_validation_error_codes(value)
+            return
+        code = getattr(detail, 'code', None)
+        if code:
+            yield code
+
+    @classmethod
+    def _get_validation_error_status(cls, error: SerializerValidationError) -> int:
+        codes = set(cls._iter_validation_error_codes(error.detail))
+        if 'forbidden' in codes:
+            return status.HTTP_403_FORBIDDEN
+        if codes.intersection({'overlap', 'scheduling_limit', 'conflict', 'constraint_failed'}):
+            return status.HTTP_409_CONFLICT
+        if 'range_to_pass' in codes:
+            return status.HTTP_400_BAD_REQUEST
+        if 'no_tle' in codes:
+            return status.HTTP_501_NOT_IMPLEMENTED
+        return status.HTTP_400_BAD_REQUEST
+
+    def update(self, request, *args, **kwargs):
+        """Updates observation with audio, waterfall or demoded data"""
+        observation_has_data = False

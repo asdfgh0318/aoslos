@@ -1,0 +1,7 @@
+sats 2900 in orbit 1710
+telemetries sample [[{'decoder': 'fo29'}], [{'decoder': 'iss'}]]
+sats with >=1 decoder entry 227 in orbit 99
+distinct decoders 168 [('ax25monitor', 17), ('geoscan', 13), ('sputnixusp', 7), ('mxl', 4), ('fox', 4)]
+Counter({'Unknown': 2884, 'Verified': 15, 'Partially Verified': 1})
+Counter({'dict': 2900})
+active-tx sats with decoder 96 of 1624

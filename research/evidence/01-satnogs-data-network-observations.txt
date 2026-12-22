@@ -1,0 +1,51 @@
+== g.json 25
+15698892 2026-12-22T18:45:30Z 2026-12-22T18:48:37Z future  EU1AEM FSK AX.100 Mode 5 - - demod 1 arch False
+15715525 2026-12-22T18:41:59Z 2026-12-22T18:48:05Z good  Sofia SAT Club - Hadji Boby UHF GFSK - - demod 7 arch False
+15715531 2026-12-22T18:41:54Z 2026-12-22T18:47:51Z good  Sofia SAT Club - Bay Ivan GFSK - - demod 6 arch False
+15702389 2026-12-22T18:41:43Z 2026-12-22T18:48:21Z good  EU1AEM FSK - - demod 3 arch False
+15714533 2026-12-22T18:41:34Z 2026-12-22T18:44:34Z good  EC4K BPSK payload wf demod 15 arch False
+15712767 2026-12-22T18:39:48Z 2026-12-22T18:50:05Z future  LSA GFSK - - demod 2 arch False
+15703468 2026-12-22T18:38:49Z 2026-12-22T18:46:19Z good  KN6BKT-433 GFSK payload wf demod 3 arch False
+15715320 2026-12-22T18:38:24Z 2026-12-22T18:41:24Z good  PE0SAT-31 GMSK USP payload wf demod 8 arch False
+15715326 2026-12-22T18:38:06Z 2026-12-22T18:41:06Z good  PE0SAT-12 GMSK USP payload wf demod 9 arch False
+15700057 2026-12-22T18:37:55Z 2026-12-22T18:44:26Z good  WH6GVF UHF FSK payload wf demod 5 arch False
+15700100 2026-12-22T18:37:48Z 2026-12-22T18:42:49Z good  KH6DAD-UHF EggNOG FSK payload wf demod 2 arch False
+15715024 2026-12-22T18:35:46Z 2026-12-22T18:42:11Z good  dm43 GMSK payload wf demod 20 arch False
+== n18.json 25
+15711206 2026-12-23T21:00:11Z 2026-12-23T21:05:37Z future  EU1AEM FSK - - demod 0 arch False
+15707502 2026-12-23T07:43:21Z 2026-12-23T07:52:24Z future  EU1AEM FSK - - demod 0 arch False
+15706056 2026-12-22T11:24:48Z 2026-12-22T11:33:16Z unknown  GS ChNord VHF/UHF DSB payload wf demod 0 arch False
+15711784 2026-12-22T09:40:30Z 2026-12-22T09:51:35Z unknown  Sofia SAT Club - Hadji Boby VHF DSB payload wf demod 0 arch False
+15699023 2026-12-22T09:36:00Z 2026-12-22T09:41:44Z unknown  EU1AEM FSK payload wf demod 0 arch False
+15699015 2026-12-22T07:56:05Z 2026-12-22T07:59:20Z unknown  EU1AEM FSK payload wf demod 0 arch False
+15708074 2026-12-21T21:20:28Z 2026-12-21T21:30:37Z unknown  Sofia SAT Club - LZ1GNU DSB payload wf demod 0 arch False
+15694363 2026-12-21T19:42:32Z 2026-12-21T19:48:49Z unknown  EU1AEM FSK payload wf demod 0 arch False
+15707612 2026-12-21T19:40:24Z 2026-12-21T19:47:31Z unknown  Sofia SAT Club - LZ1GNU DSB payload wf demod 0 arch False
+15701947 2026-12-21T12:29:32Z 2026-12-21T12:39:37Z good  STH_CBR_TRACKER BPSK payload wf demod 0 arch False
+15691058 2026-12-21T11:30:17Z 2026-12-21T11:40:57Z unknown  EU1AEM FSK payload wf demod 0 arch False
+15701888 2026-12-21T09:57:51Z 2026-12-21T10:02:49Z unknown  EC4K BPSK payload wf demod 0 arch False
+== fut.json 25
+15715249 2026-12-24T16:36:19Z 2026-12-24T16:42:52Z future  Swallowview FM - - demod 0 arch False
+15715040 2026-12-24T15:03:07Z 2026-12-24T15:07:11Z future  dm43 AFSK - - demod 0 arch False
+15715167 2026-12-24T11:11:36Z 2026-12-24T11:18:19Z future  OdysseyFive FM - - demod 0 arch False
+15712444 2026-12-24T10:06:14Z 2026-12-24T10:10:27Z future  Swallowview FM - - demod 0 arch False
+15713448 2026-12-24T08:53:01Z 2026-12-24T08:57:50Z future  DB0RBX AFSK - - demod 0 arch False
+15713549 2026-12-24T08:51:53Z 2026-12-24T08:59:40Z future  EA5WA Pobla Llarga FM - - demod 0 arch False
+15715039 2026-12-24T08:30:10Z 2026-12-24T08:36:35Z future  dm43 AFSK - - demod 0 arch False
+15713546 2026-12-24T07:15:18Z 2026-12-24T07:22:31Z future  EA5WA Pobla Llarga FM - - demod 0 arch False
+15711636 2026-12-24T07:14:58Z 2026-12-24T07:24:15Z future  DB0RBX AFSK - - demod 0 arch False
+15713306 2026-12-24T06:59:54Z 2026-12-24T07:06:23Z future  Norfolk - Back Yard SSTV - - demod 0 arch False
+15713311 2026-12-24T06:59:54Z 2026-12-24T07:06:23Z future  Norfolk - Back Yard UHF FSK - - demod 0 arch False
+15711245 2026-12-24T05:41:07Z 2026-12-24T05:48:36Z future  EU1AEM SSTV - - demod 0 arch False
+{
+ "payload": null,
+ "waterfall": null,
+ "demoddata": [
+  {
+   "payload_demod": "https://s3.eu-central-1.wasabisys.com/satnogs-network/data_obs/2026/12/22/18/15698892/data_15698892_2026-12-22T18-46-05"
+  }
+ ],
+ "archive_url": null,
+ "status": "future",
+ "waterfall_status": "unknown"
+}

@@ -1,0 +1,22 @@
+APT active tx 0 on in-orbit sats 0 []
+LRPT active tx 14 on in-orbit sats 14 ['METEOR M-1', 'METEOR M-2', 'METEOR M2-3', 'METEOR M2-4', 'METOP-A']
+HRPT active tx 11 on in-orbit sats 11 ['FengYun-1D', 'METEOR M-1', 'METEOR M-2', 'METEOR M-2-2', 'METEOR M2-4', 'NOAA 15', 'NOAA 18', 'NOAA 19', 'NOAA 9', 'NOAA-2']
+AHRPT active tx 9 on in-orbit sats 9 ['FENGYUN 3C', 'FENGYUN 3F', 'FengYun 3D', 'FengYun 3E', 'METOP-A', 'METOP-B', 'METOP-C']
+SSTV active tx 22 on in-orbit sats 20 ['Ariane 6 - Upper Stage', 'CSS (Tianhe)', 'GALAPAGOS-UTE-SWSU', 'ISS', 'JAMX01', 'Luca', 'Monitor-3', 'Monitor-4', 'QMR-KWT 2', 'SAKHACUBE-CHOLBON', 'SEEDS II', 'SONATE-2', 'TIROS-10', 'TeikyoSat-4']
+LoRa active tx 112 on in-orbit sats 107 ['2023-091T', '6GSTARLAB', 'AIST-ST', 'ALPHA', 'AstroLine-2', 'COSMOS 2606', 'CSTP-1.1', 'CSTP-1.2', 'CSTP-2.1', 'CSTP-2.11', 'CSTP-2.2', 'CSTP-4.1', 'CSTP-4.2', 'CSTP-4.3']
+DVB-S2 active tx 14 on in-orbit sats 14 ['239Alferov', 'BEE-1000', 'Colibri-S', 'ISS', 'Lobachevsky', 'M-SEL/CORTEZ', 'MARMOTSat', 'TANSAAFL-2', 'Vizard-ion', 'ÑuSat 32']
+APT NOAA 9 in orbit inactive 137620000 2019-06-15
+APT NOAA 9 in orbit inactive 137500000 2019-06-15
+APT NOAA 15 in orbit inactive 137500000 2024-01-25
+APT NOAA 15 in orbit inactive 137620000 2025-09-20
+APT NOAA 18 in orbit inactive 137912500 2025-09-20
+APT NOAA 18 in orbit inactive 137100000 2026-11-24
+APT NOAA 19 in orbit inactive 137100000 2025-09-20
+APT NOAA-2 in orbit inactive 137620000 2026-07-25
+APT NOAA-2 in orbit inactive 137500000 2026-07-25
+APT TIROS-N in orbit inactive 137500000 2023-09-01
+NOAA 15 in orbit None
+NOAA 18 in orbit None
+NOAA 19 in orbit None
+METEOR M2-3 in orbit None
+METEOR M2-4 in orbit None

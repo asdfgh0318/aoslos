@@ -1,0 +1,50 @@
+                                                                     with a Latency of less than 1 hour (may be
+                    All SEVIRI, FCI, IRS and LI Advanced             subject to fees)
+                    Image Products
+
+
+                    - All Advanced High Rate Picture                 All global and regional Level 1 data from:
+                    Transmission (AHRPT) Data
+                                                                     Metop instruments:
+                    - All global and regional Level 1 data from:     - ASCAT
+                    Metop instruments:
+                       - MHS                                         Metop-SG instruments:
+  Metop-series
+
+
+
+
+                       - GRAS                                         - SCA
+                       - GOME-2                                       - MWI
+                       - IASI                                         - 3MI
+                                                                      - ICI
+                    Metop-SG instruments:
+                      - MWS                                          (Without Charge)
+                      - RO
+                      - METimage
+                      - IASI-NG
+
+                                          Licensing
+
+1.   Access to Core Data and Products is granted to all users world-wide on a Free and
+     Unrestricted basis under a CC-BY-4.0 licence, regardless of when and how these are made
+     available to the user.
+
+2.   Access to Recommended Data is subject to licensing by EUMETSAT and, in specific
+     cases, a fee as set out in Article 14 and Annex I.
+
+In accordance with related agreements between EUMETSAT and NOAA establishing joint
+systems, EUMETSAT is entitled to establish access conditions for all data from the Metop
+satellites. However, EUMETSAT will not control access to the data from the NOAA instruments
+on the Metop satellites, unless in cases of data denial, as requested by NOAA.
+
+Data denial means that in case of a crisis or war situation, EUMETSAT may be requested by
+NOAA to deny access to direct-readout NOAA instrument data or global/regional products
+derived from the US instruments on the Metop first generation satellites.
+
+In these situations, only authorised users will continue to receive these data. During data denial,
+re-distribution by authorised users of data from NOAA instruments to any unauthorised third
+party is prohibited. In principle, data denial will not be implemented for more than 120 days,
+unless explicitly extended.
+
+Source https://www-cdn.eumetsat.int/files/2026-01/45173%20-%20Data_Policy.pdf (pdftotext, line ranges 300-325,343-350,636-650)

@@ -1,0 +1,50 @@
+[
+ {
+  "sat_id": "SCHX-0895-2361-9925-0309",
+  "norad_cat_id": 965,
+  "norad_follow_id": null,
+  "name": "TRANSIT 5B-5",
+  "names": "OPS 6582",
+  "image": "satellites/transit-o__1.jpg",
+  "status": "in orbit",
+  "decayed": null,
+  "launched": "1964-12-13T00:00:00Z",
+  "deployed": null,
+  "website": "",
+  "operator": "None",
+  "countries": "US",
+  "telemetries": [],
+  "updated": "2024-09-16T18:41:03.363197Z",
+  "citation": "https://secwww.jhuapl.edu/techdigest/Content/techdigest/pdf/V05-N04/05-04-Danchik.pdf https://www.satellitenwelt.de/transit_5b-5.htm",
+  "is_frequency_violator": false,
+  "associated_satellites": [],
+  "reception_status": "Unknown",
+  "reception_evidence": {
+   "urls": []
+  }
+ },
+ {
+  "sat_id": "AMOM-6643-5608-9156-4431",
+  "norad_cat_id": 1002,
+  "norad_follow_id": null,
+  "name": "LES-1",
+  "names": "Lincoln Experimental Satellite 1",
+  "image": "satellites/LES1-Star13A-Kick-Motor.jpg",
+  "status": "in orbit",
+  "decayed": null,
+  "launched": "1965-02-11T00:00:00Z",
+  "deployed": null,
+  "website": "",
+  "operator": "None",
+  "countries": "US",
+  "telemetries": [],
+  "updated": "2022-08-01T18:46:19.317207Z",
+  "citation": "https://github.com/happysat/Deadsat#23",
+  "is_frequency_violator": false,
+  "associated_satellites": [],
+  "reception_status": "Unknown",
+  "reception_evidence": {
+   "urls": []
+  }
+ }
+]

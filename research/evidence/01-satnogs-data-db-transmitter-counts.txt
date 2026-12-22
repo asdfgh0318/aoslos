@@ -1,0 +1,10 @@
+fetched 2026-12-22 https://db.satnogs.org/api/transmitters/?format=json total 5224
+service [('Unknown', 3663), ('Amateur', 1080), ('Space Operation', 109), ('Meteorological', 99), ('Earth Exploration', 67), ('Space Research', 66), ('Mobile', 50), ('Maritime', 23), ('Inter-satellite', 21), ('Radionavigational', 18), ('Radiolocation', 18), ('Aeronautical', 8), ('Fixed', 1), ('Broadcasting', 1)]
+mode [('FM', 1527), ('BPSK', 669), ('GMSK', 465), ('FSK', 428), ('CW', 397), ('GFSK', 285), ('LoRa', 228), ('AFSK', 224), ('FSK AX.100 Mode 5', 173), ('UNKNOWN', 137), ('GMSK USP', 116), ('QPSK', 79), ('SSTV', 52), ('USB', 43), ('MSK AX.100 Mode 5', 40), (None, 29), ('BPSK PMT-A3', 27), ('DVB-S2', 26), ('OQPSK', 24), ('FMN', 23), ('GFSK/BPSK', 23), ('DOKA', 20), ('LRPT', 18), ('FSK AX.25 G3RUH', 17), ('AHRPT', 12), ('PSK', 11), ('HRPT', 11), ('APT', 10), ('MSK', 10), ('PSK31', 7)]
+status [('active', 2924), ('inactive', 2300)]
+alive Counter({True: 2924, False: 2300})
+active&alive 2924
+active&alive service [('Unknown', 2191), ('Amateur', 386), ('Meteorological', 86), ('Space Operation', 81), ('Earth Exploration', 41), ('Space Research', 39), ('Mobile', 37), ('Radionavigational', 18), ('Radiolocation', 15), ('Inter-satellite', 12), ('Maritime', 11), ('Aeronautical', 6), ('Broadcasting', 1)]
+active&alive mode [('FM', 1069), ('BPSK', 370), ('FSK', 196), ('CW', 180), ('GMSK', 164), ('GFSK', 149), ('UNKNOWN', 133), ('LoRa', 112), ('FSK AX.100 Mode 5', 88), ('GMSK USP', 80), ('AFSK', 65), ('QPSK', 47), ('BPSK PMT-A3', 26), (None, 24), ('SSTV', 22), ('USB', 19), ('OQPSK', 17), ('FMN', 14), ('DVB-S2', 14), ('DOKA', 14), ('LRPT', 14), ('HRPT', 11), ('PSK', 10), ('MSK AX.100 Mode 5', 10), ('AHRPT', 9)]
+distinct sats all 2742 active 1624
+['alive', 'baud', 'citation', 'description', 'downlink_drift', 'downlink_drifted', 'downlink_high', 'downlink_low', 'frequency_violation', 'iaru_coordination', 'iaru_coordination_url', 'invert', 'itu_notification', 'mode', 'mode_id', 'norad_cat_id', 'norad_follow_id', 'params', 'sat_id', 'service', 'status', 'type', 'unconfirmed', 'updated', 'uplink_drift', 'uplink_drifted', 'uplink_high', 'uplink_low', 'uplink_mode', 'uuid']

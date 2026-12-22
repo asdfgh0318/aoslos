@@ -1,0 +1,48 @@
+Source: Prawo komunikacji elektronicznej, Dz.U. 2024 poz. 1221, https://dziennikustaw.gov.pl/D2024000122101.pdf (pdftotext, Art. 386-388)
+                    Tajemnica komunikacji elektronicznej oraz dane użytkowników końcowych
+     Art. 386. 1. Tajemnica komunikowania się w sieciach telekomunikacyjnych, zwana dalej „tajemnicą komunikacji
+elektronicznej”, obejmuje:
+1)   dane dotyczące użytkownika;
+2)   komunikat elektroniczny;
+3)   dane transmisyjne, które oznaczają dane przetwarzane do celów przekazywania komunikatów elektronicznych w sie-
+     ciach telekomunikacyjnych lub naliczania opłat za usługi komunikacji elektronicznej i mogą obejmować dane lokali-
+     zacyjne, które oznaczają wszelkie dane przetwarzane w sieci telekomunikacyjnej lub w ramach usług komunikacji
+     elektronicznej wskazujące położenie geograficzne telekomunikacyjnego urządzenia końcowego użytkownika usług
+     komunikacji elektronicznej;
+4)   dane o lokalizacji, które oznaczają dane lokalizacyjne wykraczające poza dane niezbędne do transmisji komunikatu
+     elektronicznego lub wystawienia rachunku;
+5)   dane o próbach uzyskania połączenia między zakończeniami sieci, w tym dane o nieudanych próbach połączeń, ozna-
+     czających połączenia między telekomunikacyjnymi urządzeniami końcowymi lub zakończeniami sieci, które zostały
+     zestawione i nie zostały odebrane przez użytkownika końcowego lub nastąpiło przerwanie zestawianych połączeń.
+     2. Zakazane jest przetwarzanie informacji objętych tajemnicą komunikacji elektronicznej, o których mowa w ust. 1
+pkt 2–5, przez osoby inne niż nadawca i odbiorca komunikatu elektronicznego, chyba że:
+1)   będzie to przedmiotem usługi lub będzie to niezbędne do jej wykonania;
+2)   nastąpi to za zgodą nadawcy lub odbiorcy, których dane te dotyczą;
+3)   dokonanie tych czynności jest niezbędne w celu rejestrowania komunikatów elektronicznych i związanych z nimi
+     danych transmisyjnych, stosowanego w zgodnej z prawem praktyce handlowej do celów zapewnienia dowodów trans-
+     akcji handlowej lub celów łączności w działalności handlowej;
+4)   będzie to konieczne z innych powodów przewidzianych ustawą lub przepisami odrębnymi.
+     3. Z wyjątkiem przypadków określonych w ustawie, przetwarzanie informacji objętych tajemnicą komunikacji elektro-
+nicznej, o których mowa w ust. 1 pkt 2–5, narusza obowiązek zachowania tajemnicy komunikacji elektronicznej.
+     4. Przepisów ust. 2 i 3 nie stosuje się do informacji ze swojej istoty jawnych, z przeznaczenia publicznych lub ujaw-
+nionych na podstawie postanowienia sądu wydanym w postępowaniu karnym, postanowienia prokuratora lub na podstawie
+odrębnych przepisów.
+     Art. 387. 1. Podmiot uczestniczący w wykonywaniu działalności komunikacji elektronicznej w publicznych sieciach
+telekomunikacyjnych oraz podmioty z nim współpracujące są obowiązane do zachowania tajemnicy komunikacji elektro-
+nicznej.
+    2. Podmioty, o których mowa w ust. 1, są obowiązane do zachowania należytej staranności, w zakresie uzasadnionym
+względami technicznymi lub ekonomicznymi, przy zabezpieczaniu urządzeń telekomunikacyjnych, publicznych sieci tele-
+komunikacyjnych oraz danych przed ujawnieniem tajemnicy komunikacji elektronicznej.
+Dziennik Ustaw                                                – 147 –                                           Poz. 1221
+
+      3. Osoba, która korzystając z urządzenia radiowego lub końcowego, zapoznała się z komunikatem elektronicznym dla
+niej nieprzeznaczonym, jest obowiązana do zachowania tajemnicy komunikacji elektronicznej. Przepisy art. 386 ust. 3 i 4
+stosuje się odpowiednio.
+     4. Nie stanowi naruszenia tajemnicy komunikacji elektronicznej zarejestrowanie przez organ wykonujący kontrolę
+działalności komunikacji elektronicznej komunikatu elektronicznego uzyskanego w sposób, o którym mowa w ust. 3, w celu
+udokumentowania faktu naruszenia przepisu ustawy.
+     Art. 388. Do wyłączenia odpowiedzialności dostawcy usług komunikacji elektronicznej oraz podmiotu umożliwiają-
+cego korzystanie z dostępu do publicznej sieci telekomunikacyjnej za pośrednictwem lokalnej sieci radiowej, za treść
+komunikatów elektronicznych, stosuje się art. 4 rozporządzenia Parlamentu Europejskiego i Rady (UE) 2022/2065 z dnia
+19 października 2022 r. w sprawie jednolitego rynku usług cyfrowych oraz zmiany dyrektywy 2000/31/WE (Dz. Urz. UE L 277
+z 27.10.2022, str. 1, z późn. zm.11)).

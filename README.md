@@ -1,10 +1,10 @@
 # Aoslos
 
-> **Draft, 22 Dec 2026.** Research is still running; where this file and `research/` disagree, `research/` governs. The name comes from AOS/LOS, acquisition and loss of signal: the moments a satellite rises above and sets below a station's horizon. (Local folder and early notes still say "OpenSpace", the first working name.)
+> **Draft, 22 Dec 2026.** Where this file and `research/` disagree, `research/` governs. The name comes from AOS/LOS, acquisition and loss of signal: the moments a satellite rises above and sets below a station's horizon. (Local folder and early notes still say "OpenSpace", the first working name.)
 
 ## The main idea
 
-Thousands of volunteers already run radio ground stations, and hundreds of satellites transmit signals anyone may receive. Together they form a **grid**: an open communications and data constellation that nobody owns and anybody can join. Today that grid is hard to see and hard to use unless you are a radio amateur.
+Volunteers around the world run radio ground stations (about 300 online at any moment, several thousand registered), and well over a thousand satellites transmit signals anyone may receive. Together they form a **grid**: an open communications and data constellation that nobody owns and anybody can join. Today that grid is hard to see and hard to use unless you are a radio amateur.
 
 This project makes the grid visible and usable for everyone, for free: one globe in the browser that shows what is in orbit, who on the ground can hear it, what it is sending, and lets you look and listen yourself. Open source, community run, built on top of existing open networks and not as a replacement for them.
 
@@ -26,8 +26,8 @@ This project makes the grid visible and usable for everyone, for free: one globe
 
 1. **Globe + catalogue (first version).** 3D Earth with every SatNOGS station and every tracked satellite moving in real time. Click a satellite: its transmitters, modes and latest received data. Click a station: what it can hear now and next.
 2. **Live listening.** Where a station owner agrees, hear VHF/UHF from that region in the browser. We start with stations and web receivers that are already publicly available.
-3. **Weather overlay.** Images received by nodes (APT/LRPT/HRPT), placed on the ground where they were taken, with official open imagery filling the gaps.
-4. **Messages through space.** Show what people send via satellites (voice repeaters, APRS and other packets) and flag distress signals responsibly.
+3. **Weather overlay.** Official open imagery as the base, plus images received by nodes placed where they were taken. In practice this means Meteor-M LRPT today: the NOAA APT satellites were retired in 2025 and very few stations can receive HRPT.
+4. **Messages through space.** Show what people send via satellites that relay it (APRS and other text packets first, voice later). The app is not an emergency service and does not publish distress-beacon identities or positions.
 5. **More modules.** Telemetry dashboards, "what can I hear from here now", network coverage gaps, interesting CubeSats with special sensors. Candidates are being researched.
 
 ## Why
@@ -38,9 +38,10 @@ This project makes the grid visible and usable for everyone, for free: one globe
 
 ## Status
 
-- Research in progress: `research/01`–`07` (SatNOGS data, live nodes and Meshtastic, weather imagery, globe technology and prior art, uplink messages and law, special satellites, architecture). Claims there are tagged as verified, secondary or unconfirmed.
-- No application code yet. Next: choose the name, then build the globe + catalogue.
-- The original brief is in `1.md`.
+- Research done and fact-checked: start with `research/00-synthesis.md`, details in `research/01`-`07`, raw evidence in `research/evidence/`. Claims are tagged verified, secondary or unconfirmed.
+- Related work: `confinia/overwatch` (AGPL) already shows 23 decodable satellites and their receiving stations on a globe. We add the full catalogue, live listening, weather and messages, and want to cooperate, not compete.
+- No application code yet. Next: globe + catalogue from a cached data snapshot (visitors never query SatNOGS directly).
+- Open decisions are listed at the end of the synthesis. The original brief is in `1.md`.
 
 ## People
 

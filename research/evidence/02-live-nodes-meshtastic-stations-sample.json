@@ -1,0 +1,79 @@
+[
+ {
+  "id": 1,
+  "name": "Hackerspace.gr 1",
+  "altitude": 104,
+  "min_horizon": 40,
+  "horizon_hard_limit": false,
+  "min_culmination": 10,
+  "min_culmination_hard_limit": false,
+  "lat": 38.01697,
+  "lng": 23.7314,
+  "qthlocator": "KM18ua",
+  "antenna": [
+   {
+    "frequency": 400000000,
+    "frequency_max": 460000000,
+    "band": "UHF",
+    "antenna_type": "cross-yagi",
+    "antenna_type_name": "Cross Yagi"
+   }
+  ],
+  "created": "2015-07-22T13:26:49Z",
+  "last_seen": "2022-10-05T12:49:26Z",
+  "observations": 10624,
+  "future_observations": 0,
+  "description": "Yaesu 5500, usrp b200, 2x X-Quad  Antenna 432 MHz, Power splitter, LNA (https://gitlab.com/rf-modules/rf-low-noise-amplifier), RF-Switch (https://gitlab.com/rf-modules/rf-modules), RF Power Amplifier (RA07H4047M)",
+  "client_version": "1.6",
+  "target_utilization": 100,
+  "image": "https://network-satnogs.freetls.fastly.net/media/ground_stations/269750681_642106180166521_5486265361356106346_n.jpg",
+  "success_rate": 72,
+  "owner": "aris12",
+  "is_connected": false,
+  "is_available": false,
+  "testing": true,
+  "status": "Offline"
+ },
+ {
+  "id": 2,
+  "name": "KB9JHU",
+  "altitude": 280,
+  "min_horizon": 5,
+  "horizon_hard_limit": false,
+  "min_culmination": 10,
+  "min_culmination_hard_limit": false,
+  "lat": 39.236,
+  "lng": -86.305,
+  "qthlocator": "EM69uf",
+  "antenna": [
+   {
+    "frequency": 400000000,
+    "frequency_max": 470000000,
+    "band": "UHF",
+    "antenna_type": "cross-yagi",
+    "antenna_type_name": "Cross Yagi"
+   },
+   {
+    "frequency": 135000000,
+    "frequency_max": 148000000,
+    "band": "VHF",
+    "antenna_type": "cross-yagi",
+    "antenna_type_name": "Cross Yagi"
+   }
+  ],
+  "created": "2015-07-22T14:24:10Z",
+  "last_seen": "2025-07-29T22:39:46Z",
+  "observations": 66064,
+  "future_observations": 0,
+  "description": "Yaesu G-5500 with M2 cross yagi antennas and S-band parabolic dish\r\n\r\nNOTE: S-band temporarily offline",
+  "client_version": "1.8.1",
+  "target_utilization": 100,
+  "image": "https://network-satnogs.freetls.fastly.net/media/ground_stations/kb9jhu_P52k3jV.png",
+  "success_rate": 77,
+  "owner": "cshields",
+  "is_connected": false,
+  "is_available": true,
+  "testing": true,
+  "status": "Offline"
+ }
+]

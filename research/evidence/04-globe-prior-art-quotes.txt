@@ -1,0 +1,17 @@
+# Verbatim passages seen 2026-12-22 (WebFetch extractions or curl)
+[celestrak gp-data-formats.php] "URGENT: We ran out of 5-digit catalog numbers on 2026-07-11. The official USSF SATCAT is now at 101750. All newly cataloged objects have 6-digit catalog numbers of 100000+ and GP data will not be available for them usi[ng the TLE format]" (curl, saved in 04-globe-prior-art-celestrak-gp-formats.txt)
+[celestrak] "CelesTrak only checks for new GP data once every 2 hours, so there is no need for you to check more often." (curl, same file)
+[celestrak] "Once the system sends more than 1,000 HTTP 403 errors (and now 301 and 404 errors, too) to an IP address in a day ... that IP address is put into the firewall and requires manual review" (curl)
+[celestrak, WebFetch only] 100 MB/day firewall warning; 50 HTTP errors per 2h limit [S-level: from summariser, not grepped]
+[space-track user agreement, WebFetch] "Limit API queries to less than 30 requests per 1 minute(s) and 300 requests per 1 hour(s)."; "USSPACECOM has provided express blanket approval for transfer/redistribution of basic SSA data and services" (conditioned on citation); "The User agrees not to transfer any data or technical information received from this website" ... without prior express approval.
+[keeptrack README, curl] README lines: "See [LICENSE] for the GNU Affero General Public License, version 3." ; "The hosted app includes commercial features from a private Pro module." ; WebFetch: "Do not use [KeepTrack marks] in your product name or domain, or imply endorsement without permission."; stack "TypeScript, WebGL 2, OOTK, Web Workers"
+[satellite.js CHANGELOG 7.0.0 2026-03-24] "Bulk Propagation API ... backed by C++ compiled to WASM, showing 3x to 12x improvement compared to `propagate` loop ... speed up is not guaranteed in all cases."
+[satellite.js CHANGELOG 7.2.0 2026-11-12] "add `alpha5ToNumber` ... decoding the Alpha-5 form used above 99999 (`A0000` = 100000, `Z9999` = 339999 ...)"
+[satellite.js blog/wasm] multi-thread needs SharedArrayBuffer + COOP/COEP headers.
+[satellite.js README] "OMM - preferred for new applications"
+[osiris README] "Next.js 16 and MapLibre GL"; package.json: maplibre-gl 6.7.0, next 16.4.6, react 19.2.4, satellite.js ^7.0.0, three ^0.187.0; Space row "NOAA SWPC, N2YO"; repo description ends with a crypto-token string; license MIT; created 2026-05-12; 12552 stars.
+[deck.gl GlobeView docs] "This class is experimental"; "Support for TileLayer and MVTLayer is experimental."; HeatmapLayer/ContourLayer unsupported.
+[n2yo API] limits per hour: TLE 1000, positions 1000, visual passes 100, radio passes 100, above 100; key required.
+[satnogs network API curl] /api/stations/ returned 4646 stations: Offline 4285, Online 315, Testing 46. db /api/satellites/ 2900 objects: in orbit 1710, re-entered 1146, future 43.
+[satnogs db tle curl] ISS TLE tle_source "Space-Track.org".
+[cesium community/blog via WebSearch, anecdotal] 8000 Entities ~18ms/frame vs PointPrimitiveCollection ~0.3ms; another user ~37,000 points 1-2 FPS.

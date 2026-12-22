@@ -1,0 +1,43 @@
+57:SATNOGS_NETWORK_API_QUERY_INTERVAL = _cast_or_none(int,
+59:                                                       'SATNOGS_NETWORK_API_QUERY_INTERVAL',
+61:SATNOGS_NETWORK_API_POST_INTERVAL = _cast_or_none(int,
+62:                                                  environ.get('SATNOGS_NETWORK_API_POST_INTERVAL',
+65:GNURADIO_UDP_PORT = 16886
+89:SATNOGS_STREAM_ARGS = environ.get('SATNOGS_STREAM_ARGS', None)
+95:ENABLE_IQ_DUMP = bool(strtobool(environ.get('ENABLE_IQ_DUMP', 'False')))
+96:IQ_DUMP_FILENAME = environ.get('IQ_DUMP_FILENAME', None)
+98:UDP_DUMP_HOST = environ.get('UDP_DUMP_HOST', None)
+99:UDP_DUMP_PORT = int(environ.get('UDP_DUMP_PORT', 57356))
+103:GR_SATELLITES_ZMQ_PORT = int(environ.get('GR_SATELLITES_ZMQ_PORT', 0))
+def post_data():
+    """PUT observation data back to Network API."""
+    LOGGER.debug('Post data started')
+
+    for fil in next(os.walk(settings.SATNOGS_OUTPUT_PATH))[2]:
+        file_path = os.path.join(*[settings.SATNOGS_OUTPUT_PATH, fil])
+        if (fil.startswith('receiving_satnogs') or fil.startswith('receiving_waterfall')
+                or fil.startswith('receiving_data') or not os.stat(file_path).st_size):
+            continue
+        if fil.startswith('satnogs'):
+            # This file is an audio file
+            if not settings.SATNOGS_UPLOAD_AUDIO_FILES:
+                keep_or_remove_file(fil)
+                continue
+            observation = {'payload': open(file_path, 'rb')}
+        elif fil.startswith('waterfall'):
+            # This file is a waterfall image
+            if not settings.SATNOGS_UPLOAD_WATERFALL_FILES:
+                keep_or_remove_file(fil)
+                continue
+            observation = {'waterfall': open(file_path, 'rb')}
+        elif fil.startswith('data'):
+SATNOGS_NETWORK_API_URL = environ.get('SATNOGS_NETWORK_API_URL',
+                                      'https://network.satnogs.org/api/')
+SATNOGS_NETWORK_API_QUERY_INTERVAL = _cast_or_none(int,
+                                                   environ.get(
+                                                       'SATNOGS_NETWORK_API_QUERY_INTERVAL',
+                                                       60))  # In seconds
+SATNOGS_NETWORK_API_POST_INTERVAL = _cast_or_none(int,
+                                                  environ.get('SATNOGS_NETWORK_API_POST_INTERVAL',
+                                                              180))  # In seconds
+SATNOGS_NETWORK_API_TIMEOUT = 1800  # In seconds

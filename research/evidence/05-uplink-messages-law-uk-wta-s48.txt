@@ -1,0 +1,41 @@
+ 
+	 http://www.legislation.gov.uk/ukpga/2006/36/section/48 Wireless Telegraphy Act 2006 An Act to consolidate enactments about wireless telegraphy. text text/xml en Statute Law Database 2026-11-06 Expert Participation 2026-04-06 
+	
+	 
+	
+	
+	
+	 
+	 
+	 
+	
+	
+	
+	
+	
+	 
+	 
+	
+	 
+	
+	 
+	
+	 
+	 Wireless Telegraphy Act 2006 Blanket amendment The Treaty of Lisbon (Changes in Terminology) Order 2011 art. 3 6 art. 3(2) art. 3(3) 4(2) 6(4) (5) art. 2 
+	
+ 
+	 
+	 
+ 
+ 
+ 
+ 
+	
+	 
+	 
+	 
+	 
+	 
+	 
+	 
+	 Part 2 Regulation of radio spectrum Chapter 5 Miscellaneous Misuse of wireless telegraphy Interception and disclosure of messages 48 1 A person commits an offence if, without lawful authority — a he uses wireless telegraphy apparatus with intent to obtain information as to the contents, sender or addressee of a message (whether sent by means of wireless telegraphy or not) of which neither he nor a person on whose behalf he is acting is an intended recipient, or b he discloses information as to the contents, sender or addressee of such a message. 2 A person commits an offence under this section consisting in the disclosure of information only if the information disclosed by him is information that would not have come to his knowledge but for the use of wireless telegraphy apparatus by him or by another person. 3 A person does not commit an offence under this section consisting in the disclosure of information if he discloses the information in the course of legal proceedings or for the purpose of a report of legal proceedings. 3A A person does not commit an offence under this section consisting in any conduct if the conduct— a constitutes an offence under section 3(1) of the Investigatory Powers Act 2016 (offence of unlawful interception), or b would do so in the absence of any lawful authority (within the meaning of section 6 of that Act). 4 A person who commits an offence under this section is liable on summary conviction to a fine not exceeding level 5 on the standard scale. 5 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . S. 48(5) omitted (27.6.2018) by virtue of Investigatory Powers Act 2016 (c. 25) , ss. 259(5) , 272(1) (with Sch. 9 paras. 7 , 8 , 10 ); S.I. 2018/652 , reg. 12(b) (with reg. 20 ) Words in s. 48(1) substituted (27.6.2018) by Investigatory Powers Act 2016 (c. 25) , ss. 259(3) , 272(1) (with Sch. 9 paras. 7 , 8 , 10 ); S.I. 2018/652 , reg. 12(b) (with reg. 20 ) S. 48(3A) inserted (27.6.2018) by Investigatory Powers Act 2016 (c. 25) , ss. 259(4) , 272(1) (with Sch. 9 paras. 7 , 8 , 10 ); S.I. 2018/652 , reg. 12(b) (with reg. 20 ) 

@@ -1,0 +1,19 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 22 Dec 2026 18:45:13 GMT
+content-type: application/json
+content-length: 3600006
+vary: Accept
+allow: GET, HEAD, OPTIONS
+expires: Tue, 22 Dec 2026 18:58:43 GMT
+cache-control: max-age=3600
+content-security-policy: style-src 'self' 'unsafe-inline' https://network-satnogs.freetls.fastly.net; default-src 'self' https://*.mapbox.com https://archive.org https://*.archive.org https://*.wasabisys.com https://network-satnogs.freetls.fastly.net; img-src 'self' https://*.gravatar.com https://*.mapbox.com https://*.satnogs.org https://*.wasabisys.com https://*.google-analytics.com data: blob: https://db-satnogs.freetls.fastly.net https://network-satnogs.freetls.fastly.net; script-src 'self' https://*.google-analytics.com 'unsafe-eval' https://network-satnogs.freetls.fastly.net; worker-src blob:; child-src blob:; frame-src blob:
+strict-transport-security: max-age=31536000; includeSubDomains
+x-content-type-options: nosniff
+referrer-policy: same-origin
+cross-origin-opener-policy: same-origin
+x-frame-options: DENY
+x-download-options: noopen
+x-permitted-cross-domain-policies: none
+x-xss-protection: 1; mode=block
+

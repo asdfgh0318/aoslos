@@ -1,0 +1,1 @@
+SondeHub /sondes?duration=1h on 2026-12-22 ~19:00Z returned 524 sondes; sample key Y4132822 RS41-SG Vaisala uploader G4NKV

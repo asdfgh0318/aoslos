@@ -1,0 +1,28 @@
+for an user account on aprs.fi - your API key can be found in the account settings ( My account ).
+ Terms: 
+ If you are going to distribute your application to others, please have each user apply for their own API key.
+Requests are rate limited per user account / API key, and having everyone use the same key will hit the limits faster.
+If your application requires using a constant API key (for example, the application is targeted to the masses
+your requirements, so that the rate limits can be tuned for the application. 
+ The application may only request data when it is actively needed by the end-user . Do not preload, pre-cache, or collect
+fetch it from aprs.fi, and cache it for some time so that you can reuse it in case some other user needs the
+The API limits the rate of requests to a sensible level, which can be adjusted if needed. 
+The limits are designed to protect aprs.fi from too heavy load, and to protect
+If your application hits the limits and you'd like to have a larger quota,
+should assume that the service is not available and slow down the rate of attempts using an
+Please upgrade your applications. Using https will keep your API keys safe.
+values being north for latitude and east for longitude. The responses only contain keys for data which is known.
+https://api.aprs.fi/api/get?name= OH7RDA &amp;what= loc &amp;apikey= APIKEY &amp;format=json
+https://api.aprs.fi/api/get?name= OH7RDA &amp;what= loc &amp;apikey= APIKEY &amp;format=xml
+The rate limiting limits the amount of API queries over time, not the amount of targets queried.
+Batch queries of multiple stations are faster for you and generate less load on the server.
+https://api.aprs.fi/api/get?name= OH7RDA,OH7AA &amp;what= loc &amp;apikey= APIKEY &amp;format=json
+https://api.aprs.fi/api/get?name= OH2TI &amp;what= wx &amp;apikey= APIKEY &amp;format=json
+https://api.aprs.fi/api/get?what= msg &amp;dst= OH2TI &amp;apikey= APIKEY &amp;format=json
+https://api.aprs.fi/api/get?name= OH2TI &amp;what= wx &amp;apikey= WRONGAPIKEY &amp;format=json
+	"description":"authentication failed: wrong API key"
+· Terms Of Service 
+ The application may only request data when it is actively needed by the end-user . Do not preload, pre-cache, or collect
+data using the API for archival purposes. Most private web sites only get a request once per few hours, so they should not
+update their data automatically every minute on the background, as it will only increase the load unnecessarily. 
+ The previous clause does not prohibit caching. Caching is good. When an user requests data from your service,

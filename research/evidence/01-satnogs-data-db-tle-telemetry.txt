@@ -1,0 +1,12 @@
+== tle/?format=json&norad_cat_id=25544
+[{"tle0":"0 ISS (ZARYA)","tle1":"1 25544U 98067A   26356.41438001  .00006286  00000-0  11819-3 0  9998","tle2":"2 25544  51.6325  88.4731 0006733 155.1090 205.0224 15.49955939600937","tle_source":"Space-Track.org","sat_id":"XSKZ-5603-1870-9019-3066","norad_cat_id":25544,"updated":"2026-12-22T16:47:06.014361Z"}]
+HTTP/2 200 
+== telemetry/?format=json&satellite=25544
+{"detail":"Authentication credentials were not provided."}
+HTTP/2 401 
+== satellites/?format=json&norad_cat_id=25544
+[{"sat_id":"XSKZ-5603-1870-9019-3066","norad_cat_id":25544,"norad_follow_id":null,"name":"ISS","names":"ZARYA, RS0ISS, NA1SS","image":"satellites/ISS.jpg","status":"in orbit","decayed":null,"launched":"1998-11-20T00:00:00Z","deployed":null,"website":"https://www.nasa.gov/mission_pages/station/main/index.html","operator":"None","countries":"RU,US","telemetries":[{"decoder":"iss"}],"updated":"2025-08-01T05:17:04.759872Z","citation":"dl7ndr","is_frequency_violator":false,"associated_satellites":[],"reception_status":"Unknown","reception_evidence":{"urls":[]}}]
+HTTP/2 200 
+== dashboard
+HTTP/2 200 
+server: nginx

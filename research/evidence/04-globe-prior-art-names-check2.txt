@@ -1,0 +1,8 @@
+openspace github-user:200 npm:200 pypi:200 dns com:n org:Y space:n
+earshot github-user:200 npm:404 pypi:200 dns com:Y org:Y space:n
+skyfoot github-user:200 npm:404 pypi:404 dns com:Y org:n space:n
+groundlink github-user:200 npm:404 pypi:404 dns com:Y org:Y space:Y
+orbitwatch github-user:404 npm:000 pypi:000 dns com:n org:n space:n
+aoslos github-user:404 npm:404 pypi:404 dns com:n org:n space:n
+satlisten github-user:404 npm:404 pypi:404 dns com:n org:n space:n
+downrange github-user:000 npm:404 pypi:404 dns com:n org:n space:n

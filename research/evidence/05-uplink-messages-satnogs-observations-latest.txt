@@ -1,0 +1,1 @@
+NOTE: the satellite__norad_cat_id filter was ignored by network.satnogs.org (same results for every NORAD); results above are NOT per-satellite and are void. Then API throttled (3377 s).

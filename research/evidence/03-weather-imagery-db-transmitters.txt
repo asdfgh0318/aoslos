@@ -1,0 +1,51 @@
+== 57166
+SARSAT L-Band BPSK 1544500000 active True
+Raw X-Band FM 8320000000 active True
+S-Band TLM FM 3405235000 active True
+Raw X-Band FM 8128000000 active True
+LRPT S-E RHCP D 80 kbps LRPT 137912500 active True
+LRPT S-E RHCP D 72 kbps LRPT 137900000 active True
+LRPT S-E RHCP D 72 kbps LRPT 137100000 active True
+LRPT S-E RHCP D 80 kbps LRPT 137100000 active True
+LRPT S-E RHCP D 80 kbps LRPT 137900000 active True
+LRPT IQ recording usage FSK 137900000 active True
+LRPT IQ recording usage FSK 137100000 active True
+HRPT BPSK 1700000000 active True
+== 59051
+LRPT S-E RHCP D 80 kbps LRPT 137912500 active True
+LRPT S-E RHCP D 80 kbps LRPT 137900000 active True
+LRPT S-E RHCP D 80 kbps LRPT 137100000 active True
+HRPT HRPT 1705000000 active True
+HRPT HRPT 1700000000 active True
+LRPT IQ recording usage FSK 137100000 active True
+SARSAT L-band BPSK 1544500000 active True
+LRPT S-E RHCP D 72 kbps LRPT 137100000 active True
+LRPT S-E RHCP D 72 kbps LRPT 137900000 active True
+LRPT IQ recording usage FSK 137900000 active True
+== 25338
+SARSAT L-Band BPSK 1544500000 active True
+HRPT HRPT 1702500000 active True
+Direct Sounder Broadcast DSB 137350000 active True
+Direct Sounder Broadcast DSB 137770000 inactive False
+APT Transmission APT 137500000 inactive False
+APT APT 137620000 inactive False
+S-band telemetry BPSK 2247490000 inactive False
+== 28654
+ARGOS-3 A-DCS 465.9875MHz BPSK 465987500 active True
+SARSAT L-Band BPSK 1544500000 active True
+HRPT Downlink HRPT 1707000000 active True
+Direct Sounder Broadcast DSB 137350000 active True
+Noaa 18 SGLS channel BPSK 2247484000 active True
+GAC (active over Eastern US) FMN 1698000000 active True
+APT IQ Recording FSK 137912500 active True
+APT Downlink APT 137912500 inactive False
+APT Downlink APT 137100000 inactive False
+== 33591
+ARGOS-3 A-DCS 465.9875MHz BPSK PMT-A3 465987500 active True
+SARSAT L-Band BPSK 1544500000 active True
+HRPT Downlink HRPT 1698000000 active True
+137.932 FM 137932000 active True
+Direct Sounder Broadcast DSB 137770000 active True
+Telemetry BPSK 2247500000 active True
+GAC - LHCP (active over Norway) FM 1702500000 active True
+APT Downlink APT 137100000 inactive False
