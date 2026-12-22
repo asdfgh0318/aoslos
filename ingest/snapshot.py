@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build web/data/snapshot.json from the public SatNOGS APIs.
 
-Four requests in total (satellites, transmitters, TLE, stations). The web page
+Four requests (satellites, transmitters, TLE, stations) plus two pages of recent observations. The web page
 reads only the snapshot, so visitors never query SatNOGS. Do not run this more
 than once an hour: the stations endpoint is cached upstream for an hour anyway.
 
@@ -20,6 +20,7 @@ SOURCES = {
     "tle": "https://db.satnogs.org/api/tle/?format=json",
     "stations": "https://network.satnogs.org/api/stations/?format=json",
 }
+OBSERVATIONS = "https://network.satnogs.org/api/observations/?format=json&status=good"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "data" / "snapshot.json"
 CACHE = ROOT / "ingest" / "cache"
@@ -40,8 +41,36 @@ def fetch(name, url, max_age_s=3600):
     return data
 
 
+def recent_observations(pages=2):
+    """Latest observations rated good. Anonymous use is limited to 60 requests an hour and the
+    limit is often hit sooner, so on any error the previous copy (possibly empty) is kept."""
+    path = CACHE / "observations.json"
+    try:
+        obs, url = [], OBSERVATIONS
+        for _ in range(pages):
+            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                obs += json.loads(r.read())
+                link = r.headers.get("Link", "")
+            nxt = [part.split(";")[0].strip(" <>") for part in link.split(",") if 'rel="next"' in part]
+            if not nxt:
+                break
+            url = nxt[0]
+            time.sleep(3)
+        path.write_text(json.dumps(obs))
+    except Exception as err:  # throttled (HTTP 429) or offline
+        print(f"observations not refreshed: {err}", file=sys.stderr)
+        obs = json.loads(path.read_text()) if path.exists() else []
+    return [{
+        "id": o["id"], "end": o["end"], "station": o["ground_station"], "sat": o["sat_id"],
+        "norad": o["norad_cat_id"], "mode": o["transmitter_mode"], "freq": o["observation_frequency"],
+        "frames": len(o["demoddata"] or []),
+    } for o in obs]
+
+
 def main():
     raw = {name: fetch(name, url) for name, url in SOURCES.items()}
+    recent = recent_observations()
 
     tle = {t["sat_id"]: [t["tle1"], t["tle2"]] for t in raw["tle"]}
     tx_by_sat = {}
@@ -100,13 +129,15 @@ def main():
         "attribution": "SatNOGS DB and SatNOGS Network, CC BY-SA 4.0, Libre Space Foundation",
         "satellites": sats,
         "stations": stations,
+        "recent": recent,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(snap, separators=(",", ":"), ensure_ascii=False))
     drawn = sum(1 for s in sats if s["tle"])
     online = sum(1 for g in stations if g["status"] == "Online")
     print(f"{OUT}: {OUT.stat().st_size/1e6:.1f} MB, {len(sats)} satellites in orbit "
-          f"({drawn} with orbit data), {len(stations)} stations ({online} online)")
+          f"({drawn} with orbit data), {len(stations)} stations ({online} online), "
+          f"{len(recent)} recent observations")
 
 
 if __name__ == "__main__":

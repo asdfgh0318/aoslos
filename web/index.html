@@ -13,6 +13,8 @@
   #top { top:12px; left:12px; padding:10px 12px; width:300px; }
   #top h1 { margin:0 0 2px; font-size:17px; letter-spacing:.04em; }
   #top p { margin:0 0 8px; color:var(--dim); font-size:12px; }
+  button { background:#1c2633; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; font:inherit; cursor:pointer; white-space:nowrap; }
+  button:hover { background:#263241; }
   input[type=search], select { width:100%; box-sizing:border-box; background:#0b1017; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
   .row { display:flex; gap:6px; margin-top:6px; }
   label.chk { display:flex; align-items:center; gap:6px; margin-top:6px; color:var(--dim); font-size:12px; }
@@ -51,7 +53,18 @@
     <select id="svc" title="Radio service"><option value="">All services</option></select>
     <select id="mode" title="Modulation"><option value="">All modes</option></select>
   </div>
+  <div class="row">
+    <select id="base" title="Map imagery">
+      <option value="s2">Map: Sentinel-2, detailed</option>
+      <option value="viirs">Map: yesterday's clouds (NASA)</option>
+      <option value="ne">Map: Natural Earth, simple</option>
+    </select>
+    <button id="recent" type="button">Recently heard</button>
+  </div>
   <label class="chk"><input id="offline" type="checkbox"> Show offline stations</label>
+  <label class="chk"><input id="cover" type="checkbox"> Station coverage for a 550 km orbit</label>
+  <label class="chk"><input id="shade" type="checkbox" checked> Day and night shading</label>
+  <p style="margin:8px 0 0">Click anywhere on the Earth to see what can be heard from there.</p>
   <div id="legend">
     <span class="dot" style="background:#5ec8ff"></span>satellite with an active transmitter<br>
     <span class="dot" style="background:#56677a"></span>satellite, no active transmitter<br>
@@ -64,7 +77,7 @@
 
 <div id="foot" class="box">Data: <a href="https://db.satnogs.org" target="_blank" rel="noopener">SatNOGS DB</a> and
   <a href="https://network.satnogs.org" target="_blank" rel="noopener">SatNOGS Network</a>, CC BY-SA 4.0, Libre Space Foundation ·
-  snapshot <span id="gen">–</span> · globe: CesiumJS, Natural Earth</div>
+  snapshot <span id="gen">–</span> · map: <span id="basecredit">–</span></div>
 
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.124/Build/Cesium/Cesium.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>

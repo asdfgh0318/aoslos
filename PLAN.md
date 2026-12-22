@@ -1,0 +1,68 @@
+# Plan (written 22 Dec 2026, end of the first session)
+
+Read with `research/00-synthesis.md`. This file is the work queue; the research governs facts.
+
+## Where we are
+
+- Public repo, research done and fact-checked, globe + catalogue running locally (`README.md`, "Run it").
+- In the page now: satellites and stations, transmitters per satellite, live position, orbit, footprint, stations in view; click anywhere for "what can be heard from here" with passes for the next 2 hours; station coverage circles; feed of recent good observations; three map layers (Sentinel-2, yesterday's clouds from NASA, Natural Earth); shareable links.
+- Zoom bug fixed (wheel zoom crashed when a satellite dot was under the cursor).
+- Not built: anything that needs a server of ours. Everything so far is a static page plus one snapshot file.
+
+## Needed from Adam before the next session
+
+1. **SatNOGS account and API token** (network.satnogs.org, profile page). Without it we get 60 requests an hour and are often cut off after 8-20. Put it in `~/.config/aoslos/satnogs_token`, never in the repo.
+2. **Licence**: AGPL-3.0 proposed. The repo is public with no licence file.
+3. **Scope of the communications mode** (see below): amateur-service traffic only? Show callsigns? Keep audio or only text?
+4. NLnet application (deadline 3 Jan 2027, 12:00 CET), yes or no. The text has to be written by a person.
+5. Is `simplifaisoul/osiris` the "Osiris" you meant?
+
+## Communications mode (Adam's request, 22 Dec)
+
+Goal: when someone talks through a satellite and any ground station picks it up, it pops up on the globe; speech is transcribed, Morse is decoded. Also: signals in direct range of a station.
+
+What the research allows:
+
+- A station hears the satellite's downlink. So this works for satellites that re-transmit people: FM voice repeaters, linear transponders, digipeaters (APRS via ISS), and for Morse beacons.
+- SatNOGS has no live stream. Audio (`.ogg`) is uploaded minutes after the pass. So the pop-up comes a few minutes after the contact, not during it. Live needs our own node agent (later).
+- Signals in direct range of a station that do not go through a satellite are not in SatNOGS at all. That is the node agent again.
+- Law and privacy (report 05): amateur-service traffic is the safe scope. No callsign-to-name lookups, no distress-beacon identities or positions, short retention, a takedown route. Voice transcription of amateur contacts had no legal opinion; treat as open.
+
+Pipeline to build (server side, Python):
+
+1. `comms/find.py`: list voice and Morse transmitters from the snapshot (modes FM, FMN, SSB/USB/LSB, CW; type Transponder or Transceiver for voice), then poll good observations for those satellites with the token. Cache; never re-fetch an observation.
+2. `comms/fetch.py`: download each observation's audio once into `data/audio/` (not in git).
+3. `comms/speech.py`: faster-whisper, model `small` (already cached on pocket3, `base` as fallback), CPU, voice-activity filter on. Output: segments with time offsets, language, confidence. Drop segments below a confidence threshold instead of showing guesses.
+4. `comms/morse.py`: tone detection, envelope, timing clustering, decode to text with estimated speed. Test first on synthetic Morse at several speeds and noise levels, then on real CW beacon observations where the expected callsign is known from the catalogue.
+5. `comms/callsigns.py`: extract callsign-shaped tokens from transcripts and Morse text (regex for ITU formats). No lookups.
+6. Output `web/data/comms.json`: time, satellite, station, kind (voice/morse/packet), text, confidence, link to the SatNOGS observation.
+7. Page: "Communications" feed and pop-ups at the receiving station, line to the satellite, text with a confidence mark, link to the audio at SatNOGS. Clear label: machine transcription, may be wrong.
+8. Text packets (no speech model needed): AX.25/APRS frames already decoded by SatNOGS (`demoddata`), then APRS-IS filtered to satellite digipeaters.
+
+Checks before calling it done: Morse decoder passes the synthetic tests and reads at least 3 real beacons correctly; speech tested on at least 5 real FM-satellite recordings with the transcripts read by a person; a page test shows the pop-up; no request goes from the browser to SatNOGS.
+
+Known risks: satellite FM audio is noisy with several people talking at once, so transcripts may be poor; some "active" voice satellites are dead (trust recent observations, not the catalogue flag); the token limit (240 requests an hour for observations).
+
+## Other modules, in order
+
+| # | Module | What it does | Needs |
+|---|---|---|---|
+| 1 | Communications mode | above | token, small server or cron on pocket3 |
+| 2 | Coverage gap map | where a new station would add the most pass time; today's circles become a computed heat map | nothing new |
+| 3 | Telemetry pages | decoded values for the ~96 satellites that have decoders; start from the SatNOGS dashboard or overwatch's free API | agree with overwatch first |
+| 4 | Public receivers near a place | links to OpenWebRX/WebSDR sites near the clicked point | terms of receiverbook.de unclear: link out only |
+| 5 | Weather layer | Meteor-M LRPT images from the few stations that produce them, placed from the orbit; NASA layer already in | SatDump or satpy for projection |
+| 6 | Node agent | owner opt-in live audio, and direct-range signals | agree rules with Libre Space; a test station |
+| 7 | Meshtastic | text-only alerts and heartbeats | after 6 |
+| 8 | Radiosondes (SondeHub), APRS | extra open layers | nothing new |
+
+Also to do: tests in the repo (the browser test lives only in a scratch folder), a web worker for propagation, pin the CDN libraries or vendor them, write to Libre Space and to the overwatch author before any public launch.
+
+## Workflow for the next session
+
+Script: `workflows/next-session.js` (untested draft; run with the Workflow tool, `scriptPath` pointing at it). Agents run on Sonnet; the final integration and the read-through of real transcripts stay with the session model.
+
+1. **Scout (main session, no agents):** check the token works, check the throttle, list voice and CW satellites that have good observations in the last 7 days. If there are none for voice, the speech part is tested on older recordings and reported as such.
+2. **Build, in parallel, each in its own worktree:** (a) find + fetch, (b) speech, (c) Morse with tests, (d) packets, (e) page feed and pop-ups against a fixture `comms.json`, (f) coverage gap map.
+3. **Verify:** one reviewer per piece runs its tests and tries to break it; findings go back to the builder once.
+4. **Integrate (main session):** merge, run the whole pipeline on real observations, read the transcripts, browser test, update README, commit.
