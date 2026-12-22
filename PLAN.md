@@ -55,6 +55,8 @@ What the research allows:
 
 Live pipeline: pass predictor says which repeater is over which live receiver now -> audio stream (Opus) -> browser plays it -> the same stream goes through streaming speech-to-text and the Morse decoder in chunks of a few seconds -> text, callsigns and call-for-help flags appear on the globe with a delay of seconds. So the speech model must also be judged on streaming use on a CPU, not only on accuracy.
 
+**Detection of such activity (Adam, 22 Dec):** the app must notice by itself that someone is using a repeater, not wait for a person to listen. On every live stream run an activity detector: signal level above the noise floor on the repeater's downlink, then classify what it is (voice, Morse, data burst, empty carrier). Each detection is an event: satellite, receiving station, start, duration, kind, signal strength. Events drive the pop-ups on the globe ("someone is talking through SO-50 over Poland now"), start the transcription only when there is something to transcribe, and are kept as a history per repeater (how busy, at what hours, over which regions). The same detector runs over SatNOGS recordings for the archive.
+
 Order: (1) QO-100 live with transcription, because it needs no pass and no node; (2) live links to public receivers per pass; (3) node agent on one station, then opt-in for others. Scope stays the amateur service.
 
 Pipeline to build for the archive route (server side, Python):
