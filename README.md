@@ -40,8 +40,19 @@ This project makes the grid visible and usable for everyone, for free: one globe
 
 - Research done and fact-checked: start with `research/00-synthesis.md`, details in `research/01`-`07`, raw evidence in `research/evidence/`. Claims are tagged verified, secondary or unconfirmed.
 - Related work: `confinia/overwatch` (AGPL) already shows 23 decodable satellites and their receiving stations on a globe. We add the full catalogue, live listening, weather and messages, and want to cooperate, not compete.
-- No application code yet. Next: globe + catalogue from a cached data snapshot (visitors never query SatNOGS directly).
+- First version of the globe + catalogue works locally (see below). No licence file yet: AGPL-3.0 is proposed, the decision is open.
 - Open decisions are listed at the end of the synthesis. The original brief is in `1.md`.
+
+## Run it
+
+```
+python3 ingest/snapshot.py          # 4 requests to SatNOGS, at most once an hour; writes web/data/snapshot.json
+cd web && python3 -m http.server 8765
+```
+
+Open `http://127.0.0.1:8765`. The page reads only the snapshot, so visitors never query SatNOGS. It draws every in-orbit satellite that has orbit data in SatNOGS DB and every registered station. Click a satellite for its transmitters, live position, footprint and the stations that have it in view; click a station for its antennas and what it could hear right now. Links can be shared: `#sat=25544`, `#station=2`.
+
+"What it could hear" is geometry plus the antenna's frequency range. It is not proof of reception: the catalogue's "active" flag is often stale.
 
 ## People
 

@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Build web/data/snapshot.json from the public SatNOGS APIs.
+
+Four requests in total (satellites, transmitters, TLE, stations). The web page
+reads only the snapshot, so visitors never query SatNOGS. Do not run this more
+than once an hour: the stations endpoint is cached upstream for an hour anyway.
+
+Data: SatNOGS DB and SatNOGS Network, CC BY-SA 4.0, Libre Space Foundation.
+"""
+import json
+import pathlib
+import sys
+import time
+import urllib.request
+
+UA = "aoslos-ingest/0.1 (open-source globe; https://github.com/asdfgh0318/aoslos)"
+SOURCES = {
+    "satellites": "https://db.satnogs.org/api/satellites/?format=json",
+    "transmitters": "https://db.satnogs.org/api/transmitters/?format=json",
+    "tle": "https://db.satnogs.org/api/tle/?format=json",
+    "stations": "https://network.satnogs.org/api/stations/?format=json",
+}
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "web" / "data" / "snapshot.json"
+CACHE = ROOT / "ingest" / "cache"
+
+
+def fetch(name, url, max_age_s=3600):
+    """Return parsed JSON, reusing a local copy younger than max_age_s."""
+    CACHE.mkdir(exist_ok=True)
+    path = CACHE / f"{name}.json"
+    if path.exists() and time.time() - path.stat().st_mtime < max_age_s:
+        return json.loads(path.read_text())
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    with urllib.request.urlopen(req, timeout=180) as r:
+        raw = r.read()
+    data = json.loads(raw)
+    path.write_bytes(raw)
+    time.sleep(2)
+    return data
+
+
+def main():
+    raw = {name: fetch(name, url) for name, url in SOURCES.items()}
+
+    tle = {t["sat_id"]: [t["tle1"], t["tle2"]] for t in raw["tle"]}
+    tx_by_sat = {}
+    for t in raw["transmitters"]:
+        tx_by_sat.setdefault(t["sat_id"], []).append({
+            "d": t["description"],
+            "type": t["type"],
+            "mode": t["mode"],
+            "dl": t["downlink_low"],
+            "ul": t["uplink_low"],
+            "baud": t["baud"],
+            "svc": t["service"],
+            "active": t["status"] == "active",
+        })
+
+    sats = []
+    for s in raw["satellites"]:
+        if s["status"] != "in orbit":
+            continue
+        sats.append({
+            "id": s["sat_id"],
+            "norad": s["norad_cat_id"],
+            "name": s["name"],
+            "aka": s["names"],
+            "op": s["operator"] if s["operator"] != "None" else "",
+            "cc": s["countries"],
+            "launched": (s["launched"] or "")[:10],
+            "web": s["website"],
+            "decoder": bool(s["telemetries"]),
+            "tle": tle.get(s["sat_id"]),
+            "tx": sorted(tx_by_sat.get(s["sat_id"], []), key=lambda t: not t["active"]),
+        })
+
+    stations = []
+    for g in raw["stations"]:
+        if g["lat"] is None or g["lng"] is None:
+            continue
+        stations.append({
+            "id": g["id"],
+            "name": g["name"],
+            "lat": g["lat"],
+            "lng": g["lng"],
+            "alt": g["altitude"] or 0,
+            "status": g["status"],
+            "horizon": g["min_horizon"] or 0,
+            "qth": g["qthlocator"],
+            "ant": [{"f0": a["frequency"], "f1": a["frequency_max"], "band": a["band"],
+                     "type": a["antenna_type_name"]} for a in g["antenna"]],
+            "obs": g["observations"],
+            "seen": (g["last_seen"] or "")[:10],
+            "desc": (g["description"] or "")[:400],
+        })
+
+    snap = {
+        "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "attribution": "SatNOGS DB and SatNOGS Network, CC BY-SA 4.0, Libre Space Foundation",
+        "satellites": sats,
+        "stations": stations,
+    }
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps(snap, separators=(",", ":"), ensure_ascii=False))
+    drawn = sum(1 for s in sats if s["tle"])
+    online = sum(1 for g in stations if g["status"] == "Online")
+    print(f"{OUT}: {OUT.stat().st_size/1e6:.1f} MB, {len(sats)} satellites in orbit "
+          f"({drawn} with orbit data), {len(stations)} stations ({online} online)")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
