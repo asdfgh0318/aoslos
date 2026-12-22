@@ -43,7 +43,7 @@ This project makes the grid visible and usable for everyone, for free: one globe
 - Research done and fact-checked: start with `research/00-synthesis.md`, details in `research/01`-`07`, raw evidence in `research/evidence/`. Claims are tagged verified, secondary or unconfirmed.
 - Related work: `confinia/overwatch` (AGPL) already shows 23 decodable satellites and their receiving stations on a globe. We add the full catalogue, live listening, weather and messages, and want to cooperate, not compete.
 - The globe + catalogue works locally (see below): satellites, stations, transmitters, orbits, footprints, passes for any clicked point, station coverage, a feed of recent receptions, three map layers.
-- Public internet receivers (WebSDR, OpenWebRX, KiwiSDR) are a layer on the globe, as a way to listen live where there is no SatNOGS station. Build the list with `python3 ingest/receivers.py`. Added at the end of the first session and not fully tested.
+- Public internet receivers (WebSDR, OpenWebRX, KiwiSDR) are a layer on the globe, as a way to listen live where there is no SatNOGS station. Build the list with `python3 ingest/receivers.py`. Added at the end of the first session; tested once by an automated browser run.
 - Not built yet: the interpreters (speech, Morse, packets, telemetry, images) and the communications feed. `PLAN.md` is the work queue; `workflows/next-session.js` is the draft of the next build run.
 - No licence file yet: AGPL-3.0 is proposed, the decision is open.
 - Open decisions are listed at the end of the synthesis. The original brief is in `1.md`.
