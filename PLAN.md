@@ -2,6 +2,22 @@
 
 Read with `research/00-synthesis.md`. This file is the work queue; the research governs facts.
 
+## Guiding requirement (Adam, 22 Dec 2026)
+
+The app must have **built-in interpretation of every kind of data we can receive**: sound, pictures, navigation, anything else. A visitor should never get a raw file and be told to decode it elsewhere. Every transmitter mode in the catalogue therefore maps to an interpreter, and the globe shows the interpreted result.
+
+| Kind of signal | Interpreter to build in | Shown as |
+|---|---|---|
+| Voice (FM, SSB) | speech-to-text | transcript with confidence, audio link |
+| Morse (CW) | Morse decoder | text, callsign, speed |
+| Text packets (AX.25, APRS, LoRa) | frame parser | sender, message, position if the sender published one |
+| Telemetry (BPSK, FSK, GMSK ...) | per-satellite decoders (satnogs-decoders, gr-satellites) | named values, charts, health |
+| Pictures (SSTV, LRPT, HRPT, camera downlinks) | image decoders (SatDump and others) | image, placed on the ground where it was taken when possible |
+| Navigation and tracking (GNSS, AIS, ADS-B, radiosondes) | position decoders or existing open feeds | tracks and points on the globe |
+| Anything not yet understood | signal identification on the waterfall | "unknown signal", with what is known about it |
+
+When choosing what to build next, prefer the interpreter that turns the most received data into something a person can read. A mode with no interpreter is shown as such, so the gaps are visible.
+
 ## Where we are
 
 - Public repo, research done and fact-checked, globe + catalogue running locally (`README.md`, "Run it").

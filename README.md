@@ -30,6 +30,8 @@ This project makes the grid visible and usable for everyone, for free: one globe
 4. **Messages through space.** Show what people send via satellites that relay it (APRS and other text packets first, voice later). The app is not an emergency service and does not publish distress-beacon identities or positions.
 5. **More modules.** Telemetry dashboards, "what can I hear from here now", network coverage gaps, interesting CubeSats with special sensors. Candidates are being researched.
 
+**One rule for all of it:** the app interprets every kind of data it can receive, itself: sound becomes text, Morse becomes letters, telemetry becomes named values, image downlinks become pictures on the map, navigation signals become tracks. Nobody should need separate decoding software.
+
 ## Why
 
 - **Access.** Space technology is mostly closed and expensive. The signals overhead are not. A person with a browser should be able to use them.
