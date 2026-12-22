@@ -55,6 +55,16 @@ Pipeline to build (server side, Python):
 7. Page: "Communications" feed and pop-ups at the receiving station, line to the satellite, text with a confidence mark, link to the audio at SatNOGS. Clear label: machine transcription, may be wrong.
 8. Text packets (no speech model needed): AX.25/APRS frames already decoded by SatNOGS (`demoddata`), then APRS-IS filtered to satellite digipeaters.
 
+Speech model (Adam, 22 Dec): use a small transcription model; Adam named "transcribe 2" or a "nano" model as candidates. Neither name is checked yet. First task of the speech piece: compare the candidates Adam means with faster-whisper `small`/`base` (already on pocket3) on the same real FM-satellite recordings, for accuracy on noisy audio, speed on a CPU, licence, and whether it runs locally (audio should not be sent to a paid outside service by default).
+
+Calls for help (Adam, 22 Dec): the feed should show when someone calls for help through a small satellite such as a CubeSat repeater or digipeater.
+
+- Detect in the interpreted text, whatever the source: "mayday", "pan-pan", "SOS", "emergency", "help" and their equivalents in other languages in voice transcripts; `SOS` (...---...) in Morse; emergency status in APRS packets.
+- Show it as **"possible call for help"**, pinned at the top of the feed and marked on the globe at the receiving station, with time, satellite, the exact text heard, the confidence, and the audio link so a person can listen.
+- Say plainly next to it: machine detection, may be wrong, Aoslos is not an emergency service, and what a listener should do (contact the national emergency number or the radio regulator; the official guidance still has to be looked up, see research 05 "Could not retrieve").
+- Still excluded: identities and positions from Cospas-Sarsat 406 MHz beacons, and any automatic forwarding to authorities.
+- Test with recordings we make ourselves (spoken and keyed test phrases mixed into real satellite noise), never by transmitting a false distress call.
+
 Checks before calling it done: Morse decoder passes the synthetic tests and reads at least 3 real beacons correctly; speech tested on at least 5 real FM-satellite recordings with the transcripts read by a person; a page test shows the pop-up; no request goes from the browser to SatNOGS.
 
 Known risks: satellite FM audio is noisy with several people talking at once, so transcripts may be poor; some "active" voice satellites are dead (trust recent observations, not the catalogue flag); the token limit (240 requests an hour for observations).

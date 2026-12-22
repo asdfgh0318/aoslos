@@ -27,7 +27,7 @@ This project makes the grid visible and usable for everyone, for free: one globe
 1. **Globe + catalogue (first version).** 3D Earth with every SatNOGS station and every tracked satellite moving in real time. Click a satellite: its transmitters, modes and latest received data. Click a station: what it can hear now and next.
 2. **Live listening.** Where a station owner agrees, hear VHF/UHF from that region in the browser. We start with stations and web receivers that are already publicly available.
 3. **Weather overlay.** Official open imagery as the base, plus images received by nodes placed where they were taken. In practice this means Meteor-M LRPT today: the NOAA APT satellites were retired in 2025 and very few stations can receive HRPT.
-4. **Messages through space.** Show what people send via satellites that relay it (APRS and other text packets first, voice later). The app is not an emergency service and does not publish distress-beacon identities or positions.
+4. **Communications.** When someone talks through a satellite that relays it and any ground station picks it up, it appears on the globe: speech transcribed by a small speech model, Morse decoded, text packets parsed. A possible call for help ("mayday", SOS) through a small satellite is flagged at the top with the audio link. Detection is by machine and can be wrong; the app is not an emergency service and does not publish distress-beacon identities or positions.
 5. **More modules.** Telemetry dashboards, "what can I hear from here now", network coverage gaps, interesting CubeSats with special sensors. Candidates are being researched.
 
 **One rule for all of it:** the app interprets every kind of data it can receive, itself: sound becomes text, Morse becomes letters, telemetry becomes named values, image downlinks become pictures on the map, navigation signals become tracks. Nobody should need separate decoding software.
@@ -42,7 +42,9 @@ This project makes the grid visible and usable for everyone, for free: one globe
 
 - Research done and fact-checked: start with `research/00-synthesis.md`, details in `research/01`-`07`, raw evidence in `research/evidence/`. Claims are tagged verified, secondary or unconfirmed.
 - Related work: `confinia/overwatch` (AGPL) already shows 23 decodable satellites and their receiving stations on a globe. We add the full catalogue, live listening, weather and messages, and want to cooperate, not compete.
-- First version of the globe + catalogue works locally (see below). No licence file yet: AGPL-3.0 is proposed, the decision is open.
+- The globe + catalogue works locally (see below): satellites, stations, transmitters, orbits, footprints, passes for any clicked point, station coverage, a feed of recent receptions, three map layers.
+- Not built yet: the interpreters (speech, Morse, packets, telemetry, images) and the communications feed. `PLAN.md` is the work queue; `workflows/next-session.js` is the draft of the next build run.
+- No licence file yet: AGPL-3.0 is proposed, the decision is open.
 - Open decisions are listed at the end of the synthesis. The original brief is in `1.md`.
 
 ## Run it
@@ -52,7 +54,7 @@ python3 ingest/snapshot.py          # 4 requests to SatNOGS, at most once an hou
 cd web && python3 -m http.server 8765
 ```
 
-Open `http://127.0.0.1:8765`. The page reads only the snapshot, so visitors never query SatNOGS. It draws every in-orbit satellite that has orbit data in SatNOGS DB and every registered station. Click a satellite for its transmitters, live position, footprint and the stations that have it in view; click a station for its antennas and what it could hear right now. Links can be shared: `#sat=25544`, `#station=2`.
+Open `http://127.0.0.1:8765`. The page reads only the snapshot, so visitors never query SatNOGS. It draws every in-orbit satellite that has orbit data in SatNOGS DB and every registered station. Click a satellite for its transmitters, live position, footprint and the stations that have it in view; click a station for its antennas, what it could hear right now and its passes for the next 2 hours; click anywhere on the Earth for the same from that point. Links can be shared: `#sat=25544`, `#station=2`, `#at=52.23,21.01`.
 
 "What it could hear" is geometry plus the antenna's frequency range. It is not proof of reception: the catalogue's "active" flag is often stale.
 
