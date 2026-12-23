@@ -18,6 +18,7 @@ aoslos.register({
 `api` gives: `C` (Cesium), `viewer`, `scene`, `sats`, `stations`, `receivers`, `recent`, `selected`,
 `select(kind, item, fly)`, `showPanel(html)`, `addToggle`, `addButton`, `onPanel(kind, fn)`, `toast`,
 `overhead(station)`, `passes(station)`, `stationsSeeing(sat)`, `nearest(list, lat, lng)`, `ecfOf`, `esc`, `mhz`.
+`passes` blocks the page for up to a second or two on a point with a wide antenna range; call it sparingly.
 Object shapes are those of `web/data/snapshot.json` (see `ingest/snapshot.py`).
 
 Rules: a module reads only files under `web/data/` or our own server; the browser never calls SatNOGS.

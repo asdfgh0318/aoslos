@@ -1,6 +1,6 @@
 # Aoslos
 
-> **Draft, 22 Dec 2026.** Where this file and `research/` disagree, `research/` governs. The name comes from AOS/LOS, acquisition and loss of signal: the moments a satellite rises above and sets below a station's horizon. (Local folder and early notes still say "OpenSpace", the first working name.)
+> **Working draft, 24 Dec 2026.** Where this file and `research/` disagree, `research/` governs. The name comes from AOS/LOS, acquisition and loss of signal: the moments a satellite rises above and sets below a station's horizon. (Local folder and early notes still say "OpenSpace", the first working name.)
 
 ## The main idea
 
@@ -42,10 +42,26 @@ This project makes the grid visible and usable for everyone, for free: one globe
 
 - Research done and fact-checked: start with `research/00-synthesis.md`, details in `research/01`-`07`, raw evidence in `research/evidence/`. Claims are tagged verified, secondary or unconfirmed.
 - Related work: `confinia/overwatch` (AGPL) already shows 23 decodable satellites and their receiving stations on a globe. We add the full catalogue, live listening, weather and messages, and want to cooperate, not compete.
-- The globe + catalogue works locally (see below): satellites, stations, transmitters, orbits, footprints, passes for any clicked point, station coverage, a feed of recent receptions, three map layers.
-- Public internet receivers (WebSDR, OpenWebRX, KiwiSDR) are a layer on the globe, as a way to listen live where there is no SatNOGS station. Build the list with `python3 ingest/receivers.py`. Added at the end of the first session; tested once by an automated browser run.
-- Not built yet: the interpreters (speech, Morse, packets, telemetry, images) and the communications feed. `PLAN.md` is the work queue; `workflows/next-session.js` is the draft of the next build run.
-- No licence file yet: AGPL-3.0 is proposed, the decision is open.
+- Works locally, not hosted anywhere yet: the globe and catalogue, orbits, footprints, passes for any clicked point, recent receptions, three map layers, public web receivers (WebSDR, OpenWebRX, KiwiSDR).
+- Built on 23 Dec 2026, each with tests and a document that says how well it works:
+
+| Part | State | Document |
+|---|---|---|
+| Communications feed | real events from 26 recorded passes; what people said is not published | `docs/pipeline.md`, `docs/comms-page.md` |
+| Morse | good on strong beacons: 6 of 8 real satellite recordings confirmed | `docs/morse.md` |
+| Speech | Cohere Transcribe 2.0 Nano, runs locally; partly wrong on real satellite audio, always marked uncertain | `docs/speech.md` |
+| Activity detector | finds and classifies transmissions, also live | `docs/activity.md` |
+| Packets, callsigns, calls for help | text packets parsed; help phrases in several languages, tested on phrases, never on a real call | `docs/packets.md` |
+| Live server | works on replayed recordings; **no live radio is connected yet** | `docs/live.md`, `docs/node-agent.md` |
+| Telemetry | named values for 7 of 30 satellites tried | `docs/telemetry.md` |
+| Pictures | Meteor-M images placed on the globe, about 10 to 40 km off; SSTV decoder tested on synthetic audio | `docs/images.md` |
+| Radiosondes, aircraft, Baltic ships | snapshots from open feeds | `docs/nav.md` |
+| Ships and aircraft against satellite images | five archived scenes; does the broadcast position match what the satellite saw | `docs/shadow.md` |
+| Coverage gaps | where a new station would help most (a model) | `docs/gapmap.md` |
+| Meshtastic | message bridge tested without a radio; the map shows only nodes whose owners ask | `docs/mesh.md` |
+| Interpreters | what we can read per satellite, and the gaps: 13% of active transmitters have an interpreter | `docs/interpreters.md` |
+
+- What needs a person: listen to the voice recordings and correct the transcripts, and ask the owners of live receivers. `PLAN.md` is the work queue.
 - Open decisions are listed at the end of the synthesis. The original brief is in `1.md`.
 
 ## Run it
@@ -55,9 +71,23 @@ python3 ingest/snapshot.py          # 4 requests to SatNOGS, at most once an hou
 cd web && python3 -m http.server 8765
 ```
 
-Open `http://127.0.0.1:8765`. The page reads only the snapshot, so visitors never query SatNOGS. It draws every in-orbit satellite that has orbit data in SatNOGS DB and every registered station. Click a satellite for its transmitters, live position, footprint and the stations that have it in view; click a station for its antennas, what it could hear right now and its passes for the next 2 hours; click anywhere on the Earth for the same from that point. Links can be shared: `#sat=25544`, `#station=2`, `#at=52.23,21.01`.
+Open `http://127.0.0.1:8765`. The page reads only the snapshot, so visitors never query SatNOGS. Optional extras: `ingest/receivers.py` (web receivers), `ingest/nav.py` (radiosondes, aircraft, ships), `python3 -m comms.pipeline` (communications feed; needs the recordings and the environments named in the documents). It draws every in-orbit satellite that has orbit data in SatNOGS DB and every registered station. Click a satellite for its transmitters, live position, footprint and the stations that have it in view; click a station for its antennas, what it could hear right now and its passes for the next 2 hours; click anywhere on the Earth for the same from that point. Links can be shared: `#sat=25544`, `#station=2`, `#at=52.23,21.01`.
 
 "What it could hear" is geometry plus the antenna's frequency range. It is not proof of reception: the catalogue's "active" flag is often stale.
+
+## Tests
+
+`tests/run.sh` runs everything (about half an hour), `tests/run.sh morse page` only matching parts. See `tests/README.md`.
+
+## Licence and credits
+
+Code: AGPL-3.0 (`LICENSE`). Data keeps the licence of its source:
+
+- Satellites, transmitters, orbits, stations, observations, recordings and what is derived from them (`comms`, `telemetry`, `images` files): SatNOGS DB and Network, Libre Space Foundation and the station owners, CC BY-SA 4.0. Telemetry is decoded with satnogs-decoders (AGPL-3.0).
+- Radiosondes: SondeHub and its volunteer stations, CC BY-SA 2.0. Aircraft: adsb.lol, ODbL 1.0. Ships: Fintraffic / digitraffic.fi, CC BY 4.0, filtered and reduced.
+- Radar and AIS check: contains modified Copernicus Sentinel data 2025 and 2026; data from the Danish Maritime Authority, used in accordance with the conditions for the use of Danish public data; adsb.lol (ODbL); fixed structures and coastline © OpenStreetMap contributors (ODbL).
+- Maps: Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), CC BY 4.0; Natural Earth, public domain. We acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS).
+- Libraries: CesiumJS (Apache-2.0), satellite.js (MIT).
 
 ## People
 

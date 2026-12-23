@@ -1,0 +1,1134 @@
+{
+ "snapshot": "2026-12-22T19:53:43Z",
+ "kinds": {
+  "voice": {
+   "label": "Voice",
+   "interpreter": "speech",
+   "color": "#f472b6"
+  },
+  "morse": {
+   "label": "Morse code",
+   "interpreter": "morse",
+   "color": "#fde047"
+  },
+  "packet text": {
+   "label": "Text messages (packets)",
+   "interpreter": "packets",
+   "color": "#a3e635"
+  },
+  "telemetry": {
+   "label": "Telemetry (health and sensor values)",
+   "interpreter": "telemetry",
+   "color": "#fb923c"
+  },
+  "image": {
+   "label": "Pictures",
+   "interpreter": "images",
+   "color": "#818cf8"
+  },
+  "navigation": {
+   "label": "Navigation and tracking",
+   "interpreter": "nav",
+   "color": "#2dd4bf"
+  },
+  "unknown": {
+   "label": "Unknown",
+   "interpreter": "none",
+   "color": "#f87171"
+  }
+ },
+ "modes": {
+  "CW": {
+   "kind": "morse",
+   "interpreter": "morse",
+   "status": "built",
+   "explain": "Morse code: a tone switched on and off in short and long beeps.",
+   "frames": false,
+   "count": {
+    "satellites": 132,
+    "transmitters": 175,
+    "covered": 130,
+    "by_kind": {
+     "unknown": 9,
+     "morse": 166
+    }
+   }
+  },
+  "AFSK": {
+   "kind": "packet text",
+   "interpreter": "packets",
+   "status": "built",
+   "explain": "Data sent as two audible tones over FM, like an old telephone modem; used for APRS text messages.",
+   "frames": true,
+   "count": {
+    "satellites": 50,
+    "transmitters": 64,
+    "covered": 51,
+    "by_kind": {
+     "telemetry": 17,
+     "packet text": 46,
+     "image": 1
+    }
+   }
+  },
+  "GFSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Two-frequency data with smoothed jumps so it takes less room on the air.",
+   "frames": true,
+   "count": {
+    "satellites": 117,
+    "transmitters": 147,
+    "covered": 34,
+    "by_kind": {
+     "telemetry": 141,
+     "packet text": 6
+    }
+   }
+  },
+  "FM": {
+   "kind": "voice",
+   "interpreter": "speech",
+   "status": "built",
+   "explain": "Ordinary FM radio, as in walkie-talkies; the catalogue also uses it as a catch-all, so only entries that say voice or repeater count as voice.",
+   "frames": false,
+   "default_kind": "unknown",
+   "count": {
+    "satellites": 678,
+    "transmitters": 1056,
+    "covered": 30,
+    "by_kind": {
+     "unknown": 663,
+     "telemetry": 342,
+     "voice": 32,
+     "morse": 2,
+     "navigation": 8,
+     "image": 9
+    }
+   }
+  },
+  "FSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Data sent by hopping between two frequencies.",
+   "frames": true,
+   "count": {
+    "satellites": 168,
+    "transmitters": 194,
+    "covered": 28,
+    "by_kind": {
+     "telemetry": 188,
+     "navigation": 1,
+     "packet text": 5
+    }
+   }
+  },
+  "GMSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "A compact form of two-frequency data, common on small satellites.",
+   "frames": true,
+   "count": {
+    "satellites": 133,
+    "transmitters": 150,
+    "covered": 27,
+    "by_kind": {
+     "telemetry": 146,
+     "packet text": 2,
+     "image": 2
+    }
+   }
+  },
+  "BPSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Data sent by flipping the phase of the radio wave; robust with weak signals.",
+   "frames": true,
+   "count": {
+    "satellites": 314,
+    "transmitters": 367,
+    "covered": 19,
+    "by_kind": {
+     "telemetry": 346,
+     "unknown": 12,
+     "image": 9
+    }
+   }
+  },
+  "SSTV": {
+   "kind": "image",
+   "interpreter": "images",
+   "status": "built",
+   "explain": "Slow-scan television: a still picture sent as sound over a minute or two.",
+   "frames": false,
+   "count": {
+    "satellites": 17,
+    "transmitters": 20,
+    "covered": 19,
+    "by_kind": {
+     "image": 20
+    }
+   }
+  },
+  "LRPT": {
+   "kind": "image",
+   "interpreter": "images",
+   "status": "built",
+   "explain": "Low-resolution weather pictures of the Earth, as sent by the Meteor-M satellites.",
+   "frames": false,
+   "count": {
+    "satellites": 5,
+    "transmitters": 14,
+    "covered": 12,
+    "by_kind": {
+     "image": 14
+    }
+   }
+  },
+  "USB": {
+   "kind": "voice",
+   "interpreter": "speech",
+   "status": "built",
+   "explain": "Single sideband (upper): speech or Morse relayed by a satellite that repeats a whole slice of band.",
+   "frames": false,
+   "default_kind": "unknown",
+   "count": {
+    "satellites": 16,
+    "transmitters": 17,
+    "covered": 7,
+    "by_kind": {
+     "unknown": 9,
+     "telemetry": 1,
+     "voice": 7
+    }
+   }
+  },
+  "FSK AX.100 Mode 5": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Two-frequency data in the format of the GomSpace AX100 satellite radio.",
+   "frames": true,
+   "count": {
+    "satellites": 75,
+    "transmitters": 88,
+    "covered": 5,
+    "by_kind": {
+     "telemetry": 87,
+     "packet text": 1
+    }
+   }
+  },
+  "FMN": {
+   "kind": "voice",
+   "interpreter": "speech",
+   "status": "built",
+   "explain": "Narrow FM radio, a slimmer walkie-talkie signal; counted as voice only when the entry says so.",
+   "frames": false,
+   "default_kind": "unknown",
+   "count": {
+    "satellites": 10,
+    "transmitters": 14,
+    "covered": 5,
+    "by_kind": {
+     "telemetry": 3,
+     "voice": 6,
+     "unknown": 3,
+     "morse": 2
+    }
+   }
+  },
+  "AFSK TUBiX10": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "A two-tone audio data signal in the format of the TUBiX10 satellites of TU Berlin.",
+   "frames": true,
+   "count": {
+    "satellites": 5,
+    "transmitters": 5,
+    "covered": 5,
+    "by_kind": {
+     "telemetry": 5
+    }
+   }
+  },
+  "GMSK USP": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Compact data in the Unified SPUTNIX Protocol, used by many Russian CubeSats.",
+   "frames": true,
+   "count": {
+    "satellites": 64,
+    "transmitters": 80,
+    "covered": 4,
+    "by_kind": {
+     "telemetry": 80
+    }
+   }
+  },
+  "FSK AX.25 G3RUH": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Two-frequency data at higher speed, packed the way amateur packet radio does it.",
+   "frames": true,
+   "count": {
+    "satellites": 8,
+    "transmitters": 8,
+    "covered": 4,
+    "by_kind": {
+     "telemetry": 8
+    }
+   }
+  },
+  "DUV": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Data Under Voice: slow telemetry hidden below the sound of an FM repeater.",
+   "frames": true,
+   "count": {
+    "satellites": 2,
+    "transmitters": 2,
+    "covered": 2,
+    "by_kind": {
+     "telemetry": 2
+    }
+   }
+  },
+  "MSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "The tightest form of two-frequency data.",
+   "frames": true,
+   "count": {
+    "satellites": 3,
+    "transmitters": 3,
+    "covered": 1,
+    "by_kind": {
+     "telemetry": 3
+    }
+   }
+  },
+  "FSK QUBIK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "built",
+   "explain": "Two-frequency data in the format of the QUBIK satellites.",
+   "frames": true,
+   "count": {
+    "satellites": 1,
+    "transmitters": 1,
+    "covered": 1,
+    "by_kind": {
+     "telemetry": 1
+    }
+   }
+  },
+  "UNKNOWN": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "The catalogue does not know how this signal is modulated.",
+   "frames": false,
+   "count": {
+    "satellites": 108,
+    "transmitters": 133,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 61,
+     "telemetry": 72
+    }
+   }
+  },
+  "LoRa": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Long-range, low-power chirps, as used by sensor gadgets on the ground.",
+   "frames": false,
+   "count": {
+    "satellites": 89,
+    "transmitters": 107,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 107
+    }
+   }
+  },
+  "QPSK": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Four-step phase data, usually a fast stream whose content the catalogue does not say.",
+   "frames": false,
+   "count": {
+    "satellites": 37,
+    "transmitters": 45,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 41,
+     "telemetry": 3,
+     "image": 1
+    }
+   }
+  },
+  "BPSK PMT-A3": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Slow phase-flipping data from data-relay and tracking payloads.",
+   "frames": false,
+   "count": {
+    "satellites": 26,
+    "transmitters": 26,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 26
+    }
+   }
+  },
+  "(not given)": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "The catalogue entry gives no mode at all.",
+   "frames": false,
+   "count": {
+    "satellites": 19,
+    "transmitters": 24,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 19,
+     "telemetry": 5
+    }
+   }
+  },
+  "OQPSK": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "A variant of four-step phase data used for fast downlinks.",
+   "frames": false,
+   "count": {
+    "satellites": 15,
+    "transmitters": 17,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 17
+    }
+   }
+  },
+  "DOKA": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Data signal of the DOKA radio family used on some Russian CubeSats.",
+   "frames": false,
+   "count": {
+    "satellites": 10,
+    "transmitters": 14,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 14
+    }
+   }
+  },
+  "DVB-S2": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "The satellite TV standard, reused for very fast data downlinks.",
+   "frames": false,
+   "count": {
+    "satellites": 10,
+    "transmitters": 14,
+    "covered": 0,
+    "by_kind": {
+     "image": 1,
+     "unknown": 13
+    }
+   }
+  },
+  "HRPT": {
+   "kind": "image",
+   "interpreter": "images",
+   "status": "none yet",
+   "explain": "High-resolution weather pictures; needs a dish antenna.",
+   "frames": false,
+   "count": {
+    "satellites": 10,
+    "transmitters": 11,
+    "covered": 0,
+    "by_kind": {
+     "image": 11
+    }
+   }
+  },
+  "MSK AX.100 Mode 5": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Tight two-frequency data in the GomSpace AX100 format.",
+   "frames": true,
+   "count": {
+    "satellites": 8,
+    "transmitters": 10,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 10
+    }
+   }
+  },
+  "PSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Data carried in shifts of the wave's phase.",
+   "frames": false,
+   "count": {
+    "satellites": 10,
+    "transmitters": 10,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 9,
+     "unknown": 1
+    }
+   }
+  },
+  "AHRPT": {
+   "kind": "image",
+   "interpreter": "images",
+   "status": "none yet",
+   "explain": "Advanced high-resolution weather pictures; needs a dish antenna.",
+   "frames": false,
+   "count": {
+    "satellites": 7,
+    "transmitters": 9,
+    "covered": 0,
+    "by_kind": {
+     "image": 9
+    }
+   }
+  },
+  "64-QAM": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Very fast data varying both strength and phase of the wave.",
+   "frames": false,
+   "count": {
+    "satellites": 3,
+    "transmitters": 6,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 6
+    }
+   }
+  },
+  "FFSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Fast two-tone data signal.",
+   "frames": false,
+   "count": {
+    "satellites": 5,
+    "transmitters": 5,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 5
+    }
+   }
+  },
+  "CERTO": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Steady beacon used to measure the upper atmosphere; it carries no message.",
+   "frames": false,
+   "count": {
+    "satellites": 2,
+    "transmitters": 4,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 4
+    }
+   }
+  },
+  "SIDLOC": {
+   "kind": "navigation",
+   "interpreter": "nav",
+   "status": "none yet",
+   "explain": "A beacon that identifies a spacecraft and helps work out where it is.",
+   "frames": false,
+   "count": {
+    "satellites": 4,
+    "transmitters": 4,
+    "covered": 0,
+    "by_kind": {
+     "navigation": 4
+    }
+   }
+  },
+  "DSB": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Direct Sounder Broadcast: atmosphere measurements from weather satellites.",
+   "frames": false,
+   "count": {
+    "satellites": 3,
+    "transmitters": 3,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 3
+    }
+   }
+  },
+  "AM": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Amplitude modulation, the old broadcast style; the only entries here belong to a spacecraft docking system.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 2
+    }
+   }
+  },
+  "DBPSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Phase-flipping data where each bit is the change from the one before.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 2
+    }
+   }
+  },
+  "DQPSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Four-step phase data, read from the changes between steps.",
+   "frames": false,
+   "count": {
+    "satellites": 2,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 2
+    }
+   }
+  },
+  "GENESIS FSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Two-frequency data in the format of the GENESIS satellite.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 2
+    }
+   }
+  },
+  "OFDM": {
+   "kind": "packet text",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Many narrow signals side by side; here an amateur radio e-mail (Winlink) server.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "packet text": 2
+    }
+   }
+  },
+  "PSK31": {
+   "kind": "packet text",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Very slow, very narrow keyboard-to-keyboard text chat.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "packet text": 2
+    }
+   }
+  },
+  "SQPSK": {
+   "kind": "image",
+   "interpreter": "images",
+   "status": "none yet",
+   "explain": "Staggered four-step phase data; here the direct broadcast of Earth-imaging instruments.",
+   "frames": false,
+   "count": {
+    "satellites": 2,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "image": 2
+    }
+   }
+  },
+  "SSDV": {
+   "kind": "image",
+   "interpreter": "images",
+   "status": "none yet",
+   "explain": "A still picture cut into small digital packets.",
+   "frames": false,
+   "count": {
+    "satellites": 2,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "image": 2
+    }
+   }
+  },
+  "WSJT": {
+   "kind": "packet text",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "A family of weak-signal modes for tiny messages.",
+   "frames": false,
+   "count": {
+    "satellites": 2,
+    "transmitters": 2,
+    "covered": 0,
+    "by_kind": {
+     "packet text": 2
+    }
+   }
+  },
+  "4FSK": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "Data sent by hopping between four frequencies.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 1,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 1
+    }
+   }
+  },
+  "DATV": {
+   "kind": "image",
+   "interpreter": "images",
+   "status": "none yet",
+   "explain": "Digital amateur television: moving pictures.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 1,
+    "covered": 0,
+    "by_kind": {
+     "image": 1
+    }
+   }
+  },
+  "DPSK": {
+   "kind": "unknown",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Phase-shift data; here used by a commercial messaging satellite.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 1,
+    "covered": 0,
+    "by_kind": {
+     "unknown": 1
+    }
+   }
+  },
+  "FT8": {
+   "kind": "packet text",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "Very weak-signal mode exchanging tiny messages in 15-second slots.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 1,
+    "covered": 0,
+    "by_kind": {
+     "packet text": 1
+    }
+   }
+  },
+  "GFSK Pkst": {
+   "kind": "telemetry",
+   "interpreter": "telemetry",
+   "status": "none yet",
+   "explain": "A smoothed two-frequency data format used by a single satellite.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 1,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 1
+    }
+   }
+  },
+  "QPSK31": {
+   "kind": "packet text",
+   "interpreter": "none",
+   "status": "none yet",
+   "explain": "A four-step variant of the slow PSK31 text mode.",
+   "frames": false,
+   "count": {
+    "satellites": 1,
+    "transmitters": 1,
+    "covered": 0,
+    "by_kind": {
+     "telemetry": 1
+    }
+   }
+  }
+ },
+ "rules": [
+  {
+   "match": "sarsat|meosar|cospas|to lut",
+   "kind": "unknown",
+   "excluded": true,
+   "note": "Relay of distress beacons: left alone on purpose."
+  },
+  {
+   "match": "^(cw )?carrier( wave)?$",
+   "kind": "unknown",
+   "note": "A bare carrier: nothing to read."
+  },
+  {
+   "modes": [
+    "FM",
+    "FMN"
+   ],
+   "match": "sstv|imagery|hrit|\\bgrb\\b|secam",
+   "kind": "image"
+  },
+  {
+   "modes": [
+    "FM",
+    "FMN",
+    "USB",
+    "AM",
+    "AFSK",
+    "AFSK TUBiX10",
+    "FSK",
+    "FSK AX.25 G3RUH",
+    "FSK AX.100 Mode 5",
+    "FSK QUBIK",
+    "GFSK",
+    "GFSK Pkst",
+    "GMSK",
+    "GMSK USP",
+    "MSK",
+    "MSK AX.100 Mode 5",
+    "FFSK",
+    "4FSK",
+    "GENESIS FSK",
+    "BPSK",
+    "BPSK PMT-A3",
+    "DBPSK",
+    "DUV",
+    "PSK",
+    "DQPSK",
+    "DPSK",
+    "QPSK",
+    "OQPSK",
+    "SQPSK",
+    "64-QAM",
+    "OFDM",
+    "DVB-S2",
+    "DSB",
+    "LoRa",
+    "DOKA",
+    "SSTV",
+    "SSDV",
+    "DATV",
+    "LRPT",
+    "HRPT",
+    "AHRPT",
+    "PSK31",
+    "QPSK31",
+    "FT8",
+    "WSJT",
+    "CERTO",
+    "SIDLOC",
+    "UNKNOWN",
+    "(not given)"
+   ],
+   "match": "aprs|digipeat|\\bbbs\\b",
+   "kind": "packet text"
+  },
+  {
+   "modes": [
+    "FM",
+    "FMN"
+   ],
+   "match": "\\bcw\\b",
+   "kind": "morse"
+  },
+  {
+   "modes": [
+    "FM",
+    "FMN",
+    "USB",
+    "AM",
+    "AFSK",
+    "AFSK TUBiX10",
+    "FSK",
+    "FSK AX.25 G3RUH",
+    "FSK AX.100 Mode 5",
+    "FSK QUBIK",
+    "GFSK",
+    "GFSK Pkst",
+    "GMSK",
+    "GMSK USP",
+    "MSK",
+    "MSK AX.100 Mode 5",
+    "FFSK",
+    "4FSK",
+    "GENESIS FSK",
+    "BPSK",
+    "BPSK PMT-A3",
+    "DBPSK",
+    "DUV",
+    "PSK",
+    "DQPSK",
+    "DPSK",
+    "QPSK",
+    "OQPSK",
+    "SQPSK",
+    "64-QAM",
+    "OFDM",
+    "DVB-S2",
+    "DSB",
+    "LoRa",
+    "DOKA",
+    "SSTV",
+    "SSDV",
+    "DATV",
+    "LRPT",
+    "HRPT",
+    "AHRPT",
+    "PSK31",
+    "QPSK31",
+    "FT8",
+    "WSJT",
+    "CERTO",
+    "SIDLOC",
+    "UNKNOWN",
+    "(not given)"
+   ],
+   "match": "gnss|\\bgps\\b",
+   "kind": "navigation"
+  },
+  {
+   "modes": [
+    "FM",
+    "FMN",
+    "USB",
+    "AM",
+    "AFSK",
+    "AFSK TUBiX10",
+    "FSK",
+    "FSK AX.25 G3RUH",
+    "FSK AX.100 Mode 5",
+    "FSK QUBIK",
+    "GFSK",
+    "GFSK Pkst",
+    "GMSK",
+    "GMSK USP",
+    "MSK",
+    "MSK AX.100 Mode 5",
+    "FFSK",
+    "4FSK",
+    "GENESIS FSK",
+    "BPSK",
+    "BPSK PMT-A3",
+    "DBPSK",
+    "DUV",
+    "PSK",
+    "DQPSK",
+    "DPSK",
+    "QPSK",
+    "OQPSK",
+    "SQPSK",
+    "64-QAM",
+    "OFDM",
+    "DVB-S2",
+    "DSB",
+    "LoRa",
+    "DOKA",
+    "SSTV",
+    "SSDV",
+    "DATV",
+    "LRPT",
+    "HRPT",
+    "AHRPT",
+    "PSK31",
+    "QPSK31",
+    "FT8",
+    "WSJT",
+    "CERTO",
+    "SIDLOC",
+    "UNKNOWN",
+    "(not given)"
+   ],
+   "match": "sstv|ssdv|imagery|\\bimage|camera|hamtv|\\bdatv\\b|\\bhrit\\b|\\blrit\\b|modis",
+   "kind": "image"
+  },
+  {
+   "modes": [
+    "FM",
+    "FMN",
+    "USB",
+    "AM",
+    "AFSK",
+    "AFSK TUBiX10",
+    "FSK",
+    "FSK AX.25 G3RUH",
+    "FSK AX.100 Mode 5",
+    "FSK QUBIK",
+    "GFSK",
+    "GFSK Pkst",
+    "GMSK",
+    "GMSK USP",
+    "MSK",
+    "MSK AX.100 Mode 5",
+    "FFSK",
+    "4FSK",
+    "GENESIS FSK",
+    "BPSK",
+    "BPSK PMT-A3",
+    "DBPSK",
+    "DUV",
+    "PSK",
+    "DQPSK",
+    "DPSK",
+    "QPSK",
+    "OQPSK",
+    "SQPSK",
+    "64-QAM",
+    "OFDM",
+    "DVB-S2",
+    "DSB",
+    "LoRa",
+    "DOKA",
+    "SSTV",
+    "SSDV",
+    "DATV",
+    "LRPT",
+    "HRPT",
+    "AHRPT",
+    "PSK31",
+    "QPSK31",
+    "FT8",
+    "WSJT",
+    "CERTO",
+    "SIDLOC",
+    "UNKNOWN",
+    "(not given)"
+   ],
+   "match": "telem|tlm|tt&c|\\bttc",
+   "kind": "telemetry"
+  },
+  {
+   "modes": [
+    "FM",
+    "FMN"
+   ],
+   "match": "voice|repeater|\\bcrew\\b|space ?suit|\\bsuit \\d|soyuz communication|orlan|\\bssb\\b|fm trans(ponder|ceiver)|[vu]/[vu] fm",
+   "kind": "voice"
+  },
+  {
+   "modes": [
+    "USB"
+   ],
+   "match": "transponder|\\blin\\b|linear|\\bssb\\b|voice",
+   "kind": "voice"
+  }
+ ],
+ "voice_modes": [
+  "FM",
+  "FMN",
+  "USB"
+ ],
+ "morse_modes": [
+  "CW",
+  "FM",
+  "FMN"
+ ],
+ "sstv_modes": [
+  "SSTV",
+  "FM",
+  "FMN"
+ ],
+ "amateur_bands_hz": [
+  [
+   28000000.0,
+   29700000.0
+  ],
+  [
+   50000000.0,
+   54000000.0
+  ],
+  [
+   144000000.0,
+   148000000.0
+  ],
+  [
+   430000000.0,
+   440000000.0
+  ]
+ ],
+ "totals": {
+  "modes": 50,
+  "transmitters": 2871,
+  "satellites": 1596,
+  "covered": 384,
+  "by_kind": {
+   "unknown": 861,
+   "telemetry": 1633,
+   "morse": 170,
+   "voice": 45,
+   "image": 82,
+   "packet text": 67,
+   "navigation": 13
+  }
+ }
+}

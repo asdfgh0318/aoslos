@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aoslos</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.124/Build/Cesium/Widgets/widgets.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Widgets/widgets.css" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
 <style>
   :root { --bg:#0b0f14; --panel:#121820ee; --line:#263241; --text:#dbe4ee; --dim:#8a99ab; --acc:#5ec8ff; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, sans-serif; }
@@ -22,7 +22,7 @@
   #results div { padding:3px 6px; border-radius:4px; cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   #results div:hover { background:#1c2633; }
   #results small, td small { color:var(--dim); }
-  #info { top:12px; right:12px; bottom:40px; width:400px; max-width:calc(100vw - 24px); padding:12px 14px; overflow:auto; display:none; }
+  #info { top:12px; right:12px; bottom:62px; width:400px; max-width:calc(100vw - 24px); padding:12px 14px; overflow:auto; display:none; }
   #info h2 { margin:0 24px 2px 0; font-size:16px; }
   #info .sub { color:var(--dim); font-size:12px; margin-bottom:8px; }
   #info h3 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin:14px 0 4px; }
@@ -37,10 +37,10 @@
   .dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; }
   #foot { left:12px; bottom:10px; padding:4px 10px; font-size:11.5px; color:var(--dim); }
   #legend { margin-top:8px; font-size:12px; color:var(--dim); line-height:1.7; }
-  #toasts { position:absolute; right:12px; bottom:44px; width:340px; display:flex; flex-direction:column; gap:8px; z-index:5; pointer-events:none; }
+  #toasts { position:absolute; right:12px; bottom:62px; width:340px; display:flex; flex-direction:column; gap:8px; z-index:5; pointer-events:none; }
   .toast { pointer-events:auto; cursor:pointer; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--acc); border-radius:8px; padding:8px 10px; font-size:13px; }
   .toast.alert { border-left-color:#f87171; }
-  #top { max-height:calc(100vh - 70px); overflow:auto; }
+  #top { max-height:calc(100vh - 104px); overflow:auto; }
   .cesium-widget-credits { display:none !important; }
   @media (max-width:760px) { #top { width:calc(100vw - 50px); } #info { top:auto; height:50vh; left:12px; width:auto; } }
 </style>
@@ -86,10 +86,11 @@
 <div id="toasts"></div>
 <div id="foot" class="box">Data: <a href="https://db.satnogs.org" target="_blank" rel="noopener">SatNOGS DB</a> and
   <a href="https://network.satnogs.org" target="_blank" rel="noopener">SatNOGS Network</a>, CC BY-SA 4.0, Libre Space Foundation ·
-  snapshot <span id="gen">–</span> · map: <span id="basecredit">–</span><span id="rxcredit"></span></div>
+  snapshot <span id="gen">–</span> · map: <span id="basecredit">–</span><span id="rxcredit"></span> ·
+  <a href="https://github.com/asdfgh0318/aoslos" target="_blank" rel="noopener">source code</a> (AGPL-3.0)</div>
 
-<script src="https://cdn.jsdelivr.net/npm/cesium@1.124/Build/Cesium/Cesium.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js" integrity="sha384-5oazsHA45lZs9jgvxUv40qbMATfjwmtR/wQePfqDAeIDIhGmSK2V0gpRoCpZVBzJ" crossorigin="anonymous"></script>
+<script src="vendor/satellite.js-5.0.0/satellite.min.js" integrity="sha384-e6V1JVpc+kVNTxT0gEOla7yL4c92Romsw7itPoipfzHbEjzUwPhTv6oeVDMHHzqT" crossorigin="anonymous"></script>
 <script src="app.js"></script>
 </body>
 </html>

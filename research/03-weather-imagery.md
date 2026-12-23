@@ -1,7 +1,7 @@
 # 03 - Weather-satellite imagery as a ground overlay
 
 Date of research: 2026-12-22. Tags: [V] seen at the source today, [S] secondary only, [?] not confirmed.
-Evidence files: `/home/adam/ŻYCIE/OpenSpace/research/evidence/03-weather-imagery-*`.
+Evidence files: `research/evidence/03-weather-imagery-*`.
 
 ## Bottom line
 

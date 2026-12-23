@@ -1,7 +1,7 @@
 # 02 - Live volunteer nodes into a browser, and Meshtastic
 
 Date checked: 2026-12-22. Tags: [V] seen at source today, [S] secondary only, [?] not confirmed.
-Evidence dir: `/home/adam/ŻYCIE/OpenSpace/research/evidence/`, prefix `02-live-nodes-meshtastic-` (called `E:` below).
+Evidence dir: `research/evidence/`, prefix `02-live-nodes-meshtastic-` (called `E:` below).
 
 ## Short answers
 

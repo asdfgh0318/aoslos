@@ -108,7 +108,8 @@ function applyFilter() {
   }
   for (const st of stations) st.point.show = filter.offline || st.status !== 'Offline';
   const online = stations.filter((g) => g.status === 'Online').length;
-  $('counts').textContent = `${shown} of ${sats.filter((s) => s.rec).length} satellites shown · ${online} stations online of ${stations.length} registered`;
+  $('counts').textContent = `${shown} of ${sats.filter((s) => s.rec).length} satellites shown · ${online} stations online of ${stations.length} registered`
+    + (receivers.length ? ` · ${receivers.filter((r) => !r.hf).length} public web receivers (+${receivers.filter((r) => r.hf).length} shortwave)` : '');
 }
 
 /* Selection overlays are created once and read live values through CallbackProperty,
@@ -203,15 +204,15 @@ function updateSatLive(s) {
 }
 
 /* Upcoming passes over a station or a clicked place, for satellites it could receive. */
-function passes(st, minutes = 120, stepS = 30) {
+function passFinder(st, minutes = 120, stepS = 30) {
   const obs = { longitude: satellite.degreesToRadians(st.lng), latitude: satellite.degreesToRadians(st.lat), height: st.alt / 1000 };
   const horizon = Math.max(st.horizon, 0), t0 = Date.now(), n = (minutes * 60) / stepS;
   const times = Array.from({ length: n + 1 }, (_, k) => { const d = new Date(t0 + k * stepS * 1000); return [d, satellite.gstime(d)]; });
-  const out = [];
-  for (const s of sats) {
-    if (!s.rec) continue;
+  return (s) => {
+    const out = [];
+    if (!s.rec) return out;
     const tx = s.tx.filter((t) => t.active && t.dl && st.ant.some((a) => t.dl >= a.f0 && t.dl <= a.f1));
-    if (!tx.length) continue;
+    if (!tx.length) return out;
     let cur = null;
     for (let k = 0; k <= n; k++) {
       const p = ecfOf(s, times[k][0], times[k][1]);
@@ -222,16 +223,33 @@ function passes(st, minutes = 120, stepS = 30) {
       } else if (cur) { out.push(cur); cur = null; }
     }
     if (cur) out.push(cur);
+    // Skip what is already up (listed under "right now") and passes that barely clear the horizon.
+    return out.filter((q) => !q.already && q.max >= 10);
+  };
+}
+const byStart = (a, b) => a.start - b.start;
+function passes(st, minutes, stepS) { return sats.flatMap(passFinder(st, minutes, stepS)).sort(byStart); }
+/* The same in slices of about 12 ms, so the globe keeps moving. stop() true = give up, returns null. */
+async function passesAsync(st, stop) {
+  const find = passFinder(st), out = [];
+  let t = performance.now();
+  for (const s of sats) {
+    out.push(...find(s));
+    if (performance.now() - t < 12) continue;
+    await new Promise((r) => setTimeout(r));
+    if (stop()) return null;
+    t = performance.now();
   }
-  // Skip what is already up (listed under "right now") and passes that barely clear the horizon.
-  return out.filter((q) => !q.already && q.max >= 10).sort((a, b) => a.start - b.start);
+  return out.sort(byStart);
 }
 
 function showPasses(st) {
-  setTimeout(() => {
+  setTimeout(async () => {
     const el = $('passes');
-    if (!el || !selected || selected.item !== st) return;
-    const list = passes(st);
+    const gone = () => !el || !el.isConnected || !selected || selected.item !== st;
+    if (gone()) return;
+    const list = await passesAsync(st, gone);
+    if (!list || gone()) return;
     const hhmm = (d) => d.toISOString().slice(11, 16);
     el.innerHTML = list.length ? `<div class="sub">${list.length} passes reaching at least 10°. Times in UTC.</div>
       <table><tr><th>Rise</th><th>Satellite</th><th>Max</th><th>Signals</th></tr>` + list.slice(0, 40).map((q) =>
@@ -263,7 +281,8 @@ function renderStation(st, liveOnly) {
          <td>${esc(r.type)}${r.type === 'KiwiSDR' ? '<br><small>shortwave only</small>' : r.vu ? '<br><small>mentions VHF/UHF</small>' : ''}</td></tr>`).join('')}</table>
        <div class="sub">Opens the owner's own page; you tune it yourself. The directory does not list frequency coverage, so the lists below assume ${st.hf ? 'shortwave (0–30 MHz)' : 'the 2 m and 70 cm satellite bands'}.</div>`
     : st.place
-    ? `<h2>From here</h2><div class="sub">${st.lat.toFixed(2)}°, ${st.lng.toFixed(2)}° · any antenna, horizon ${st.horizon}°</div>
+    ? `<h2>From here</h2><div class="sub">${st.lat.toFixed(2)}°, ${st.lng.toFixed(2)}° · horizon ${st.horizon}°</div>
+       <label class="chk">Antenna for <select id="placeband">${Object.entries(PLACE_BANDS).map(([k, b]) => `<option value="${k}"${k === placeBand ? ' selected' : ''}>${b.label}</option>`).join('')}</select></label>
        <h3>Nearest active stations</h3><table>${nearestStations(st.lat, st.lng).map((o) =>
          `<tr><td><span class="link" data-st="${o.g.id}">${esc(o.g.name)}</span></td><td>${Math.round(o.km).toLocaleString()} km</td><td>${o.g.status}</td></tr>`).join('')}</table>
        ${receivers.length ? `<h3>Nearest public web receivers</h3><table>${nearest(receivers.filter((r) => !r.hf), st.lat, st.lng).map((o) =>
@@ -321,26 +340,37 @@ function select(kind, item, fly) {
   }
 }
 
-const placeAt = (lat, lng) => ({ place: true, id: 'place', name: 'From here', lat, lng, alt: 0, horizon: 10, ant: [{ f0: 0, f1: 1e12 }], status: 'Place' });
+/* What a person at a clicked place could plausibly receive; the whole catalogue gives hundreds of passes. */
+const PLACE_BANDS = {
+  vu: { label: '2 m and 70 cm (simple antenna)', ant: [{ f0: 144e6, f1: 146e6 }, { f0: 430e6, f1: 440e6 }] },
+  wx: { label: '137 MHz (weather pictures)', ant: [{ f0: 136e6, f1: 138e6 }] },
+  l: { label: '1.5 to 1.8 GHz (small dish)', ant: [{ f0: 1.5e9, f1: 1.8e9 }] },
+  all: { label: 'every frequency', ant: [{ f0: 0, f1: 1e12 }] },
+};
+let placeBand = 'vu';
+const placeAt = (lat, lng) => ({ place: true, id: 'place', name: 'From here', lat, lng, alt: 0, horizon: 10, ant: PLACE_BANDS[placeBand].ant, status: 'Place' });
 
 /* ---------- map layers ---------- */
 
 const BASES = {
-  s2: { credit: 'Sentinel-2 cloudless 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data), CC BY 4.0',
+  s2: { credit: '<a href="https://s2maps.eu" target="_blank" rel="noopener">Sentinel-2 cloudless</a> 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>',
     make: () => new C.UrlTemplateImageryProvider({ url: 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg', maximumLevel: 13 }) },
-  viirs: { credit: 'NASA GIBS, VIIRS NOAA-20 true colour',
+  viirs: { credit: 'NASA GIBS, VIIRS NOAA-20 true colour', under: 'ne', // some cloud tiles are missing: show land and sea there
     make: () => { // yesterday's global mosaic: today's is still being filled in
       const day = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-      BASES.viirs.credit = `NASA GIBS, VIIRS NOAA-20 true colour, ${day}`;
+      BASES.viirs.credit = `NASA GIBS, VIIRS NOAA-20 true colour, ${day}; where it has no picture, Natural Earth`;
       return new C.UrlTemplateImageryProvider({ url: `https://gibs.earthdata.nasa.gov/wmts/epsg4326/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/${day}/250m/{z}/{y}/{x}.jpg`, tilingScheme: new C.GeographicTilingScheme(), maximumLevel: 8 });
     } },
   ne: { credit: 'Natural Earth II', make: () => C.TileMapServiceImageryProvider.fromUrl(C.buildModuleUrl('Assets/Textures/NaturalEarthII')) },
 };
 async function setBase(key) {
-  const provider = await BASES[key].make();
+  const provider = await BASES[key].make(), under = BASES[key].under && await BASES[BASES[key].under].make();
+  if ($('base').value !== key) return; // switched again meanwhile
   viewer.imageryLayers.removeAll();
-  viewer.imageryLayers.addImageryProvider(provider);
-  $('basecredit').textContent = BASES[key].credit;
+  if (under) viewer.imageryLayers.addImageryProvider(under);
+  const layer = viewer.imageryLayers.addImageryProvider(provider);
+  if (under) { layer.colorToAlpha = C.Color.BLACK; layer.colorToAlphaThreshold = 0.03; } // polar night is black in the picture itself
+  $('basecredit').innerHTML = BASES[key].credit;
 }
 
 let coverage = null;
@@ -378,6 +408,11 @@ $('body').addEventListener('click', (e) => {
   if (t.dataset.rx) select('rx', receivers.find((r) => r.id === t.dataset.rx), true);
   else if (t.dataset.sat) select('sat', sats.find((s) => s.id === t.dataset.sat), true);
   else select('station', stations.find((g) => String(g.id) === t.dataset.st), true);
+});
+$('body').addEventListener('change', (e) => {
+  if (e.target.id !== 'placeband' || !selected || selected.kind !== 'place') return;
+  placeBand = e.target.value;
+  select('place', placeAt(selected.item.lat, selected.item.lng), false);
 });
 $('base').onchange = (e) => setBase(e.target.value);
 $('shade').onchange = (e) => { scene.globe.enableLighting = e.target.checked; };
@@ -497,7 +532,7 @@ fetch('data/snapshot.json').then((r) => { if (!r.ok) throw new Error('snapshot '
     });
     window.aoslos.receivers = receivers;
     $('rxcredit').textContent = ' · receivers: receiverbook.de';
-    $('counts').textContent += ` · ${receivers.filter((r) => !r.hf).length} public web receivers (+${receivers.filter((r) => r.hf).length} shortwave)`;
+    applyFilter();
   }).catch(() => {});
   openFromHash();
   window.addEventListener('hashchange', openFromHash);

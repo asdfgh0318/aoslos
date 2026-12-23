@@ -1,7 +1,7 @@
 # 01 - What SatNOGS actually offers (measured 2026-12-22)
 
 Tags: [V] seen at the source today, [S] secondary only, [?] not confirmed.
-Evidence files are in `/home/adam/ŻYCIE/OpenSpace/research/evidence/` with prefix `01-satnogs-data-`; short names below omit the prefix. "UA" in all requests was a generic browser-style string, no account, no token.
+Evidence files are in `research/evidence/` with prefix `01-satnogs-data-`; short names below omit the prefix. "UA" in all requests was a generic browser-style string, no account, no token.
 
 ## 1. Headline numbers
 
