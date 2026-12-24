@@ -249,7 +249,8 @@ def interpret(rec: dict, obs: dict, tools, report: dict, budget: list[int], cach
         got, unread, stray = fill(slots + faint, run("speech") or [])
         for r in got:
             events.append(event(r["start"], r["end"], "voice", r["text"], r.get("lang") or "", r["conf"], r["snr_db"], uncertain=True))
-        events += [event(s["start"], s["end"], "voice", snr=s.get("snr_db")) for s in unread if s["kind"] == "voice"]
+        # packet bursts can sound like speech to the detector: without words, believe the catalogue
+        events += [event(s["start"], s["end"], "voice" if is_voice_channel(rec) else "data", snr=s.get("snr_db")) for s in unread if s["kind"] == "voice"]
         read_faint = [s for s in faint if s not in unread]
         rest = [s for s in rest if s not in read_faint]
         log["speech"] = {"read": len(got), "unread": len(unread), "from_faint": len(read_faint), "stray": stray}
@@ -294,9 +295,10 @@ def interpret(rec: dict, obs: dict, tools, report: dict, budget: list[int], cach
 
 # ------------------------------------------------------------------ all recordings
 
-def load_observations() -> dict[int, dict]:
+def load_observations(folder: Path) -> dict[int, dict]:
+    """Full observation records, kept beside the index they belong to."""
     out = {}
-    for p in sorted((ROOT / "data" / "fixtures").glob("observations_*.json")):
+    for p in sorted(folder.glob("observations_*.json")):
         for o in json.loads(p.read_text()):
             out[o["id"]] = o
     return out
@@ -343,11 +345,16 @@ def write_json(path: Path, data: dict):
 
 # ------------------------------------------------------------------ list for reading
 
+OWN_BEACONS = {"RS43S", "YB0X"}    # packet callsigns that belong to a satellite (SATURN, LAPAN-A2), not to a person
+
+
 def said_by_people(e: dict) -> bool:
-    """Speech, and packets that involve two stations or more. A satellite's own beacon names only itself."""
-    if e["kind"] == "voice":
-        return True
-    return e["kind"] == "packet" and (len(e["callsigns"]) > 1 or bool(re.search(r": (message|ack|rej)\b|[}]", e["text"])))
+    """Everything counts as said by people unless it is known to be a satellite's own beacon."""
+    if e["kind"] == "packet":
+        return not set(e["callsigns"]) <= OWN_BEACONS or bool(re.search(r": (message|ack|rej)\b|[}]", e["text"]))
+    if e["kind"] == "morse":
+        return e["mode"].upper() != "CW"          # Morse heard on a voice or packet repeater is somebody's
+    return e["kind"] == "voice"
 
 
 def mask(e: dict) -> str:
@@ -404,7 +411,7 @@ def main(argv=None) -> int:
     index = [r for r in json.loads(a.index.read_text()) if not a.only or r["id"] in a.only]
     if not index:
         ap.error("no recording with that id in the index" if a.only else "the index is empty")
-    data, report = build(index, load_observations(), json.loads(SNAPSHOT.read_text()), a.fetch_frames, not a.no_cache)
+    data, report = build(index, load_observations(a.index.parent), json.loads(SNAPSHOT.read_text()), a.fetch_frames, not a.no_cache)
     if report.get("incomplete") and a.out.exists():
         # an interpreter failed: keep the good feed and put this one beside it
         a.out = a.out.with_name(a.out.stem + ".incomplete.json")

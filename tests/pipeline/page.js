@@ -28,12 +28,13 @@ const check = (ok, msg, extra) => { if (!ok) fail++; console.log(ok ? 'ok  ' : '
   const cards = () => pg.evaluate(() => [...document.querySelectorAll('#comms-feed > .comms-ev')].map((x) => x.dataset.evid));
   await pg.select('#comms-filter', 'all'); await sleep(800);
   const t = await text();
-  check((await cards()).length === data.events.length, 'one card per event in the feed', (await cards()).length);
+  check((await cards()).length === Math.min(data.events.length, 200), 'one card per event, the newest 200', (await cards()).length);
   check(!/fictitious/.test(t), 'not labelled as sample data');
   check(!/undefined|NaN|\bnull\b/.test(t), 'no undefined, NaN or null shown', (t.match(/.{40}(undefined|NaN|\bnull\b).{40}/) || [])[0]);
-  for (const w of ['JR5YGJ KOSEN-1', 'JQ1YGU SEEDS', '6C Bravo Satelit Indonesia', 'listening on the ISS']) check(t.includes(w), `feed shows "${w}"`);
+  const words = data.events.filter((e) => e.text).slice(0, 5).map((e) => e.text.replace(/\s+/g, ' ').trim().slice(0, 40));
+  for (const w of words) check(t.includes(w), 'the feed shows the text of an event');
   await pg.screenshot({ path: path.join(shots, 'pipeline-feed.png') });
-  for (const id of process.env.SHOW ? process.env.SHOW.split(',') : ['15701964-v138', '15708222-p2652']) {
+  for (const id of process.env.SHOW ? process.env.SHOW.split(',') : data.events.filter((e) => e.text).slice(0, 2).map((e) => e.id)) {
     await pg.evaluate((i) => document.querySelector(`#comms-feed > [data-evid="${i}"]`).scrollIntoView({ block: 'center' }), id);
     await sleep(500); await pg.screenshot({ path: path.join(shots, `pipeline-${id}.png`) });
   }

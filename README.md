@@ -47,7 +47,7 @@ This project makes the grid visible and usable for everyone, for free: one globe
 
 | Part | State | Document |
 |---|---|---|
-| Communications feed | real events from 26 recorded passes; what people said is not published | `docs/pipeline.md`, `docs/comms-page.md` |
+| Communications feed | real events from SatNOGS recordings of the last days, minutes to hours after the pass; what people said is not published | `docs/pipeline.md`, `docs/comms-page.md` |
 | Morse | good on strong beacons: 6 of 8 real satellite recordings confirmed | `docs/morse.md` |
 | Speech | Cohere Transcribe 2.0 Nano, runs locally; partly wrong on real satellite audio, always marked uncertain | `docs/speech.md` |
 | Activity detector | finds and classifies transmissions, also live | `docs/activity.md` |

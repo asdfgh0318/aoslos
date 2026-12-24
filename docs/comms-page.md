@@ -36,7 +36,7 @@ For tests and the console, `window.aoslos.comms` gives `{ state, poll, ingest, s
 
 ## The published extract (`web/data/comms.sample.json`)
 
-Real events from the 26 SatNOGS recordings of 22 Dec 2026, made with `python3 -m comms.pipeline --public`. What people said is left out
+Real events from recent SatNOGS recordings, made with `python3 -m comms.pipeline --public`. What people said is left out
 (`"withheld": true`), satellite beacons are complete. The invented events that the browser test needs (one call for help, live
 events, callsigns from the unallocated Q series) are in `tests/comms-page/fixture.json` and never reach the page.
 

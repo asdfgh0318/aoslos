@@ -80,6 +80,10 @@ class LogicTest(unittest.TestCase):
         d, _ = self.go({"activity": act, "speech": [read(11, 19, "hello there", lang="und")]}, mode="FM", tx="Mode V/U FM Voice")
         self.assertEqual([(e["kind"], e["text"]) for e in reversed(d["events"])], [("voice", "hello there"), ("carrier", ""), ("voice", "")])
 
+    def test_wordless_voice_on_a_packet_channel_is_data(self):
+        d, _ = self.go({"activity": [seg(10, 20, "voice")]}, mode="AFSK", tx="APRS")
+        self.assertEqual(d["events"][0]["kind"], "data")
+
     def test_mayday_in_voice(self):
         d, _ = self.go({"activity": [seg(10, 20, "voice")], "speech": [read(10, 20, "mayday mayday mayday", lang="und")]}, mode="FM", tx="FM Voice")
         self.assertTrue(d["events"][0]["help"]); self.assertIn("mayday", d["events"][0]["help_terms"])
@@ -138,7 +142,9 @@ class LogicTest(unittest.TestCase):
             P.run_cli("activity", audio, cache=False); self.assertEqual(count.read_text(), "xx")
 
     def test_mask(self):
-        m = lambda text, kind="voice", calls=(): P.mask({"text": text, "kind": kind, "callsigns": list(calls)})
+        m = lambda text, kind="voice", calls=(), mode="CW": P.mask({"text": text, "kind": kind, "callsigns": list(calls), "mode": mode})
+        self.assertNotIn("Q1AA", m("Q1AA: Cq", "packet", ["Q1AA"]))
+        self.assertNotIn("Q1AA", m("CQ DE Q1AA", "morse", ["Q1AA"], "FM"))
         self.assertNotIn("Q9", m("Q9 ABC hello"))
         self.assertEqual(m("JR5YGJ KOSEN-1", "morse", ["JR5YGJ"]), "JR5YGJ KOSEN-1")
         self.assertEqual(m("RS43S: SAT 1.2.3", "packet", ["RS43S"]), "RS43S: SAT 1.2.3")
@@ -190,7 +196,7 @@ class OutputTest(unittest.TestCase):
         cls.d = json.loads(P.OUT.read_text())
         s = json.loads(P.SNAPSHOT.read_text())
         cls.sats, cls.stations = {x["id"]: x for x in s["satellites"]}, {x["id"] for x in s["stations"]}
-        cls.index = {r["id"]: r for r in json.loads(P.INDEX.read_text())}
+        cls.index = {r["id"]: r for f in (P.INDEX, P.ROOT / "data/recordings/index.json") if f.exists() for r in json.loads(f.read_text())}
 
     def test_format(self):
         num, types = (int, float), {"id": str, "time": str, "duration_s": (int, float), "kind": str, "sat": str, "norad": int, "sat_name": str,
@@ -217,9 +223,16 @@ class OutputTest(unittest.TestCase):
                 r = self.index[int(e["id"].split("-")[0])]
                 self.assertTrue(r["start"] <= e["time"] <= r["end"])
 
+
+@unittest.skipUnless(P.INDEX.exists() and P.SNAPSHOT.exists(), "no fixture recordings here")
+class FixtureTest(unittest.TestCase):
+    """The real interpreters over the 26 fixture recordings (some minutes the first time, then cached)."""
     def test_known_contents(self):
+        with contextlib.redirect_stderr(io.StringIO()):
+            d, rep = P.build(json.loads(P.INDEX.read_text()), P.load_observations(P.INDEX.parent), json.loads(P.SNAPSHOT.read_text()))
+        self.assertEqual(rep["problems"], [])
         texts = {}
-        for e in self.d["events"]:
+        for e in d["events"]:
             texts[e["norad"]] = texts.get(e["norad"], "") + "\n" + e["text"]
         self.assertIn("JR5YGJ KOSEN-1", texts[49402])
         self.assertIn("JQ1YGU SEEDS", texts[32791])

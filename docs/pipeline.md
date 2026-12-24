@@ -21,6 +21,15 @@ The pipeline needs only the Python 3.12 standard library, so it has no venv. A f
 0.4 s. The exit code is 1 when something was skipped; the reasons are on stderr and in `data/pipeline/report.json`, which
 also keeps the rejected Morse readings and SatNOGS's own CW text for comparison.
 
+## New recordings, once an hour
+
+`tools/update.sh` does one round: refresh the catalogue, download new recordings (`comms/fetch.py`), interpret them, write the feed and
+its publishable copy. `comms/fetch.py` asks about 15 times per round (the limit is 240 an hour with a token, 60 without), takes voice
+repeaters first, at most two recordings per pass, and deletes recordings after 7 days or above 3 GB; their events go with them. The
+token in `~/.config/aoslos/satnogs_token` is sent to network.satnogs.org only.
+
+First rounds, 24 Dec 2026: 33 recordings, 342 events, 77 with text, among them contacts through SO-50 heard by two stations.
+
 ## How the interpreters are called
 
 | Module | How | Python |
@@ -47,8 +56,8 @@ Nothing was missing or broken in this run. Rules the pipeline adds:
 - **If an interpreter fails**, the finished feed stays as it is and the partial result goes to `comms.incomplete.json`.
 
 **What is published.** `web/data/comms.json` stays on this machine (git-ignored). The repo and the public page get
-`comms.sample.json`, made with `--public`: the same real events, without bare carriers, and without the text and callsigns of speech
-and of packets that involve two stations or more. Satellite beacons are complete.
+`comms.sample.json`, made with `--public`: the same real events, without bare carriers, and without the text and callsigns of speech,
+of Morse on voice and packet repeaters, and of every packet that is not known to be a satellite's own beacon.
 
 ## Differences from the format
 
@@ -101,7 +110,6 @@ NODE_PATH=<dir with puppeteer-core> node tests/pipeline/page.js                 
 ## Limits, not done
 
 - No human check of any transcript, so there is no accuracy figure for voice.
-- Only recordings already on disk. Finding and downloading new observations is not written; it needs the SatNOGS token.
 - Every run rewrites the whole file. Event ids are made from recording, kind and start time, so they stay when other events change.
 - The interpreters start anew for each recording; for many recordings use a persistent worker like `server/worker.py`.
 

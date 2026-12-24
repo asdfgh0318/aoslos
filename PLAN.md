@@ -24,10 +24,10 @@ When choosing what to build next, prefer the interpreter that turns the most rec
 
 ## Next, in order
 
-1. **SatNOGS token** (Adam: network.satnogs.org, profile page) in `~/.config/aoslos/satnogs_token`, never in the repo. Then write the part that finds and downloads new observations and runs the pipeline on a timer. Without it the feed stays at the 26 recordings of 22 Dec.
+1. **New recordings every hour:** written and tested by hand (`tools/update.sh`), not on a timer yet.
 2. **Listen to the voice recordings** (a person, about an hour) and correct the transcripts, so there is a real error rate. Until then speech is not published.
 3. **Ask for live audio:** BATC and AMSAT-UK about the QO-100 WebSDR, Libre Space about the node agent. Drafts are ready; a person sends them. The server side already works on replays.
-4. **First node agent** on one consenting station (`docs/node-agent.md`). The SatNOGS client already offers Doppler-corrected signal on the station's own network during an observation, so the agent need not touch the radio.
+4. **First node agent** on Adam's station, after 3 January 2027 (`docs/node-agent.md`). The SatNOGS client already offers Doppler-corrected signal on the station's own network during an observation, so the agent need not touch the radio.
 5. **Record AIS** from Digitraffic for two weeks, then test when a ship's silence means anything (`docs/shadow.md`, `tools/ais_gaps.js`).
 6. **Hosting**, with page and live server behind one address. Before that, ask receiverbook.de about reusing its list.
 7. Raise the share of transmitters we can read. Largest gaps first: telemetry modes without a decoder, then the unknown FM entries.
@@ -65,7 +65,7 @@ Live pipeline: pass predictor says which repeater is over which live receiver no
 
 Order: (1) QO-100 live with transcription, because it needs no pass and no node; (2) live links to public receivers per pass; (3) node agent on one station, then opt-in for others. Scope stays the amateur service.
 
-The archive route is built (`docs/pipeline.md`) except for finding and downloading new observations.
+The archive route is built (`docs/pipeline.md`).
 
 Calls for help (Adam, 22 Dec): the feed should show when someone calls for help through a small satellite such as a CubeSat repeater or digipeater.
 
