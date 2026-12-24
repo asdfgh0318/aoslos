@@ -32,6 +32,7 @@ SUBS: set[WebSocket] = set()
 EARLY: set[WebSocket] = set()           # the subset that asked for ?early=1
 STREAMS: dict[str, dict] = {}
 MAX_STREAMS = int(os.environ.get("AOSLOS_MAX_STREAMS", "8"))
+IDLE_S = float(os.environ.get("AOSLOS_IDLE_S", "60"))
 SETTING_UP = 0                          # streams accepted but not yet in STREAMS
 MAX_CHUNK = 1 << 20
 MAX_SUBS = int(os.environ.get("AOSLOS_MAX_SUBS", "500"))
@@ -204,7 +205,10 @@ async def _run_stream(ws: WebSocket, sid: str, pipe: StreamPipeline, st: dict):
     task = asyncio.create_task(_consume(pipe, q, st))
     try:
         while True:
-            msg = await ws.receive()
+            try:
+                msg = await asyncio.wait_for(ws.receive(), IDLE_S)
+            except asyncio.TimeoutError:      # a feeder that went away without saying so must not keep its slot
+                break
             if msg.get("type") == "websocket.disconnect":
                 break
             data = msg.get("bytes")

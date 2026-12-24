@@ -4,20 +4,30 @@
 
 ```
 python3 -m venv node-env && node-env/bin/pip install numpy sgp4 websockets
-cp node/node.example.toml ~/.config/aoslos/node.toml        # fill in the position
-node-env/bin/python node/aoslos_node.py check               # receiver, server, next pass
+install -Dm 600 node/node.example.toml ~/.config/aoslos/node.toml     # fill in the position
+node-env/bin/python node/aoslos_node.py check               # records 2 s, asks the server, checks the clock
 node-env/bin/python node/aoslos_node.py run
 ```
 
+**Does satnogs-client run on the same computer?** Then `run` refuses to start, because it could take the receiver from an observation. Set
+`SATNOGS_PRE_OBSERVATION_SCRIPT` to `node/satnogs-pre.sh` and `SATNOGS_POST_OBSERVATION_SCRIPT` to `node/satnogs-post.sh`, check with one
+observation that both run, then set `satnogs_hooks = true`. The scripts have never run under a real client; in Docker the paths need more thought.
+
+**Frequency error.** Cheap dongles are tens of ppm off (10 kHz and more at 437 MHz); the filter tolerates 3 to 4 kHz. The agent looks for the signal within
+28 kHz, follows it and prints the error after each pass. A strong foreign signal close by could be taken for the repeater. A dongle
+with a 1 ppm crystal (TCXO) is the better choice.
+
 | | State |
 |---|---|
-| `run`: own RTL-SDR, passes, Doppler correction ten times a second (mode B) | tested on simulated signals only, never on a real dongle |
-| `udp`: listen along with satnogs-client (mode A) | tested with made-up packets, never with a real client |
+| `run`: own RTL-SDR, passes, Doppler correction ten times a second (mode B) | tested on simulated signals and with a stand-in for `rtl_sdr`; never on a real dongle |
+| Faults | tested: server down for a whole pass, server that never answers, receiver that stops, that is taken or missing, pause during a pass, cut or old orbit file |
+| `udp`: listen along with satnogs-client (mode A) | a manual test tool: it ends after 20 s of silence and trusts the satellite number you give it. Tested with made-up packets only |
 | Whole chain | read speech as an FM signal on a simulated 81 degree SO-50 pass: 3 of 3 sentences came back, 5 to 9 s after they ended; at 6 dB two were good and one garbled |
-| Handing the receiver back to SatNOGS | by a file: while `~/.config/aoslos/node.pause` exists the agent releases the receiver. The pre- and post-observation scripts are not written |
 | Opus, detection on the node, pairing, one token per node | not built; audio goes as plain 16 kHz samples, about 32 kB/s |
 
-Tests: `.venvs/node/bin/python -m pytest tests/node` (8 tests); `tests/node/_e2e.py` makes the simulated pass.
+Known limits: lost audio on a slow network shifts the times of later events in that pass; orbits older than 30 days (ISS 7) are not used.
+
+Tests: `.venvs/node/bin/python -m pytest tests/node` (20 tests); `tests/node/_e2e.py` makes the simulated pass.
 
 Design, 23 Dec 2026. Facts marked [V] were read at the source that day; the rest is proposal. Agree the approach with Libre Space before asking any station owner.
 

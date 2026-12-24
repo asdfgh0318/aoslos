@@ -16,3 +16,6 @@ ppm = 0                     # frequency error of the dongle
 device = 0
 # While this file exists the agent leaves the receiver alone:
 pause_file = "~/.config/aoslos/node.pause"
+
+# Only after installing node/satnogs-pre.sh and satnogs-post.sh, if satnogs-client runs on this computer:
+satnogs_hooks = false

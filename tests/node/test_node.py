@@ -115,6 +115,7 @@ def test_uplink_reconnects_and_never_blocks():
     for _ in range(100):
         up.send(np.zeros(8000, np.int16))
     assert time.time() - t < 1 and up.dropped >= 50
+    time.sleep(4)                                        # it retries during a pass, not after
     up.close(30); s.shutdown()
     assert got == [{"norad": 1}] or len(got) >= 1
     assert up.summary["done"]
