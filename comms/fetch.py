@@ -24,7 +24,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from comms.pipeline import AMATEUR, FRAME_HOSTS, ROOT, SNAPSHOT, USER_AGENT, VOICE_MODES, VOICE_TX, is_voice_channel, iso, parse_time
+from comms.pipeline import AMATEUR, FRAME_HOSTS, KEEP_DAYS, ROOT, SNAPSHOT, USER_AGENT, VOICE_MODES, VOICE_TX, is_voice_channel, iso, parse_time, removed
 
 DIR = ROOT / "data" / "recordings"
 TOKEN = Path.home() / ".config" / "aoslos" / "satnogs_token"
@@ -125,7 +125,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m comms.fetch", description=__doc__.split("\n")[0])
     ap.add_argument("--max", type=int, default=8, help="recordings per round")
     ap.add_argument("--max-gb", type=float, default=3, help="delete the oldest recordings above this size")
-    ap.add_argument("--keep-days", type=float, default=7)
+    ap.add_argument("--keep-days", type=float, default=KEEP_DAYS)
     a = ap.parse_args(argv)
     now = datetime.now(timezone.utc)
     queries = [{"transmitter_mode": m} for m in MODES]
@@ -145,7 +145,11 @@ def main(argv=None) -> int:
             print(f"query {q}: {e}", file=sys.stderr)
         time.sleep(1)
     index, obs, got = load("index.json"), {o["id"]: o for o in load("observations_all.json")}, 0
-    for o in choose(found, {r["id"] for r in index}, now, a.keep_days, a.max):
+    gone = removed()["observations"]
+    for r in [r for r in index if r["id"] in gone]:
+        index.remove(r)
+        (ROOT / r["file"]).unlink(missing_ok=True)
+    for o in choose(found, {r["id"] for r in index} | gone, now, a.keep_days, a.max):
         r = record(o)
         try:
             got += download(o["payload"], ROOT / r["file"])
@@ -173,6 +177,11 @@ def main(argv=None) -> int:
     ids = {r["id"] for r in keep}
     save("observations_all.json", [o for i, o in obs.items() if i in ids])
     save("index.json", keep)
+    old = time.time() - a.keep_days * 86400
+    for folder in ("frames", "cache"):                     # packet texts and interpreter output have the same limit
+        for f in (ROOT / "data" / "pipeline" / folder).glob("*"):
+            if f.is_file() and f.stat().st_mtime < old:
+                f.unlink()
     print(json.dumps({"asked": asked, "seen": len({o['id'] for o in found}), "downloaded_mb": round(got / 1e6, 1), "recordings": len(keep), "deleted": len(index) - len(keep)}))
     return 0 if asked else 1
 

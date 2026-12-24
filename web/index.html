@@ -64,8 +64,8 @@
     #top { left:8px; right:8px; top:8px; width:auto; max-height:46vh; padding:8px 10px; }
     #modes { display:flex; overflow-x:auto; } #modes button { flex:0 0 auto; padding:7px 12px; }
     #info { top:auto; bottom:0; left:0; right:0; width:auto; max-width:none; height:48vh; border-radius:12px 12px 0 0; }
-    #foot { display:none; } #hint { bottom:20px; white-space:nowrap; } #toasts { left:12px; width:auto; }
-    body.panel #modecard, body.panel #mapbox { display:none; }
+    #foot { display:none; } #footlink { display:block !important; } #hint { bottom:20px; white-space:nowrap; } #toasts { left:12px; width:auto; }
+    body.panel #modecard, body.panel #mapbox, body.panel #footlink { display:none !important; }
   }
 </style>
 </head>
@@ -103,6 +103,7 @@
     </select>
     <label class="chk"><input id="shade" type="checkbox"> Day and night shading</label>
   </details>
+  <a id="footlink" href="privacy.html" style="display:none;margin-top:6px;font-size:12px">Data, credits and privacy</a>
 </div>
 <div id="hint" class="box" hidden></div>
 
@@ -110,9 +111,9 @@
 
 <div id="toasts"></div>
 <div id="foot" class="box">Data: <a href="https://db.satnogs.org" target="_blank" rel="noopener">SatNOGS DB</a> and
-  <a href="https://network.satnogs.org" target="_blank" rel="noopener">SatNOGS Network</a>, CC BY-SA 4.0, Libre Space Foundation ·
+  <a href="https://network.satnogs.org" target="_blank" rel="noopener">SatNOGS Network</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Libre Space Foundation, transcribed and decoded by us ·
   snapshot <span id="gen">–</span> · map: <span id="basecredit">–</span><span id="rxcredit"></span> ·
-  <a href="https://github.com/asdfgh0318/aoslos" target="_blank" rel="noopener">source code</a> (AGPL-3.0)</div>
+  <a href="https://github.com/asdfgh0318/aoslos" target="_blank" rel="noopener">source code</a> (AGPL-3.0) · <a href="privacy.html" target="_blank" rel="noopener">privacy and credits</a></div>
 
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js" integrity="sha384-5oazsHA45lZs9jgvxUv40qbMATfjwmtR/wQePfqDAeIDIhGmSK2V0gpRoCpZVBzJ" crossorigin="anonymous"></script>
 <script src="vendor/satellite.js-5.0.0/satellite.min.js" integrity="sha384-e6V1JVpc+kVNTxT0gEOla7yL4c92Romsw7itPoipfzHbEjzUwPhTv6oeVDMHHzqT" crossorigin="anonymous"></script>

@@ -57,7 +57,7 @@ chunk -> comms.activity (streaming) -> segment -> queue -> comms.speech (own pro
 
 Morse is slower to detect because the decoder waits 3.5 s for the sender to pause.
 
-The ISS transcript was "She's just doing two alpha-hostel X-rays, and she's just doing two to her brother-in-law", confidence 0.84. It is probably spelled-out letters turned into a fluent sentence. Nobody has listened to the clip to check. Transcribing the same minute as a file gave no text at all. **So a high confidence on real satellite voice does not mean the text is right.**
+The ISS transcript was a fluent English sentence with a confidence of 0.84. It is probably made of spelled-out letters. Nobody has listened to the clip to check. Transcribing the same minute as a file gave no text at all. **So a high confidence on real satellite voice does not mean the text is right.**
 
 Speech models on the synthetic clip:
 

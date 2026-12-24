@@ -58,6 +58,9 @@ POSITIONS = [
     re.compile(r"(?:(?<=[*:>])|(?<=^))[!=/@](?:\d{6}[zh/])?[/\\A-Za-j][!-{]{8}.{3}"),  # APRS, compressed
     re.compile(r"(?<=:)[`'][ -~]{8}\S*"),                                             # Mic-E inside a relayed packet
     re.compile(r"\$G[A-Z]{4},[^ ]*"),                                                # NMEA sentence
+    re.compile(r"\b\d{1,3}\s*(?:°|deg)\s*\d{1,2}(?:[.,]\d+)?\s*(?:'|min)?\s*(?:\d{1,2}(?:[.,]\d+)?\s*\"?)?\s*[NSEW]\b", re.I),  # degrees and minutes
+    re.compile(r"\b\d{1,2}[.,]\d{2,}\s*°?\s*[NS]\b[\s,;/]*\d{1,3}[.,]\d{2,}\s*°?\s*[EW]\b", re.I),
+    re.compile(r"(?<![\d.,])-?\d{1,2},\d{4,}\s+-?\d{1,3},\d{4,}(?![\d.,])"),                                    # decimal comma
     re.compile(r"-?\d{1,3}\.\d{3,}\s*°?\s*[NSns]?\s*[,; /]\s*-?\d{1,3}\.\d{3,}(?:\s*°?\s*[EWew]\b)?"),  # decimal degrees
 ]
 FRAME_TIME = re.compile(r"_(\d{4}-\d\d-\d\dT\d\d-\d\d-\d\d)")
@@ -185,11 +188,39 @@ def frame_files(obs: dict, budget: list[int]) -> tuple[list[tuple[Path, datetime
     return sorted(found, key=lambda x: (x[1], x[0].name)), missing
 
 
+LOCATOR = re.compile(r"\b([A-R]{2}\d{2})[A-X]{2}(?:\d{2}(?:[A-X]{2})?)?\b", re.I)          # JO92KF12 -> JO92 (about 100 km)
+CONTACT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+|\+\d[\d ()-]{7,}\d")
+
+
 def withhold_positions(text: str) -> str:
-    """A ground station's position can be someone's home."""
+    """A ground station's position can be someone's home. E-mail addresses and phone numbers go too."""
     for rx in POSITIONS:
         text = rx.sub("(coordinates withheld)", text)
-    return text
+    return CONTACT.sub("(contact withheld)", LOCATOR.sub(r"\1", text))
+
+
+REMOVED = Path.home() / ".config" / "aoslos" / "removed.json"
+KEEP_DAYS = 7
+
+
+def removed() -> dict:
+    """What people asked us to take down: {"observations": [id], "events": ["id"], "callsigns": ["SP5XYZ"]}. Never in the repo."""
+    d = json.loads(REMOVED.read_text()) if REMOVED.exists() else {}       # a damaged file must stop everything, not be ignored
+    return {"observations": {int(x) for x in d.get("observations", [])}, "events": set(d.get("events", [])),
+            "callsigns": {re.sub(r"[^A-Z0-9]", "", x.upper()) for x in d.get("callsigns", [])}}
+
+
+def without_removed(events: list[dict], gone: dict) -> list[dict]:
+    """A callsign takes its whole recording with it: speech recognition rarely writes a callsign the same way twice."""
+    obs = lambda e: str(e["id"]).split("-")[0]
+    hit = {obs(e) for e in events if gone["callsigns"] and (gone["callsigns"] & set(e.get("callsigns") or [])
+           or any(c in re.sub(r"[^A-Z0-9]", "", (e.get("text") or "").upper()) for c in gone["callsigns"]))}
+    hit |= {str(x) for x in gone["observations"]}
+    return [e for e in events if obs(e) not in hit and e["id"] not in gone["events"]]
+
+
+def recent_only(events: list[dict], now: datetime, days: float = KEEP_DAYS) -> list[dict]:
+    return [e for e in events if now - parse_time(e["time"]) <= timedelta(days=days)]
 
 
 def packet_text(fr: dict) -> str:
@@ -219,12 +250,13 @@ def interpret(rec: dict, obs: dict, tools, report: dict, budget: list[int], cach
 
     def event(start, end, kind, text="", lang="", conf=0.0, snr=None, flag=None, calls_from=None, **extra):
         flag = flag or (scan(text, kind) if scan and text else {"flag": False, "terms": []})
+        text = withhold_positions(text)
         src = text if calls_from is None else calls_from
         snr = snr if isinstance(snr, (int, float)) and math.isfinite(snr) else None
         # single letters are a spelled callsign in speech, but only broken characters in Morse
         return {"start": start, "end": end, "kind": kind, "text": text, "lang": lang, "conf": conf,
-                # three characters out of speech are a fragment ("whiskey one fox") more often than a callsign
-                "callsigns": [c for c in extract(src, spelled=kind == "voice") if kind != "voice" or len(c) > 3] if extract and src else [],
+                # none from speech: no callsign in the test recordings came out right, and a wrong one points at a real person
+                "callsigns": list(extract(src, spelled=False)) if extract and src and kind != "voice" else [],
                 "help": bool(flag["flag"]), "help_terms": list(flag["terms"]) if flag["flag"] else [], "snr_db": snr, **extra}
 
     segs = run("activity", "--tx-mode", rec["mode"]) or []
@@ -332,8 +364,10 @@ def build(index: list[dict], observations: dict, snapshot: dict, budget: int = 0
                 "freq": rec["freq"], "mode": rec["mode"], **e, "live": False,
                 "source": f"https://network.satnogs.org/observations/{rec['id']}/", "offset_s": round(start, 1)})
         print(f"{rec['id']} {rec['mode']:4} {rec['sat'][:18]:18} {len(bare)} events, {sum(bool(e['text']) for e in bare)} with text", file=sys.stderr)
+    events = without_removed(events, removed())
     events.sort(key=lambda e: (e["time"], e["id"]), reverse=True)
-    return {"generated": iso(datetime.now(timezone.utc)), "events": events}, report
+    return {"generated": iso(datetime.now(timezone.utc)), "source": "Recordings: SatNOGS Network, Libre Space Foundation and the station owners",
+            "licence": "CC BY-SA 4.0", "changes": "Transcribed and decoded by machine; coordinates and contact details taken out", "events": events}, report
 
 
 def write_json(path: Path, data: dict):

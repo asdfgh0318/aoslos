@@ -104,6 +104,7 @@ def main():
             "tx": sorted(tx_by_sat.get(s["sat_id"], []), key=lambda t: not t["active"]),
         })
 
+    # the owners' free-text descriptions are left out: some hold phone numbers and addresses
     stations = []
     for g in raw["stations"]:
         if g["lat"] is None or g["lng"] is None:
@@ -111,8 +112,8 @@ def main():
         stations.append({
             "id": g["id"],
             "name": g["name"],
-            "lat": g["lat"],
-            "lng": g["lng"],
+            "lat": round(g["lat"], 2),            # often somebody's home: about 1 km is enough here
+            "lng": round(g["lng"], 2),
             "alt": g["altitude"] or 0,
             "status": g["status"],
             "horizon": g["min_horizon"] or 0,
@@ -121,7 +122,6 @@ def main():
                      "type": a["antenna_type_name"]} for a in g["antenna"]],
             "obs": g["observations"],
             "seen": (g["last_seen"] or "")[:10],
-            "desc": (g["description"] or "")[:400],
         })
 
     snap = {

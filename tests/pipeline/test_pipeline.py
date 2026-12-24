@@ -163,6 +163,36 @@ class LogicTest(unittest.TestCase):
             self.assertIn("withheld", out, t); self.assertNotRegex(out, r"52[.1]|2100|5L!!", t)
         self.assertEqual(P.withhold_positions("SAT 3.95 V, 12.1 C, 0.004 A"), "SAT 3.95 V, 12.1 C, 0.004 A")
 
+    def test_locators_minutes_and_contacts(self):
+        for t, gone in (("Hello from X in JN76tk", "tk"), ("QTH JO62qm12 73", "qm"), ("at 52 deg 13.80 min N", "13.80"), ("52.23N 21.01E", "52.23"), ("52,2297 21,0122", "2297"),
+                        ("mail me a.b@example.org", "example"), ("call +48 600 700 800", "600")):
+            self.assertNotIn(gone, P.withhold_positions(t), t)
+        self.assertIn("JN76", P.withhold_positions("in JN76tk"))
+        self.assertEqual(P.withhold_positions("UT3E0AA003B S2 1D 00 00 00 telemetry #024: 141, 204, 001"), "UT3E0AA003B S2 1D 00 00 00 telemetry #024: 141, 204, 001")
+
+    def test_removed_stays_out(self):
+        d, _ = self.go({"activity": [seg(10, 20, "morse"), seg(30, 40, "morse")], "morse": [read(10, 20, "CQ DE JR5YGJ"), read(30, 40, "OTHER")]})
+        ev, none = d["events"], {"observations": set(), "events": set(), "callsigns": set()}
+        self.assertEqual(len(P.without_removed(ev, none)), 2)
+        self.assertEqual(P.without_removed(ev, {**none, "callsigns": {"JR5YGJ"}}), [])          # the whole recording
+        self.assertEqual(P.without_removed(ev, {**none, "observations": {7}}), [])
+        self.assertEqual(len(P.without_removed(ev, {**none, "events": {ev[0]["id"]}})), 1)
+        with tempfile.TemporaryDirectory() as t:
+            f = Path(t) / "removed.json"; f.write_text('{"observations": [7]}')
+            with mock.patch.object(P, "REMOVED", f):
+                self.assertEqual(self.go({"activity": [seg(10, 20, "morse")]})[0]["events"], [])   # and after a rebuild
+            f.write_text("{broken")
+            with mock.patch.object(P, "REMOVED", f), self.assertRaises(ValueError):
+                P.removed()
+
+    def test_seven_days(self):
+        now = P.parse_time("2026-12-24T12:00:00Z")
+        self.assertEqual([e["time"] for e in P.recent_only([{"time": "2026-12-17T12:00:01Z"}, {"time": "2026-12-17T11:59:59Z"}], now)], ["2026-12-17T12:00:01Z"])
+
+    def test_no_callsigns_from_speech(self):
+        d, _ = self.go({"activity": [seg(10, 20, "voice")], "speech": [read(10, 20, "this is SP5XYZ", lang="en")]}, mode="FM", tx="FM Voice")
+        self.assertEqual(d["events"][0]["callsigns"], [])
+
     def test_voice_is_always_uncertain(self):
         d, _ = self.go({"activity": [seg(10, 20, "voice")], "speech": [read(10, 20, "hello there", conf=0.95, lang="en")]}, mode="FM", tx="FM Voice")
         self.assertTrue(d["events"][0]["uncertain"])

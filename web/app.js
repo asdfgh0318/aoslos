@@ -395,7 +395,6 @@ function renderStation(st, liveOnly) {
   $('body').innerHTML = `${head}
     <h3>${st.place ? 'Receivable right now' : 'What it could hear right now'}</h3><div id="live">${liveHtml}</div>
     <h3>Passes in the next 2 hours</h3><div id="passes" class="sub">Computing…</div>
-    ${st.desc ? `<h3>Owner's description</h3><div class="sub">${esc(st.desc)}</div>` : ''}
     ${st.place || st.web ? '' : `<h3>Links</h3><a href="https://network.satnogs.org/stations/${st.id}/" target="_blank" rel="noopener">SatNOGS station page</a>`}`;
   $('info').style.display = 'block';
   runPanelHooks(st.web ? 'rx' : st.place ? 'place' : 'station', st);

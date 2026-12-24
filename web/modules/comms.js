@@ -9,7 +9,7 @@ aoslos.register({
   id: 'comms',
   init(api) {
     const { esc } = api;
-    const POLL_MS = 30000, LINE_MS = 8000, MAX_EVENTS = 500, FEED_MAX = 200, TEXT_MAX = 500, TOASTS_AT_ONCE = 5, HELP_FRESH_H = 6, LIVE_AGE_MS = 60000;
+    const POLL_MS = 30000, LINE_MS = 8000, MAX_EVENTS = 500, FEED_MAX = 200, TEXT_MAX = 500, TOASTS_AT_ONCE = 5, HELP_FRESH_H = 6, LIVE_AGE_MS = 60000, KEEP_MS = 7 * 86400e3;
     const KINDS = ['voice', 'morse', 'packet', 'data', 'carrier'];
     const ICON = { voice: '((·))', morse: '-.-', packet: '[#]', data: '0101', carrier: '~~~' };
     const KIND_LABEL = { voice: 'Voice', morse: 'Morse', packet: 'Packet', data: 'Data', carrier: 'Carrier' };
@@ -43,12 +43,13 @@ aoslos.register({
     /* ---------- data ---------- */
     function sane(e) {
       const t = e && typeof e === 'object' ? Date.parse(e.time) : NaN;
-      if (!isFinite(t) || t > Date.now() + 600e3 || e.id == null || !KINDS.includes(e.kind)) return null;
+      if (!isFinite(t) || t > Date.now() + 600e3 || t < Date.now() - KEEP_MS || e.id == null || !KINDS.includes(e.kind)) return null;
       return { ...e, time: new Date(t).toISOString(), text: typeof e.text === 'string' ? e.text : '', help: e.help === true,
         conf: typeof e.conf === 'number' && e.conf >= 0 && e.conf <= 1 ? e.conf : null };
     }
     function sortEvents() {
       state.events.sort((a, b) => Date.parse(b.time) - Date.parse(a.time));
+      state.events = state.events.filter((e) => Date.now() - Date.parse(e.time) <= KEEP_MS); // the promise on the page
       let n = 0; // possible calls for help are never pushed out by newer events
       state.events = state.events.filter((e) => n++ < MAX_EVENTS || e.help);
     }
@@ -224,11 +225,10 @@ aoslos.register({
       const live = state.ws === 'open' ? ' · live connection open' : '';
       const passes = byPass(shown.slice(0, FEED_MAX));
       return `<div id="comms-feed"><h2>Communications</h2>
-        <div class="sub">Read by machine from noisy radio: <b>may be wrong</b>. Faded lines are uncertain.
+        <div class="sub">Read by machine from noisy radio: <b>may be wrong</b>. A “?” marks what is uncertain.<br>Yours, and you want it gone? <a href="privacy.html" target="_blank" rel="noopener">Privacy and removal</a>
           <details style="margin-top:4px"><summary style="cursor:pointer">About these messages</summary>
           From ${isSample() ? 'archived recordings, without what people said' : [state.hasFile && state.source !== 'live' ? 'recordings read by Aoslos' : '', state.hasLive ? 'the Aoslos live server' : ''].filter(Boolean).join(' and ')}${state.generated ? ', generated ' + esc(fmtTime(state.generated)) : ''}${live}.
-          Amateur-service and openly published signals only; callsigns are shown as heard, never looked up. Recordings and texts are kept for 7 days.
-          Were you heard and do not want to be shown? <a href="https://github.com/asdfgh0318/aoslos/issues" target="_blank" rel="noopener">Tell us</a> and we remove it.</details></div>
+          Amateur-service and openly published signals only; callsigns are shown as heard, never looked up. This page shows them for 7 days.</details></div>
         ${helps.length ? `<div id="comms-help" style="border:1px solid ${RED};background:rgba(248,113,113,.10);border-radius:8px;padding:8px;margin:8px 0">
           <h3 style="color:${RED};margin:0 0 4px">Possible call for help (${helps.length})</h3>${helpNotice}${helps.map(eventHtml).join('')}</div>` : ''}
         <div style="margin:8px 0">Show <select id="comms-filter" style="width:auto">${opts}</select> <small>${shown.length} of ${state.events.length} events</small></div>
@@ -256,8 +256,9 @@ aoslos.register({
         <div><b style="font-size:14.5px">${s ? `<span class="link" data-sat="${esc(s.id)}">${esc(name)}</span>` : esc(name)}</b>
           <span class="tag" style="margin-left:4px"><code>${esc(ICON[e.kind])}</code> ${esc(kindLabel(e.kind))}</span>${e.live ? `<b style="color:${RED}">LIVE</b>` : ''} <small>${esc(ago(e.time))}</small></div>
         <div class="sub" style="margin:2px 0 4px">heard by ${st ? `<span class="link" data-st="${esc(st.id)}">${esc(by)}</span>` : esc(by)} · ${esc(fmtTime(said[0].time))} · ${esc(e.mode || '')} ${e.freq ? esc(api.mhz(e.freq)) : ''}</div>
-        ${said.map((x) => (x.text ? `<div class="comms-ev" data-evid="${esc(x.id)}" title="${x.conf == null ? '' : 'confidence ' + Math.round(x.conf * 100) + '%'}" style="margin:3px 0;${x.uncertain && (x.conf || 0) < 0.85 ? 'opacity:.65' : ''}">
-          <small style="color:var(--dim)">${esc(clock(x.time))}</small> “${esc(short(x.text, TEXT_MAX))}”</div>` : `<span class="comms-ev" data-evid="${esc(x.id)}" hidden></span>`)).join('')}
+        ${e.kind === 'voice' && said.some((x) => x.text) ? `<div class="sub" style="margin:2px 0 4px;color:${AMBER}">Machine guess at speech. Words and names may be invented.</div>` : ''}
+        ${said.map((x) => (x.text ? `<div class="comms-ev" data-evid="${esc(x.id)}" title="${x.conf == null ? '' : 'confidence ' + Math.round(x.conf * 100) + '%'}" style="margin:3px 0;">
+          <small style="color:var(--dim)">${esc(clock(x.time))}</small> <span style="${x.uncertain ? 'color:#b9c4d1' : ''}">${x.uncertain ? '<b title="uncertain">?</b> ' : ''}${x.kind === 'voice' ? esc(short(x.text, TEXT_MAX)) : `“${esc(short(x.text, TEXT_MAX))}”`}</span></div>` : `<span class="comms-ev" data-evid="${esc(x.id)}" hidden></span>`)).join('')}
         ${quiet.length ? `<div class="sub" style="margin:3px 0">${quiet.some((x) => x.withheld) ? 'People talked here; what they said is not published on this copy.' : `${said.length > quiet.length ? 'and ' : ''}${quiet.length} more ${quiet.length === 1 ? 'signal' : 'signals'} without readable text`}</div>` : ''}
         ${calls.length ? `<small>callsigns heard: ${calls.map((c) => `<b>${esc(c)}</b>`).join(', ')}</small><br>` : ''}
         <small><span class="link" data-cline="${esc(e.id)}">show on globe</span>${src ? ` · <a href="${esc(src)}" target="_blank" rel="noopener noreferrer">listen to the recording</a>` : ''}</small></div>`;

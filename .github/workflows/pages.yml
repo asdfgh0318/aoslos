@@ -1,0 +1,40 @@
+# Serves the file attached to the release "site" (tools/publish.sh puts it there). Every six hours it also drops
+# messages older than 7 days, so the limit holds even when no new data arrives.
+name: pages
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack, drop what has expired
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download site -p site.tar.gz
+          tar xzf site.tar.gz
+          n=$(python3 tools/expire.py site)
+          echo "expired: $n"
+          if [ "$n" != 0 ]; then
+            tar czf site.tar.gz site
+            gh release upload site site.tar.gz --clobber
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 1
+      - id: d
+        uses: actions/deploy-pages@v4
