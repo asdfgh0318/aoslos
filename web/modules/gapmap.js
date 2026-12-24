@@ -352,7 +352,7 @@ if (typeof window !== 'undefined' && window.aoslos && window.aoslos.register) wi
            <div style="display:flex;justify-content:space-between"><span>1</span><span>3</span><span>${SERVED_MAX}+ stations</span></div>
            How many ${nrx ? 'stations and web receivers' : 'active stations'} hear a ${H} km satellite when it is right above the cell. Clear: none.`;
       status(`${n - nrx} active stations${nrx ? ` + ${nrx} web receivers` : ''} hear a ${H} km satellite ${(out.coveredShare * 100).toFixed(0)}% of the time
-        (orbit mix: ${state.inclN} low-orbit satellites with an active transmitter). ${out.res}° grid, ${out.ms} ms in the ${out.where}.
+        (orbit mix: ${state.inclN} low-orbit satellites with an active transmitter). ${out.res}° grid.
         ${state.rx && !api.receivers.length ? 'The public receiver list is not loaded, so none are counted. ' : ''}A model, not measurements: see the cell panel.`);
     }
 
@@ -459,23 +459,24 @@ if (typeof window !== 'undefined' && window.aoslos && window.aoslos.register) wi
       const run = () => {
         const list = bestPlaces();
         state.best = list;
-        api.showPanel(`<h2>Where a new station helps most</h2>
+        api.showPanel(`<h2>Where is a station needed?</h2>
           <div class="sub">Minutes a day of new listening for one ${H} km satellite, from the coverage gap model. Each row is judged alone:
             building one lowers the value of its neighbours.</div>
-          <h3>Offline stations worth reviving</h3>
-          <table><tr><th>Station</th><th>New</th><th>Last seen</th></tr>${bestOffline().map((o) =>
-            `<tr><td>${linkTo({ kind: 'station', id: o.g.id, name: o.g.name })}<br><small>${o.g.lat.toFixed(1)}°, ${o.g.lng.toFixed(1)}°</small></td><td>${fmt(o.gain)} min/day</td><td>${api.esc(o.g.seen)}${Math.abs(o.g.lat) > 75 ? '<br><small>check the position</small>' : ''}</td></tr>`).join('')}</table>
-          <h3>Peaks of the map</h3>
+          <h3>Places on land</h3>
           <div class="sub">Highest values on land between ${-LAT_MIN}° S and ${LAT_MAX}° N, at least ${Math.round(state.out.lamCand * RE).toLocaleString('en')} km apart.
             The 2° land mask leaves out small islands; at sea, read the map.</div>
           <table><tr><th>Place</th><th>New</th><th>Pass time</th></tr>${list.map((p, k) =>
-            `<tr><td><span class="link" data-gapcell="${k}">${p.lat.toFixed(1)}°, ${p.lng.toFixed(1)}°</span></td><td>${fmt(p.gain)} min/day</td><td>${fmt(p.total)} min/day</td></tr>`).join('')}</table>`);
+            `<tr><td><span class="link" data-gapcell="${k}">${api.esc(api.nearTown(p.lat, p.lng) || `${p.lat.toFixed(1)}°, ${p.lng.toFixed(1)}°`)}</span></td><td>${fmt(p.gain)} min/day</td><td>${fmt(p.total)} min/day</td></tr>`).join('')}</table>
+          <h3>Stations that went silent and would help again</h3>
+          <table><tr><th>Station</th><th>New</th><th>Last seen</th></tr>${bestOffline().map((o) =>
+            `<tr><td>${linkTo({ kind: 'station', id: o.g.id, name: o.g.name })}<br><small>${o.g.lat.toFixed(1)}°, ${o.g.lng.toFixed(1)}°</small></td><td>${fmt(o.gain)} min/day</td><td>${api.esc(o.g.seen)}${Math.abs(o.g.lat) > 75 ? '<br><small>check the position</small>' : ''}</td></tr>`).join('')}</table>`);
       };
       if (!state.on) { toggle.checked = true; toggle.onchange(); }
+      api.viewer.camera.flyTo({ destination: C.Cartesian3.fromDegrees(60, 20, 2.4e7), duration: 1.2 }); // Europe is well covered: look at the whole Earth
       if (state.out && !state.busy) run();
       else { const wait = setInterval(() => { if (state.out && !state.busy) { clearInterval(wait); run(); } }, 100); }
     }
-    api.addButton('Coverage gaps', showBest);
+    api.addButton('Where is a station needed?', showBest);
     document.addEventListener('click', (e) => {
       const t = e.target.closest && e.target.closest('[data-gapcell]');
       if (!t || !state.best) return;

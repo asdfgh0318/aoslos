@@ -85,13 +85,13 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   await pg.evaluate(() => [...document.querySelectorAll('#body h3')].find((h) => /Coverage gap/.test(h.textContent)).scrollIntoView());
   await pg.screenshot({ path: SHOTS + 'gapmap-cell.png' });
   // Best places list, then open the first one.
-  await pg.evaluate(() => [...document.querySelectorAll('#modbuttons button')].find((x) => x.textContent === 'Coverage gaps').click());
+  await pg.evaluate(() => [...document.querySelectorAll('#modbuttons button')].find((x) => x.textContent === 'Where is a station needed?').click());
   await sleep(1500);
   const best = await pg.evaluate(() => document.getElementById('body').innerText.replace(/\s+/g, ' '));
   check('best places: offline stations listed', (await pg.evaluate(() => document.querySelectorAll('#body [data-st]').length)) === 10);
   const junk = await pg.evaluate(() => [...document.querySelectorAll('#body [data-st]')].map((e) => aoslos.stations.find((g) => String(g.id) === e.dataset.st)).filter((g) => !g.seen || !(g.obs > 0) || g.status !== 'Offline' || (!g.lat && !g.lng)).length);
   check('offline list holds only stations that once worked', junk === 0);
-  check('best places list', /Where a new station helps most/.test(best) && /min\/day/.test(best), best.slice(best.search(/PEAKS/i)));
+  check('best places list', /Where is a station needed/.test(best) && /min\/day/.test(best), best.slice(best.search(/PEAKS/i)));
   await pg.screenshot({ path: SHOTS + 'gapmap-best.png' });
   await pg.evaluate(() => document.querySelector('[data-gapcell="2"]').click());
   await sleep(3000);

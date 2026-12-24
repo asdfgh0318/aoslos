@@ -47,7 +47,7 @@ async function open(b, url, comms) {
   await pg.waitForFunction('window.aoslos && window.aoslos.comms && window.aoslos.comms.state.loaded && window.aoslos.receivers', { timeout: 60000 });
   return { pg, errs, reqs };
 }
-const text = (pg) => pg.evaluate(() => { document.querySelectorAll('#comms-feed details').forEach((d) => { d.open = true; }); return document.getElementById('body').innerText.replace(/\s+/g, ' '); });
+const text = (pg) => pg.evaluate(() => { document.querySelectorAll('#body details').forEach((d) => { d.open = true; }); return document.getElementById('body').innerText.replace(/\s+/g, ' '); });
 const toasts = (pg) => pg.evaluate(() => [...document.querySelectorAll('#toasts .toast')].map((t) => ({ cls: t.className, text: t.innerText.replace(/\s+/g, ' ') })));
 
 async function phaseA(b) {
@@ -66,12 +66,12 @@ async function phaseA(b) {
   await pg.click('#comms-btn'); await sleep(800);
   let t = await text(pg);
   const mainKinds = await pg.evaluate(() => { const s = aoslos.comms.state.events; return [document.querySelectorAll('#comms-feed .comms-pass .comms-ev').length, s.filter((e) => e.help || (e.kind !== 'carrier' && (e.kind !== 'data' || e.text) && !(e.kind === 'morse' && (e.uncertain || !e.text)))).length]; });
-  check(mainKinds[0] === mainKinds[1] && mainKinds[0] < 16, 'bare carriers and unreadable data are hidden at first', mainKinds);
-  await pg.select('#comms-filter', 'all'); await sleep(300); t = await text(pg);
-  check(/^Communications/.test(t) && /archived recordings, without what people said/.test(t), 'feed opens and says what the data is', t.slice(0, 120));
+  check(mainKinds[0] === mainKinds[1] - 1 && await pg.evaluate(() => [...document.querySelectorAll('.comms-pass [data-evid]')].every((x) => aoslos.comms.state.events.find((e) => e.id === x.dataset.evid).kind !== 'carrier')), 'bare carriers and unreadable data are hidden at first', mainKinds);
+  await pg.evaluate(() => { aoslos.comms.state.filter = 'all'; aoslos.comms.showFeed(); }); await sleep(300); t = await text(pg);
+  check(/^What are satellites saying/.test(t) && /archived recordings, without what people said/.test(t), 'feed opens and says what the data is', t.slice(0, 120));
   check(/Possible call for help \(1\)/i.test(t) && /not an emergency service/.test(t) && /112/.test(t), 'pinned call-for-help section with the notice');
   const order = await pg.evaluate(() => [...document.querySelectorAll('#comms-feed .comms-pass .comms-ev')].map((x) => x.dataset.evid));
-  check(order.length === 16 && order[0] === '16000016-0' && order[15] === '16000015-0', 'feed lists all 16, newest first', order);
+  check(order.length === 15 && order[0] === '16000016-0' && order[14] === '16000015-0' && /Also heard by/.test(t), 'one card per pass, newest first; the live one stays on top and the second station is named', order);
   const helpFirst = await pg.evaluate(() => document.querySelector('#comms-help .comms-ev').dataset.evid);
   check(helpFirst === '16000002-0', 'help section holds the help event', helpFirst);
   check(/Read by machine from noisy radio: may be wrong/.test(t) && await pg.evaluate(() => document.querySelectorAll('.comms-pass').length) > 5, 'the feed says it may be wrong and groups events by pass');
@@ -79,10 +79,10 @@ async function phaseA(b) {
   check(/LIVE/.test(t), 'live event marked LIVE');
   await pg.screenshot({ path: path.join(SHOTS, 'comms-feed.png') });
 
-  await pg.select('#comms-filter', 'morse'); await sleep(300);
+  await pg.evaluate(() => { aoslos.comms.state.filter = 'morse'; aoslos.comms.showFeed(); }); await sleep(300);
   const nMorse = await pg.evaluate(() => document.querySelectorAll('#comms-feed .comms-pass .comms-ev').length);
   check(nMorse === 3, 'filter by kind (3 Morse events)', nMorse);
-  await pg.select('#comms-filter', 'all');
+  await pg.evaluate(() => { aoslos.comms.state.filter = 'all'; aoslos.comms.showFeed(); });
 
   // "show on globe" draws a line for a few seconds
   await pg.evaluate(() => document.querySelector('#comms-feed .comms-pass [data-cline]').click());
@@ -93,7 +93,7 @@ async function phaseA(b) {
   const pastLine = await pg.evaluate(() => { const e = aoslos.comms.lines[0], C = aoslos.api.C, t = new Date(aoslos.comms.state.events[0].time);
     const p = e.position && e.position.getValue(C.JulianDate.now()); if (!p) return null;
     const s = aoslos.sats.find((x) => x.norad === 25544), q = aoslos.api.ecfOf(s, t, satellite.gstime(t));
-    return { km: Math.hypot(p.x / 1000 - q.x, p.y / 1000 - q.y, p.z / 1000 - q.z), label: e.label.text.getValue(C.JulianDate.now()) }; });
+    return { km: Math.hypot(p.x / 1000 - q.x, p.y / 1000 - q.y, p.z / 1000 - q.z), label: e.tag.el.textContent }; });
   check(pastLine && pastLine.km < 1 && /^ISS at 2026-12-22 07:21 UTC$/.test(pastLine.label), 'line of an old event ends where the satellite was at that time', pastLine);
   await sleep(2500); await pg.screenshot({ path: path.join(SHOTS, 'comms-past-line.png') });
 
@@ -187,7 +187,7 @@ async function phaseA(b) {
   comms.body = { generated: now(), events: [ev('R-3', { text: 'my day' })] };
   await pg.evaluate(async () => aoslos.comms.poll());
   const after = await pg.evaluate(() => [aoslos.comms.helpMarkers.size, document.getElementById('comms-btn').textContent, aoslos.comms.state.events.map((e) => e.text).join()]);
-  check(before[0] === 1 && after[0] === 0 && after[1] === 'Communications' && after[2] === 'my day', 'a correction in comms.json removes the call for help and the dropped events', { before, after });
+  check(before[0] === 1 && after[0] === 0 && after[1] === 'Show messages' && after[2] === 'my day', 'a correction in comms.json removes the call for help and the dropped events', { before, after });
   // a call for help survives a flood of newer events, long words wrap, odd values are cleaned
   comms.body = { generated: now(), events: [...Array.from({ length: 700 }, (_, i) => ev('F-' + i, i ? {} : { text: 'x'.repeat(4000), conf: 87 })), ev('H-0', { help: true, text: 'mayday', time: '2026-12-22T01:00:00Z' }), ev('H-9', { help: 'false' }), ev('OLD', { time: new Date(Date.now() - 8 * 86400e3).toISOString() }), ev('Y-1', { time: '2099-01-01T00:00:00Z' })] };
   await pg.evaluate(async () => aoslos.comms.poll()); await pg.click('#comms-btn'); await sleep(800);

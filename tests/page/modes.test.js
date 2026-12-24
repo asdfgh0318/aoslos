@@ -17,6 +17,11 @@ const state = (page) => page.evaluate(() => {
     let s = await state(page);
     check(s.mode === 'listen' && s.info && s.current.join() === 'Listen', 'a first visit starts in Listen with the messages open');
     check(s.sats > 0 && s.sats < 80 && s.stations > 0 && s.stations < 120, 'Listen shows only what was heard', `${s.sats} satellites, ${s.stations} stations`);
+    check(await page.evaluate(() => { const n = [...document.querySelectorAll('.tag3d')]; return n.length > 3 && n.every((x) => x.textContent.length > 1); }), 'satellites carry their names as page text (canvas text is noise in Brave)');
+    await page.type('#q', 'Warsaw'); await sleep(800); await page.keyboard.press('Enter'); await sleep(2500);
+    check(await page.evaluate(() => aoslos.mode === 'sky' && document.querySelector('#body h2').textContent === 'Warsaw' && document.querySelectorAll('#tonight [data-sat]').length > 2), 'searching a city answers what can be heard there tonight');
+    await page.evaluate(() => history.back()); await sleep(2500);
+    check((await state(page)).mode === 'listen' && await page.evaluate(() => !!document.getElementById('comms-feed')), 'the Back button returns to the messages');
     const titles = new Set([s.title]);
     for (const [key, sats, stations] of [['sky', true, true], ['explore', true, true], ['earth', false, false], ['track', false, false], ['network', false, true]]) {
       await page.click(`#modes [data-key=${key}]`); await sleep(3500);

@@ -48,7 +48,7 @@ const filter = { svc: '', mode: '', offline: false };
 const MODES = {
   listen: { label: 'Listen', title: 'What are satellites saying?',
     aim: 'Voice, Morse and data that volunteer stations picked up from satellites in the last 7 days, turned into text. Recordings arrive minutes to hours after a pass; this is not live yet.',
-    todo: 'Pick a message to see who heard it and where the satellite was.', open: 'Communications',
+    todo: 'Pick a message to see who heard it and where the satellite was.', open: 'Show messages',
     legend: [['#5ec8ff', 'satellite that was heard'], ['#4ade80', 'station that heard it']] },
   sky: { label: 'My sky', title: 'What can I hear from here?',
     aim: 'Satellites above your place now, the next passes, and the stations and receivers nearby.',
@@ -60,14 +60,14 @@ const MODES = {
     legend: [['#5ec8ff', 'transmits'], ['#56677a', 'no active transmitter'], ['#4ade80', 'station online']] },
   earth: { label: 'Pictures', title: 'What do satellites see?',
     aim: 'Weather pictures that volunteers received by radio, laid on the map where they were taken.',
-    todo: 'Pick a picture to fly there.', open: 'Station images', on: ['Images from stations'], legend: [] },
+    todo: 'Pick a picture to fly there.', open: 'Show pictures', on: ['Pictures on the globe'], legend: [] },
   track: { label: 'Traffic', title: 'Who is moving down here?',
     aim: 'Weather balloons, aircraft and ships that broadcast their own position. The latest snapshot, not for navigation.',
-    todo: 'Click a dot for its story.', on: ['Radiosondes (SondeHub)', 'Aircraft (adsb.lol)', 'Ships, Baltic (Digitraffic AIS)'], view: [19, 54, 4.5e6],
+    todo: 'Click a dot for its story.', on: ['Weather balloons (SondeHub)', 'Aircraft (adsb.lol)', 'Ships, Baltic (Digitraffic AIS)'], view: [19, 54, 4.5e6],
     legend: [['#fb923c', 'weather balloon'], ['#f472b6', 'aircraft'], ['#2dd4bf', 'ship']] },
   network: { label: 'Network', title: 'Who is listening, and where is a station missing?',
     aim: 'The volunteer ground stations. More of them means more of the sky heard by everyone.',
-    todo: 'Click a station, or switch on the gap map to see where a new one helps most.',
+    todo: 'Click a station to see what it hears, or ask where one is needed.',
     legend: [['#4ade80', 'station online'], ['#facc15', 'testing'], ['#6b7280', 'offline']] },
 };
 const MODULE_MODE = { interpreters: 'explore', comms: 'listen', gapmap: 'network', telemetry: 'explore', images: 'earth', nav: 'track', mesh: 'network', shadow: 'track' };
@@ -113,11 +113,16 @@ function setMode(key, opts = {}) { // opts.quiet: something is about to be selec
     openModePanel();
   }
   applyFilter();
-  if (!selected) history.replaceState(null, '', home());
+  if (!selected && !opts.quiet) setUrl(home());
 }
 function openModePanel() {
   const b = MODES[mode].open && [...$('modbuttons').children].find((x) => x.textContent.startsWith(MODES[mode].open));
   if (b) b.click();
+}
+let restoring = false; // while the browser goes back or forward, addresses are read, not written
+function setUrl(url) {
+  if (restoring || url === location.pathname + location.search + location.hash) return;
+  history[setUrl.ready ? 'pushState' : 'replaceState'](null, '', url);
 }
 const home = () => location.pathname + location.search + (mode && mode !== 'listen' ? '#mode=' + mode : '');
 
@@ -139,7 +144,6 @@ function updateSatellites() {
     s.ecf = p;
     s.point.position = new C.Cartesian3(p.x * 1000, p.y * 1000, p.z * 1000);
   }
-  moveNames();
   if (selected && selected.kind !== 'sat') renderStation(selected.item, true);
   if (selected && selected.kind === 'sat') updateSatLive(selected.item);
 }
@@ -199,18 +203,38 @@ function applyFilter() {
     + (receivers.length ? ` · ${receivers.filter((r) => !r.hf).length} public web receivers (+${receivers.filter((r) => r.hf).length} shortwave)` : '');
 }
 
-/* In Listen the few satellites on the globe carry their names. */
-const nameTags = scene.primitives.add(new C.LabelCollection());
-function names(h) {
-  nameTags.removeAll();
-  if (!h) return;
-  for (const s of sats) {
-    if (!s.point || !s.point.show || !h.sat.has(s.id)) continue;
-    nameTags.add({ position: s.point.position, text: s.name, font: '12px system-ui, sans-serif', pixelOffset: new C.Cartesian2(8, 4), fillColor: C.Color.WHITE,
-      outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, id: { kind: 'sat', item: s } });
-  }
+/* Names on the globe are ordinary page text, not Cesium labels: Cesium draws letters by reading a canvas back, and browsers
+   that protect against fingerprinting (Brave, Firefox with the setting on) fill that with noise. */
+const tags = new Set();
+function addTag(text, at, opts = {}) { // at() -> Cartesian3 or null; opts: { color, max (metres of camera distance), item }
+  const el = document.createElement('div');
+  el.className = 'tag3d'; el.textContent = text;
+  if (opts.color) el.style.color = opts.color;
+  if (opts.item) { el.classList.add('click'); el.onclick = () => select('sat', opts.item, false); }
+  $('tags').append(el);
+  const t = { el, at, max: opts.max || Infinity, remove() { tags.delete(t); el.remove(); } };
+  tags.add(t);
+  return t;
 }
-function moveNames() { for (let i = 0; i < nameTags.length; i++) { const l = nameTags.get(i); l.position = l.id.item.point.position; } }
+const occluder = new C.EllipsoidalOccluder(C.Ellipsoid.WGS84, C.Cartesian3.ZERO);
+scene.postRender.addEventListener(() => {
+  if (!tags.size) return;
+  occluder.cameraPosition = viewer.camera.positionWC;
+  for (const t of tags) {
+    const p = t.at(), w = p && occluder.isPointVisible(p) && C.Cartesian3.distance(p, viewer.camera.positionWC) < t.max && C.SceneTransforms.worldToWindowCoordinates(scene, p);
+    t.el.style.display = w ? '' : 'none';
+    if (w) t.el.style.transform = `translate(${Math.round(w.x + 9)}px, ${Math.round(w.y - 8)}px)`;
+  }
+});
+/* In Listen the few satellites on the globe carry their names. */
+let nameTags = [], namesNow = '';
+function names(h) {
+  const list = h ? sats.filter((s) => s.point && s.point.show && h.sat.has(s.id)) : [], key = list.map((s) => s.id).join();
+  if (key === namesNow) return;
+  namesNow = key;
+  nameTags.forEach((t) => t.remove());
+  nameTags = list.map((s) => addTag(s.name, () => s.point && s.point.position, { item: s }));
+}
 
 /* Selection overlays are created once and read live values through CallbackProperty,
    so they follow the satellite without being rebuilt every second. */
@@ -275,15 +299,25 @@ function txTable(tx) {
      <td>${esc(t.svc)}${t.active ? '' : '<br><small>inactive</small>'}</td></tr>`).join('') + '</table>';
 }
 
+/* One plain sentence about what a satellite sends, from the catalogue. */
+function sentence(s) {
+  const on = s.tx.filter((t) => t.active && t.dl), ham = (t) => [[28e6, 29.7e6], [144e6, 146e6], [430e6, 440e6]].some(([a, b]) => t.dl >= a && t.dl <= b), has = (re, f = () => true) => on.some((t) => f(t) && re.test(`${t.mode} ${t.d}`));
+  const what = [has(/voice|repeater|transponder/i, ham) && 'voices of radio amateurs', has(/^CW\b/) && 'Morse code', has(/APRS|digipeat/i) && 'short text messages', has(/SSTV|LRPT|HRPT|imagery|camera/i) && 'pictures'].filter(Boolean);
+  if (!on.length) return 'The catalogue lists no active transmitter for it.';
+  return what.length ? `According to the catalogue it sends ${what.join(', ').replace(/, ([^,]*)$/, ' and $1')}${on.length > what.length ? ', and data for its operators' : ''}.` : 'According to the catalogue it sends data for its operators.';
+}
+
 function renderSat(s) {
   const active = s.tx.filter((t) => t.active).length;
   $('body').innerHTML = `<h2>${esc(s.name)}</h2>
-    <div class="sub">NORAD ${s.norad ?? '–'}${s.aka ? ' · ' + esc(s.aka) : ''}</div>
+    <div class="sub">${s.aka ? 'also ' + esc(s.aka) + ' · ' : ''}NORAD ${s.norad ?? '–'}</div>
+    <p style="margin:6px 0">${esc(sentence(s))}</p>
     <div>${s.cc ? `<span class="tag">${esc(s.cc)}</span>` : ''}${s.op ? `<span class="tag">${esc(s.op)}</span>` : ''}
       ${s.launched ? `<span class="tag">launched ${s.launched}</span>` : ''}
-      <span class="tag">${s.decoder ? 'telemetry decoder available' : 'no telemetry decoder'}</span></div>
+    </div>
     <h3>Now</h3><div id="live">${s.rec ? '' : s.far ? 'More than 100,000 km from Earth, so it is not drawn on the globe.' : 'No orbit data in SatNOGS DB, so it is not drawn on the globe.'}</div>
-    <h3>What it transmits (${active} active of ${s.tx.length})</h3>${txTable(s.tx)}
+    <div id="hooks"></div>
+    <details><summary>All its signals in the catalogue (${active} active of ${s.tx.length})</summary>${txTable(s.tx)}</details>
     <h3>Links</h3><a href="https://db.satnogs.org/satellite/${encodeURIComponent(s.id)}" target="_blank" rel="noopener">SatNOGS DB entry</a>
     ${s.norad ? ` · <a href="https://network.satnogs.org/observations/?norad=${s.norad}" target="_blank" rel="noopener">recent observations</a>` : ''}
     ${s.web ? ` · <a href="${esc(s.web)}" target="_blank" rel="noopener">website</a>` : ''}`;
@@ -298,7 +332,8 @@ function updateSatLive(s) {
   const now = new Date();
   const g = satellite.eciToGeodetic(satellite.propagate(s.rec, now).position, satellite.gstime(now));
   const seeing = stationsSeeing(s);
-  el.innerHTML = `Over ${satellite.degreesLat(g.latitude).toFixed(1)}°, ${satellite.degreesLong(g.longitude).toFixed(1)}° at ${Math.round(g.height)} km.
+  const la = satellite.degreesLat(g.latitude), lo = satellite.degreesLong(g.longitude);
+  el.innerHTML = `${Math.round(g.height).toLocaleString()} km up, ${esc(nearTown(la, lo) || 'over the open sea or empty land')} <small>(${la.toFixed(1)}°, ${lo.toFixed(1)}°)</small>.
     In view of ${seeing.length} active station${seeing.length === 1 ? '' : 's'}${seeing.length ? ': ' : '.'}
     ${seeing.slice(0, 8).map((o) => `<span class="link" data-st="${o.st.id}">${esc(o.st.name)}</span> <small>${o.el.toFixed(0)}°</small>`).join(', ')}${seeing.length > 8 ? ' …' : ''}`;
 }
@@ -343,6 +378,42 @@ async function passesAsync(st, stop) {
   return out.sort(byStart);
 }
 
+/* The next 12 hours for a person, not a radio operator: a few passes worth trying, in local time. */
+const DIRECTIONS = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'];
+function worth(s) {
+  const on = s.tx.filter((t) => t.active && t.dl), ham = (t) => (t.dl >= 144e6 && t.dl <= 146e6) || (t.dl >= 430e6 && t.dl <= 440e6);
+  const was = heard().sat.has(s.id), find = (re, f) => on.find((t) => f(t) && re.test(`${t.mode} ${t.d}`));
+  const v = find(/voice|repeater|crew/i, (t) => ham(t) && /^FM/.test(t.mode || ''));
+  if (s.norad === 25544) return { rank: 3, what: 'voices, text messages, now and then pictures', easy: 'any scanner or walkie-talkie for 145/437 MHz', tx: v };
+  if (v) return { rank: was ? 3 : 1.5, what: 'people talking', easy: 'a scanner or walkie-talkie', tx: v };
+  if (/^METEOR.M2/i.test(s.name) && find(/LRPT/, () => true)) return { rank: 2.5, what: 'weather pictures', easy: 'a USB radio stick and a computer', tx: find(/LRPT/, () => true) };
+  const c = was && find(/^CW\b/, ham);
+  return c ? { rank: 1.5, what: 'Morse code', easy: 'a USB radio stick', tx: c } : null;
+}
+function showTonight(st) {
+  setTimeout(() => {
+    const el = $('tonight');
+    if (!el || !selected || selected.item !== st) return;
+    const obs = { longitude: satellite.degreesToRadians(st.lng), latitude: satellite.degreesToRadians(st.lat), height: 0 };
+    const find = passFinder({ ...st, ant: [{ f0: 0, f1: 1e12 }] }, 720, 60), list = [];
+    for (const s of sats) {
+      const w = s.rec && worth(s);
+      if (!w) continue;
+      for (const q of find(s)) if (q.max >= 20) list.push({ ...q, ...w, score: w.rank * 30 + q.max });
+    }
+    const seen = {}, best = list.sort((a, b) => b.score - a.score).filter((q) => (seen[q.s.id] = (seen[q.s.id] || 0) + 1) <= 2).slice(0, 8).sort(byStart);
+    const time = (d) => d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    el.innerHTML = best.length ? best.map((q) => {
+      const mid = new Date((q.start.getTime() + q.end.getTime()) / 2), p = ecfOf(q.s, mid, satellite.gstime(mid));
+      const az = p ? satellite.radiansToDegrees(satellite.ecfToLookAngles(obs, p).azimuth) : 0;
+      return `<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)"><b style="font-size:16px;color:var(--text);min-width:3.2em">${esc(time(q.start))}</b>
+        <div><span class="link" data-sat="${esc(q.s.id)}" style="font-size:14.5px">${esc(friendly(q.s))}</span>, ${q.max > 70 ? 'almost overhead' : (q.max > 40 ? 'high in the ' : 'low in the ') + DIRECTIONS[Math.round(az / 45) % 8]}, ${Math.max(1, Math.round((q.end - q.start) / 60000))} min<br>
+        <span style="color:var(--text)">${esc(q.what)}</span> · needs ${esc(q.easy)}${q.tx ? ` · ${mhz(q.tx.dl)}` : ''}</div></div>`;
+    }).join('') + '<div style="margin-top:6px">Times on your clock. A pass does not promise a signal: somebody has to be talking.</div>' : 'Nothing easy in the next 12 hours.';
+  }, 60);
+}
+const friendly = (s) => (s.norad === 25544 ? 'Space station (ISS)' : s.norad === 27607 ? 'SO-50' : s.name);
+
 function showPasses(st) {
   setTimeout(async () => {
     const el = $('passes');
@@ -381,7 +452,9 @@ function renderStation(st, liveOnly) {
          <td>${esc(r.type)}${r.type === 'KiwiSDR' ? '<br><small>shortwave only</small>' : r.vu ? '<br><small>mentions VHF/UHF</small>' : ''}</td></tr>`).join('')}</table>
        <div class="sub">Opens the owner's own page; you tune it yourself. The directory does not list frequency coverage, so the lists below assume ${st.hf ? 'shortwave (0–30 MHz)' : 'the 2 m and 70 cm satellite bands'}.</div>`
     : st.place
-    ? `<h2>From here</h2><div class="sub">${st.lat.toFixed(2)}°, ${st.lng.toFixed(2)}° · horizon ${st.horizon}°</div>
+    ? `<h2>${esc(st.name === 'From here' ? 'From here' : st.name)}</h2><div class="sub">${esc(nearTown(st.lat, st.lng))} (${st.lat.toFixed(2)}°, ${st.lng.toFixed(2)}°)</div>
+       <h3>Best in the next 12 hours</h3><div id="tonight" class="sub">Looking…</div>
+       <details><summary>Everything, with radio details</summary>
        <label class="chk">Antenna for <select id="placeband">${Object.entries(PLACE_BANDS).map(([k, b]) => `<option value="${k}"${k === placeBand ? ' selected' : ''}>${b.label}</option>`).join('')}</select></label>
        <h3>Nearest active stations</h3><table>${nearestStations(st.lat, st.lng).map((o) =>
          `<tr><td><span class="link" data-st="${o.g.id}">${esc(o.g.name)}</span></td><td>${Math.round(o.km).toLocaleString()} km</td><td>${o.g.status}</td></tr>`).join('')}</table>
@@ -395,9 +468,11 @@ function renderStation(st, liveOnly) {
   $('body').innerHTML = `${head}
     <h3>${st.place ? 'Receivable right now' : 'What it could hear right now'}</h3><div id="live">${liveHtml}</div>
     <h3>Passes in the next 2 hours</h3><div id="passes" class="sub">Computing…</div>
+    ${st.place ? '</details><div id="hooks"></div>' : ''}
     ${st.place || st.web ? '' : `<h3>Links</h3><a href="https://network.satnogs.org/stations/${st.id}/" target="_blank" rel="noopener">SatNOGS station page</a>`}`;
   $('info').style.display = 'block';
   runPanelHooks(st.web ? 'rx' : st.place ? 'place' : 'station', st);
+  if (st.place) showTonight(st);
   showPasses(st);
 }
 
@@ -428,12 +503,14 @@ function select(kind, item, fly) {
   }
   selected = item ? { kind, item, size: item.point ? item.point.pixelSize : 0, outline: item.point ? item.point.outlineWidth : 0 } : null;
   document.body.classList.toggle('panel', !!selected);
+  $('back').hidden = !(selected && MODES[mode || 'listen'].open);
+  if (selected) $('back').textContent = mode === 'earth' ? '‹ Back to pictures' : '‹ Back to messages';
   $('hint').hidden = !!selected || !MODES[mode || 'listen'].hint;
   applyFilter();
-  if (!selected) { $('info').style.display = 'none'; overlay.removeAll(); history.replaceState(null, '', home()); return; }
+  if (!selected) { $('info').style.display = 'none'; overlay.removeAll(); if (!select.quiet) setUrl(home()); return; }
   if (item.point) { item.point.show = true; item.point.pixelSize = 11; item.point.outlineColor = COL.pick; item.point.outlineWidth = 2; }
   if (kind === 'sat') renderSat(item); else renderStation(item);
-  history.replaceState(null, '', kind === 'sat' ? (item.norad ? '#sat=' + item.norad : home())
+  setUrl(kind === 'sat' ? (item.norad ? '#sat=' + item.norad : home())
     : kind === 'place' ? `#at=${item.lat.toFixed(3)},${item.lng.toFixed(3)}` : kind === 'rx' ? home() : '#station=' + item.id);
   drawSelection();
   if (fly && item.point && item.point.position) {
@@ -450,7 +527,7 @@ const PLACE_BANDS = {
   all: { label: 'every frequency', ant: [{ f0: 0, f1: 1e12 }] },
 };
 let placeBand = 'vu';
-const placeAt = (lat, lng) => ({ place: true, id: 'place', name: 'From here', lat, lng, alt: 0, horizon: 10, ant: PLACE_BANDS[placeBand].ant, status: 'Place' });
+const placeAt = (lat, lng, name) => ({ place: true, id: 'place', name: name || 'From here', lat, lng, alt: 0, horizon: 10, ant: PLACE_BANDS[placeBand].ant, status: 'Place' });
 
 /* ---------- map layers ---------- */
 
@@ -495,7 +572,7 @@ function setCoverage(on) {
 /* ---------- interaction ---------- */
 
 new C.ScreenSpaceEventHandler(scene.canvas).setInputAction((e) => {
-  const hit = scene.pick(e.position);
+  const hit = mode === 'sky' && !receiverPoints.show ? null : scene.pick(e.position); // in My sky a click always means "here"
   if (hit && hit.id && hit.id.kind) { select(hit.id.kind, hit.id.item, false); return; }
   if (mode !== 'sky' && mode !== 'network') return; // elsewhere a click on the ground means nothing
   const ground = viewer.camera.pickEllipsoid(e.position, scene.globe.ellipsoid);
@@ -504,7 +581,21 @@ new C.ScreenSpaceEventHandler(scene.canvas).setInputAction((e) => {
   select('place', placeAt(C.Math.toDegrees(c.latitude), C.Math.toDegrees(c.longitude)), false);
 }, C.ScreenSpaceEventType.LEFT_CLICK);
 
-$('close').onclick = () => select(null, null);
+/* Closing a detail in a mode that has a list goes back to the list; closing the list shows the globe. */
+function closePanel() {
+  const detail = !!selected && MODES[mode].open;
+  select(null, null);
+  if (detail) openModePanel();
+}
+$('close').onclick = closePanel;
+$('back').onclick = closePanel;
+/* What looks like a link can be used from the keyboard too. */
+new MutationObserver(() => { for (const el of $('body').querySelectorAll('.link:not([tabindex]), [data-image]:not([tabindex])')) { el.tabIndex = 0; el.setAttribute('role', 'button'); } }).observe($('body'), { childList: true, subtree: true });
+$('body').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) { e.preventDefault(); e.target.click(); } });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if ($('results').innerHTML) { $('results').innerHTML = ''; $('q').focus(); } else if ($('info').style.display === 'block') closePanel();
+});
 $('body').addEventListener('click', (e) => {
   const t = e.target.closest('[data-sat],[data-st],[data-rx]');
   if (!t) return;
@@ -537,18 +628,50 @@ $('q').addEventListener('input', () => {
   const hits = [];
   for (const s of sats) if (s.name.toLowerCase().includes(q) || String(s.norad) === q || (s.aka || '').toLowerCase().includes(q)) hits.push(['sat', s]);
   for (const g of stations) if (g.name.toLowerCase().includes(q) || String(g.id) === q) hits.push(['station', g]);
-  box.innerHTML = hits.slice(0, 30).map(([k, o], i) => `<div data-i="${i}">${esc(o.name)} <small>${k === 'sat' ? 'satellite ' + (o.norad ?? '') : 'station · ' + o.status}</small></div>`).join('') || '<small>No match.</small>';
-  box.onclick = (e) => { const d = e.target.closest('[data-i]'); if (d) { const [k, o] = hits[+d.dataset.i]; select(k, o, true); } };
+  const towns = cities.filter((c) => c[0].toLowerCase().startsWith(q) || (c[4] || '').toLowerCase().startsWith(q)).slice(0, 5).map((c) => ['place', c]);
+  hits.sort((a, b) => (b[1].name.toLowerCase().split(/[ (]/)[0] === q) - (a[1].name.toLowerCase().split(/[ (]/)[0] === q)); // "iss" means the ISS
+  const all = (mode === 'sky' ? [...towns, ...hits] : [...hits.slice(0, 12), ...towns, ...hits.slice(12)]).slice(0, 30);
+  box.innerHTML = all.map(([k, o], i) => `<button type="button" data-i="${i}">${esc(k === 'place' ? o[0] : o.name)} <small>${k === 'sat' ? 'satellite ' + (o.norad ?? '') : k === 'place' ? esc(o[1]) + ' · what can I hear there?' : 'station · ' + o.status}</small></button>`).join('') || '<small>No match.</small>';
+  box.onclick = (e) => {
+    const d = e.target.closest('[data-i]');
+    if (!d) return;
+    const [k, o] = all[+d.dataset.i];
+    box.innerHTML = ''; $('q').value = ''; $('q').blur();
+    setMode(k === 'sat' ? 'explore' : k === 'place' ? 'sky' : 'network', { quiet: true });
+    if (k === 'place') select('place', placeAt(o[2], o[3], o[0]), true); else select(k, o, true);
+  };
 });
+$('q').addEventListener('keydown', (e) => {
+  const first = $('results').querySelector('button');
+  if (e.key === 'Enter' && first) { e.preventDefault(); first.click(); }
+  if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus(); }
+});
+$('results').addEventListener('keydown', (e) => {
+  const to = e.key === 'ArrowDown' ? e.target.nextElementSibling : e.key === 'ArrowUp' ? e.target.previousElementSibling || $('q') : null;
+  if (to) { e.preventDefault(); to.focus(); }
+});
+let cities = []; // [name, country, lat, lng, plain spelling]; Natural Earth, public domain
+fetch('data/cities.json').then((r) => (r.ok ? r.json() : [])).then((d) => { cities = Array.isArray(d) ? d : []; }).catch(() => {});
+/* "near Rome, Italy" for a point, or '' far from any town. */
+function nearTown(lat, lng) {
+  let best = null, km = 600;
+  const k = Math.cos(lat * Math.PI / 180);
+  for (const c of cities) { const d = Math.hypot(c[2] - lat, (((c[3] - lng) + 540) % 360 - 180) * k) * 111.3; if (d < km) { km = d; best = c; } }
+  return !best ? '' : km < 80 ? `near ${best[0]}, ${best[1]}` : `${Math.round(km / 10) * 10} km from ${best[0]}, ${best[1]}`;
+}
 $('svc').onchange = (e) => { filter.svc = e.target.value; applyFilter(); };
 $('mode').onchange = (e) => { filter.mode = e.target.value; applyFilter(); };
 $('offline').onchange = (e) => { filter.offline = e.target.checked; applyFilter(); };
 
+function fail(text) {
+  $('modetitle').textContent = text; $('modeaim').innerHTML = '<button type="button" onclick="location.reload()">Try again</button>'; $('modedo').textContent = '';
+}
 /* Shareable links: #sat=25544 (NORAD id) or #station=2 (SatNOGS station id). */
 function openFromHash() {
   const at = location.hash.match(/^#at=(-?[\d.]+),(-?[\d.]+)$/);
   const want = location.hash.match(/^#mode=(\w+)$/);
-  if (want) { setMode(want[1]); return; }
+  if (want && MODES[want[1]]) { if (mode === want[1]) { select(null, null); openModePanel(); } else setMode(want[1]); return; }
+  if (!location.hash || location.hash.startsWith('#msg=')) { if (mode === 'listen') { select(null, null); openModePanel(); } else setMode('listen'); return; }
   if (at) { if (mode !== 'sky') setMode('sky', { quiet: true }); if (!(selected && selected.kind === 'place')) select('place', placeAt(+at[1], +at[2]), true); return; }
   const m = location.hash.match(/^#(sat|station)=(\d+)$/);
   if (!m) return;
@@ -562,10 +685,12 @@ function openFromHash() {
    A module is one file web/modules/<name>.js that calls aoslos.register({ id, init(api) }).
    Modules never edit this file; they use the api object below. Missing files are skipped. */
 const MODULES = ['interpreters', 'comms', 'gapmap', 'telemetry', 'images', 'nav', 'mesh', 'shadow'];
+const HOOK_ORDER = ['comms', 'images', 'telemetry'];
 const panelHooks = { sat: [], station: [], place: [], rx: [] };
 function runPanelHooks(kind, item) {
-  for (const fn of panelHooks[kind]) {
-    try { const html = fn(item); if (html) $('body').insertAdjacentHTML('beforeend', html); } catch (err) { console.error('panel hook', err); }
+  const place = (fn) => { const i = HOOK_ORDER.indexOf(fn.module); return i < 0 ? 9 : i; };
+  for (const fn of [...panelHooks[kind]].sort((a, b) => place(a) - place(b))) {
+    try { const html = fn(item); if (html) ($('hooks') || $('body')).insertAdjacentHTML('beforeend', html); } catch (err) { console.error('panel hook', err); }
   }
 }
 const api = {
@@ -573,7 +698,8 @@ const api = {
   get sats() { return sats; }, get stations() { return stations; }, get receivers() { return receivers; },
   get recent() { return recent; }, get selected() { return selected; },
   /* Replace the right-hand panel with your own HTML (clears the current selection). */
-  showPanel(html) { select(null, null); $('hint').hidden = true; document.body.classList.add('panel'); $('body').innerHTML = html; $('info').style.display = 'block'; },
+  showPanel(html) { select.quiet = true; select(null, null); select.quiet = false; if (location.hash.match(/^#(sat|station|at)=/)) setUrl(home()); $('hint').hidden = true; document.body.classList.add('panel'); $('body').innerHTML = html; $('info').style.display = 'block'; },
+  addTag, nearTown, passFinder, pushUrl: (u) => setUrl(u),
   /* Recompute what is on the globe, e.g. after new messages. */
   redraw() { applyFilter(); },
   /* Add a checkbox under the search box; fn(checked) runs on change. Returns the input. */
@@ -585,7 +711,7 @@ const api = {
   /* Add a button under the search box. Returns the button. */
   addButton(label, fn) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; b.dataset.modes = this.mode || 'explore'; b.hidden = b.dataset.modes !== mode; $('modbuttons').append(b); return b; },
   /* fn(item) returns HTML appended to the panel of kind 'sat' | 'station' | 'place' | 'rx'. */
-  onPanel(kind, fn) { panelHooks[kind].push(fn); },
+  onPanel(kind, fn) { fn.module = this.id; panelHooks[kind].push(fn); },
   /* Pop-up notice, bottom right. opts: { onClick, ms (default 12000, 0 = stays), cls ('alert' for calls for help) }. */
   toast(html, opts = {}) {
     const t = document.createElement('div'); t.className = 'toast ' + (opts.cls || ''); t.innerHTML = html;
@@ -603,7 +729,7 @@ function enterLate() {
 }
 function loadModules() {
   window.aoslos.api = api;
-  window.aoslos.register = (m) => { try { m.init(Object.assign(Object.create(api), { mode: MODULE_MODE[m.id] })); console.info('module loaded:', m.id); if (MODULE_MODE[m.id] === mode && !selected && $('info').style.display !== 'block') enterLate(); } catch (err) { console.error('module failed:', m.id, err); } };
+  window.aoslos.register = (m) => { try { m.init(Object.assign(Object.create(api), { mode: MODULE_MODE[m.id], id: m.id })); console.info('module loaded:', m.id); if (MODULE_MODE[m.id] === mode && !selected && $('info').style.display !== 'block') enterLate(); } catch (err) { console.error('module failed:', m.id, err); } };
   for (const name of MODULES) { const el = document.createElement('script'); el.src = `modules/${name}.js`; document.body.appendChild(el); }
 }
 
@@ -659,6 +785,7 @@ fetch('data/snapshot.json').then((r) => { if (!r.ok) throw new Error('snapshot '
   window.aoslos = { sats, stations, recent, select, overhead, stationsSeeing, passes, setMode, get mode() { return mode; } };
   openFromHash();
   if (!mode) setMode('listen');
-  window.addEventListener('hashchange', openFromHash);
+  setUrl.ready = true;
+  window.addEventListener('popstate', () => { restoring = true; try { openFromHash(); } finally { restoring = false; } });
   loadModules(); // for the console and tests
-}).catch((err) => { $('counts').textContent = 'Could not load data/snapshot.json (' + err.message + '). Run ingest/snapshot.py first.'; });
+}).catch((err) => { console.error(err); fail('The satellite data did not load.'); });

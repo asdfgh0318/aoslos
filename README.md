@@ -2,7 +2,7 @@
 
 **Open it: https://asdfgh0318.github.io/aoslos/**
 
-![Aoslos in Listen mode: messages from satellites on the right, the satellites and the stations that heard them on the globe](docs/screenshot.jpg)
+![Aoslos in My sky mode: what can be heard from Warsaw in the next 12 hours, with times, directions and what you need](docs/screenshot.jpg)
 
 > **Working draft, 24 Dec 2026.** Where this file and `research/` disagree, `research/` governs. The name comes from AOS/LOS, acquisition and loss of signal: the moments a satellite rises above and sets below a station's horizon. (Local folder and early notes still say "OpenSpace", the first working name.)
 
@@ -29,7 +29,7 @@ The page answers one question at a time. Each mode says what it is for and what 
 
 From recordings of 22 and 23 December 2026, read by our own software, as first seen on 24 December:
 
-- **People talking through a satellite.** Several amateurs in contact through SO-50 on 23 December, with "73" (best regards) and "Merry Christmas". Two stations recorded the same contact and our transcripts agree in places. Many words are wrong.
+- **People talking through a satellite.** Several amateurs in contact through SO-50 on 23 December, with "73" (best regards) and "Merry Christmas". Two stations recorded the same contact. Many words are wrong.
 - **LASARsat** (Czech) in Morse: `DE OK0LSR = 73 FROM LASARSAT`.
 - **KKS-1** (Japanese), badly garbled but readable: "HELLO THIS IS KKS-1".
 - **KOSEN-1, SEEDS II, CUTE-1.7, XI-IV and XI-V**: names, callsigns and rows of sensor values in Morse. XI-IV was launched in 2003 and still sends its web address.
@@ -76,7 +76,7 @@ From recordings of 22 and 23 December 2026, read by our own software, as first s
 
 | Part | State | Document |
 |---|---|---|
-| Communications feed | real events from SatNOGS recordings of the last days, minutes to hours after the pass. The public page shows what people said for 7 days, marked as uncertain; the repository never holds it | `docs/pipeline.md`, `docs/comms-page.md` |
+| Communications feed | real events from SatNOGS recordings of the last days, minutes to hours after the pass. The public page shows what people said for 7 days, marked as uncertain; the feed files in the repository leave it out | `docs/pipeline.md`, `docs/comms-page.md` |
 | Morse | good on strong beacons: 6 of 8 real satellite recordings confirmed | `docs/morse.md` |
 | Speech | Cohere Transcribe 2.0 Nano, runs locally; partly wrong on real satellite audio, always marked uncertain | `docs/speech.md` |
 | Activity detector | finds and classifies transmissions, also live | `docs/activity.md` |

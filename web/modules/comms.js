@@ -99,7 +99,9 @@ aoslos.register({
       try { r = await load(); } catch { return []; }
       state.polls++;
       if (!state.loaded || r.reset) {
+        const arrived = !state.loaded;
         state.loaded = true;
+        if (arrived && location.hash.startsWith('#msg=') && el('comms-feed')) setTimeout(showFeed);
         // On the first load only a recent possible call for help pops up; old events are history, not news.
         r.fresh.filter((e) => e.help && Date.now() - Date.parse(e.time) < HELP_FRESH_H * 3600e3).forEach((e) => { toastFor(e); drawLine(e); });
         refresh();
@@ -137,29 +139,31 @@ aoslos.register({
         ...(past ? {
           position: past,
           point: { pixelSize: 8, color: C.Color.fromCssColorString(e.help ? RED : AMBER) },
-          label: { text: `${s.name} at ${fmtTime(e.time)}`, font: '12px sans-serif', pixelOffset: new C.Cartesian2(0, -16), showBackground: true, backgroundColor: C.Color.BLACK.withAlpha(0.6) },
         } : {}),
       });
+      if (past) ent.tag = api.addTag(`${s.name} at ${fmtTime(e.time)}`, () => past, { color: e.help ? RED : AMBER });
       lines.push(ent);
-      setTimeout(() => { layer.entities.remove(ent); const i = lines.indexOf(ent); if (i >= 0) lines.splice(i, 1); }, LINE_MS);
+      setTimeout(() => { drop(ent); const i = lines.indexOf(ent); if (i >= 0) lines.splice(i, 1); }, LINE_MS);
       return ent;
     }
     /* Possible calls for help stay marked at the receiving station. */
+    function drop(ent) { if (ent.tag) ent.tag.remove(); layer.entities.remove(ent); }
     const helpMarkers = new Map();
-    function clearHelpMarkers() { for (const ent of helpMarkers.values()) layer.entities.remove(ent); helpMarkers.clear(); }
+    function clearHelpMarkers() { for (const ent of helpMarkers.values()) drop(ent); helpMarkers.clear(); }
     function markHelp() {
       const C = api.C, wanted = new Set(state.events.filter((e) => e.help).map((e) => (stOf(e) || {}).id));
-      for (const [id, ent] of helpMarkers) if (!wanted.has(id)) { layer.entities.remove(ent); helpMarkers.delete(id); }
+      for (const [id, ent] of helpMarkers) if (!wanted.has(id)) { drop(ent); helpMarkers.delete(id); }
       for (const e of state.events) {
         if (!e.help) continue;
         const g = stOf(e);
         if (!g || helpMarkers.has(g.id)) continue;
-        helpMarkers.set(g.id, layer.entities.add({
+        const spot = C.Cartesian3.fromDegrees(g.lng, g.lat, (g.alt || 0) + 100);
+        const mark = layer.entities.add({
           position: C.Cartesian3.fromDegrees(g.lng, g.lat, (g.alt || 0) + 100),
           point: { pixelSize: 18, color: C.Color.fromCssColorString(RED).withAlpha(0.35), outlineColor: C.Color.fromCssColorString(RED), outlineWidth: 3 },
-          label: { text: 'possible call for help (receiving station)', font: '12px sans-serif', fillColor: C.Color.fromCssColorString(RED), pixelOffset: new C.Cartesian2(0, -18),
-            showBackground: true, backgroundColor: C.Color.BLACK.withAlpha(0.6), distanceDisplayCondition: new C.DistanceDisplayCondition(0, 2.5e7) },
-        }));
+        });
+        mark.tag = api.addTag('possible call for help (receiving station)', () => spot, { color: RED, max: 2.5e7 });
+        helpMarkers.set(g.id, mark);
       }
     }
 
@@ -221,38 +225,55 @@ aoslos.register({
     function feedHtml() {
       const helps = state.events.filter((e) => e.help);
       const shown = state.events.filter((e) => state.filter === 'all' || (state.filter === 'main' ? e.help || (e.kind !== 'carrier' && (e.kind !== 'data' || e.text) && !(e.kind === 'morse' && (e.uncertain || !e.text))) : e.kind === state.filter));
-      const opts = ['main', 'all', ...KINDS].map((k) => `<option value="${k}"${k === state.filter ? ' selected' : ''}>${k === 'main' ? 'Voice, Morse, packets' : k === 'all' ? 'Everything' : KIND_LABEL[k]}</option>`).join('');
+      const chips = [['main', 'Best'], ['voice', 'People talking'], ['morse', 'Morse'], ['packet', 'Text packets'], ['all', 'Everything']]
+        .map(([k, t]) => `<button type="button" data-filter="${k}" aria-pressed="${k === state.filter}">${t}</button>`).join('');
       const live = state.ws === 'open' ? ' · live connection open' : '';
-      const passes = byPass(shown.slice(0, FEED_MAX));
-      return `<div id="comms-feed"><h2>Communications</h2>
+      const readable = (g) => (g.events.some((e) => e.kind === 'voice' && (e.text || e.withheld)) ? 0 : 1);
+      const passes = byPass(shown.slice(0, FEED_MAX)), people = passes.filter((g) => isPeople(g) && g.events.some((e) => e.text || e.withheld)).sort((a, b) => readable(a) - readable(b) || b.last - a.last), rest = passes.filter((g) => !isPeople(g));
+      const list = (l) => l.map(passHtml).join('');
+      return `<div id="comms-feed"><h2>What are satellites saying?</h2>
         <div class="sub">Read by machine from noisy radio: <b>may be wrong</b>. A “?” marks what is uncertain.<br>Yours, and you want it gone? <a href="privacy.html" target="_blank" rel="noopener">Privacy and removal</a>
           <details style="margin-top:4px"><summary style="cursor:pointer">About these messages</summary>
           From ${isSample() ? 'archived recordings, without what people said' : [state.hasFile && state.source !== 'live' ? 'recordings read by Aoslos' : '', state.hasLive ? 'the Aoslos live server' : ''].filter(Boolean).join(' and ')}${state.generated ? ', generated ' + esc(fmtTime(state.generated)) : ''}${live}.
           Amateur-service and openly published signals only; callsigns are shown as heard, never looked up. This page shows them for 7 days.</details></div>
         ${helps.length ? `<div id="comms-help" style="border:1px solid ${RED};background:rgba(248,113,113,.10);border-radius:8px;padding:8px;margin:8px 0">
           <h3 style="color:${RED};margin:0 0 4px">Possible call for help (${helps.length})</h3>${helpNotice}${helps.map(eventHtml).join('')}</div>` : ''}
-        <div style="margin:8px 0">Show <select id="comms-filter" style="width:auto">${opts}</select> <small>${shown.length} of ${state.events.length} events</small></div>
-        ${passes.length ? passes.map(passHtml).join('') : '<p class="sub">No events.</p>'}
+        <div class="chips" id="comms-filter">${chips}</div>
+        ${!state.loaded && !passes.length ? '<p class="sub">Loading messages…</p>' : !passes.length ? '<p class="sub">Nothing of this kind in the last 7 days.</p>' : state.filter !== 'main' ? list(passes)
+          : `${people.length ? `<h3>People talking</h3><div class="sub">“73” means best regards, “CQ” calls anyone who listens. Spelled words such as “Papa Bravo” are letters of callsigns.</div>${list(people)}` : ''}
+             ${rest.length ? `<h3>Satellites on their own</h3>${list(rest)}` : ''}`}
         ${shown.length > FEED_MAX ? `<div class="sub">Showing the newest ${FEED_MAX}.</div>` : ''}</div>`;
     }
-    /* Events of one kind that one station heard from one satellite during one pass read as one conversation. */
+    /* People: speech, and packets or Morse that go through a repeater rather than from the satellite itself. */
+    const isPeople = (g) => { const e = g.events[0]; return e.kind === 'voice' || (e.kind === 'packet' && g.events.some((x) => (x.callsigns || []).length > 1 || / via |: message to |cq/i.test(x.text)) && !/^(YB0X|RS43S)/.test(e.text)); };
+    /* Events of one kind from one satellite during one pass are one conversation. When several stations heard it, the one that
+       got the most text is shown and the others are named. */
     function byPass(list) {
-      const groups = new Map(), order = [];
+      const byStation = new Map(), order = [];
       for (const e of list) {
         const t = Date.parse(e.time), key = [e.source || 'live', e.station ?? e.station_name, e.sat || e.sat_name, e.kind].join('|');
-        let g = groups.get(key);
-        if (!g || g.first - t > 20 * 60000) { g = { events: [], first: t }; groups.set(key, g); order.push(g); }
+        let g = byStation.get(key);
+        if (!g || g.first - t > 20 * 60000) { g = { events: [], first: t, last: t, sat: e.sat || e.sat_name, kind: e.kind, also: [] }; byStation.set(key, g); order.push(g); }
         g.events.push(e); g.first = t;
       }
-      return order;
+      const amount = (g) => (g.events.some((e) => e.live) ? 1e9 : 0) + g.events.reduce( // what is live is never hidden behind a recording
+        (n, e) => n + (e.text ? e.text.length * (e.conf ?? 0.9) : 0), 0);
+      const out = [];
+      for (const g of order) {
+        const same = out.find((o) => o.sat && o.sat === g.sat && o.kind === g.kind && g.first < o.last + 6e5 && o.first < g.last + 6e5);
+        if (!same) { out.push(g); continue; }
+        if (amount(g) > amount(same)) { g.also = [...same.also, same]; same.also = []; out[out.indexOf(same)] = g; } else same.also.push(g);
+      }
+      return out;
     }
     const clock = (t) => String(t).slice(11, 19);
     function passHtml(g) {
       const e = g.events[0], s = satOf(e), st = stOf(e), src = safeSource(e.source);
+      const first = [...g.events].reverse().find((x) => x.text) || e, at = Number.isFinite(first.offset_s) ? `${Math.floor(first.offset_s / 60)}:${String(Math.floor(first.offset_s % 60)).padStart(2, '0')}` : '';
       const said = [...g.events].reverse(); // oldest first, as it was said
       const quiet = said.filter((x) => !x.text), calls = [...new Set(said.flatMap((x) => (Array.isArray(x.callsigns) ? x.callsigns : [])))];
       const name = satName(e, s), by = stationName(e, st);
-      return `<div class="comms-pass" style="margin:12px 0;padding-top:10px;border-top:1px solid var(--line);overflow-wrap:anywhere">
+      return `<div class="comms-pass" data-pass="${esc(first.id)}" style="margin:12px 0;padding-top:10px;border-top:1px solid var(--line);overflow-wrap:anywhere">
         <div><b style="font-size:14.5px">${s ? `<span class="link" data-sat="${esc(s.id)}">${esc(name)}</span>` : esc(name)}</b>
           <span class="tag" style="margin-left:4px"><code>${esc(ICON[e.kind])}</code> ${esc(kindLabel(e.kind))}</span>${e.live ? `<b style="color:${RED}">LIVE</b>` : ''} <small>${esc(ago(e.time))}</small></div>
         <div class="sub" style="margin:2px 0 4px">heard by ${st ? `<span class="link" data-st="${esc(st.id)}">${esc(by)}</span>` : esc(by)} · ${esc(fmtTime(said[0].time))} · ${esc(e.mode || '')} ${e.freq ? esc(api.mhz(e.freq)) : ''}</div>
@@ -261,30 +282,53 @@ aoslos.register({
           <small style="color:var(--dim)">${esc(clock(x.time))}</small> <span style="${x.uncertain ? 'color:#b9c4d1' : ''}">${x.uncertain ? '<b title="uncertain">?</b> ' : ''}${x.kind === 'voice' ? esc(short(x.text, TEXT_MAX)) : `“${esc(short(x.text, TEXT_MAX))}”`}</span></div>` : `<span class="comms-ev" data-evid="${esc(x.id)}" hidden></span>`)).join('')}
         ${quiet.length ? `<div class="sub" style="margin:3px 0">${quiet.some((x) => x.withheld) ? 'People talked here; what they said is not published on this copy.' : `${said.length > quiet.length ? 'and ' : ''}${quiet.length} more ${quiet.length === 1 ? 'signal' : 'signals'} without readable text`}</div>` : ''}
         ${calls.length ? `<small>callsigns heard: ${calls.map((c) => `<b>${esc(c)}</b>`).join(', ')}</small><br>` : ''}
-        <small><span class="link" data-cline="${esc(e.id)}">show on globe</span>${src ? ` · <a href="${esc(src)}" target="_blank" rel="noopener noreferrer">listen to the recording</a>` : ''}</small></div>`;
+        ${g.also.length ? `<div class="sub" style="margin:4px 0">Also heard by ${g.also.slice(0, 6).map((o) => { const x = o.events[0], h = stOf(x), l = safeSource(x.source); return `${h ? `<span class="link" data-st="${esc(h.id)}">${esc(stationName(x, h))}</span>` : esc(stationName(x, h))}${l ? ` (<a href="${esc(l)}" target="_blank" rel="noopener noreferrer">recording</a>)` : ''}`; }).join(', ')}${g.also.length > 6 ? ` and ${g.also.length - 6} more` : ''}</div>` : ''}
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${src ? `<a class="btn" href="${esc(src)}" target="_blank" rel="noopener noreferrer">Open the recording${at ? ` (starts at ${at})` : ''}</a>` : ''}
+          <span class="btn link" data-cline="${esc(e.id)}">Show on globe</span> <span class="btn link" data-share="${esc(first.id)}">Copy link</span></div></div>`;
     }
     function bindFeed() {
       const f = el('comms-filter');
-      if (f) f.onchange = () => { state.filter = f.value; refresh(); };
+      if (f) f.onclick = (ev) => { const b = ev.target.closest('[data-filter]'); if (b) { state.filter = b.dataset.filter; refresh(); } };
     }
-    function showFeed() { api.showPanel(feedHtml()); bindFeed(); }
+    function showFeed() {
+      const want = (location.hash.match(/^#msg=([\w-]+)$/) || [])[1];
+      api.showPanel(feedHtml()); bindFeed();
+      if (want && state.loaded) goTo(want);
+    }
+    /* A shared link to one message. */
+    function goTo(id) {
+      const find = () => { const x = [...document.querySelectorAll('.comms-pass [data-evid]')].find((n) => n.dataset.evid === id); return x && x.closest('.comms-pass'); };
+      if (!find()) { state.filter = 'all'; if (el('body')) { el('body').innerHTML = feedHtml(); bindFeed(); } }
+      const card = find();
+      if (!card) { api.toast('That message is gone: messages stay here for 7 days.'); return; }
+      card.scrollIntoView({ block: 'start' });
+      card.style.background = 'rgba(94,200,255,.12)';
+    }
     function refresh() {
       if (api.redraw) api.redraw();
       if (btn) {
         const n = state.events.filter((e) => e.help).length;
-        btn.textContent = 'Communications' + (n ? ` (${n} possible call${n === 1 ? '' : 's'} for help)` : '');
+        btn.textContent = 'Show messages' + (n ? ` (${n} possible call${n === 1 ? '' : 's'} for help)` : '');
         btn.style.color = n ? RED : '';
       }
       const body = el('body');
       if (el('comms-feed') && body) { const y = body.scrollTop; body.innerHTML = feedHtml(); bindFeed(); body.scrollTop = y; }
     }
-    const btn = api.addButton('Communications', showFeed);
+    const btn = api.addButton('Show messages', showFeed);
     btn.id = 'comms-btn';
     btn.style.whiteSpace = 'normal'; // the call-for-help count makes it longer than the box
 
     /* "show on globe" in the feed and in the panels: draw the line, keep the panel. */
     const bodyEl = el('body');
     if (bodyEl) bodyEl.addEventListener('click', (ev) => {
+      const sh = ev.target.closest('[data-share]');
+      if (sh) {
+        const url = location.origin + location.pathname + '#msg=' + sh.dataset.share;
+        const done = () => { sh.textContent = 'Copied'; setTimeout(() => { sh.textContent = 'Copy link'; }, 2000); };
+        if (navigator.share && matchMedia('(pointer:coarse)').matches) navigator.share({ url }).catch(() => {});
+        else if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, () => api.toast(esc(url))); else api.toast(esc(url), { ms: 0 });
+        return;
+      }
       const t = ev.target.closest('[data-cline]');
       if (!t) return;
       const e = state.events.find((x) => String(x.id) === t.dataset.cline);
@@ -300,10 +344,11 @@ aoslos.register({
 
     /* ---------- panels ---------- */
     function heardHtml(list, title) {
+      list = list.filter((e) => e.text || e.withheld || e.kind === 'voice').sort((a, b) => !!b.text - !!a.text || Date.parse(b.time) - Date.parse(a.time));
       if (!list.length) return '';
       return `<h3>${title}</h3><div class="sub">${list.length} event${list.length === 1 ? '' : 's'} in the communications data. Machine interpretation, may be wrong.</div>` +
         list.slice(0, 8).map(eventHtml).join('') +
-        (list.length > 8 ? `<div class="sub">… ${list.length - 8} more in the Communications feed.</div>` : '');
+        (list.length > 8 ? `<div class="sub">… ${list.length - 8} more under Listen.</div>` : '');
     }
     /* Geodetic sub-satellite point from the live position on the globe. */
     function subpoint(s) {
@@ -342,7 +387,7 @@ aoslos.register({
     }
     function listenHtml(s) {
       if (!voiceTx(s).length) return '';
-      return `<h3>Listen live</h3><div id="comms-listen" data-csat="${esc(s.id)}">${listenInner(s)}</div>`;
+      return `<details><summary>Listen live: frequencies and web receivers nearby</summary><div id="comms-listen" data-csat="${esc(s.id)}">${listenInner(s)}</div></details>`;
     }
     // Keep the helper current while the satellite moves.
     setInterval(() => {

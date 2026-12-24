@@ -14,11 +14,11 @@ const open = async (b, body) => {
     pg.on('request', (r) => (/data\/shadow\.json/.test(r.url()) ? r.respond({ contentType: 'application/json', body }) : r.continue()));
   }
   await pg.goto('http://127.0.0.1:8765/', { waitUntil: 'domcontentloaded', timeout: 90000 });
-  await pg.waitForFunction(() => [...document.querySelectorAll('#modbuttons button')].some((x) => x.textContent === 'Radar and AIS check'), { timeout: 90000 });
+  await pg.waitForFunction(() => [...document.querySelectorAll('#modbuttons button')].some((x) => x.textContent === 'Do ships report truthfully?'), { timeout: 90000 });
   return pg;
 };
 const text = (pg) => pg.evaluate(() => document.getElementById('body').innerText);
-const toggle = (pg) => pg.evaluate(() => [...document.querySelectorAll('#modules label')].find((x) => /radar and AIS/.test(x.textContent)).querySelector('input').click());
+const toggle = (pg) => pg.evaluate(() => [...document.querySelectorAll('#modules label')].find((x) => /checked by radar/.test(x.textContent)).querySelector('input').click());
 (async () => {
   assert.doesNotMatch(JSON.stringify(real), /mmsi|icao24|"name"|callsign/i);
   assert.doesNotMatch(JSON.stringify(real).replace(/S[12][A-D]_\w+/g, ''), /\d{9,}/);

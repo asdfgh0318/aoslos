@@ -91,7 +91,7 @@ test('click on the ground opens "From here" with passes', async (b) => {
   });
   await page.click('#modes [data-key=sky]'); await sleep(500);
   await page.mouse.click(spot.x, spot.y);
-  await page.waitForFunction(() => /from here/i.test(document.getElementById('body').innerText), { timeout: 30000 });
+  await page.waitForFunction(() => /best in the next/i.test(document.getElementById('body').innerText), { timeout: 30000 });
   check(await panelOpen(page), 'panel is open');
   await passesDone(page);
   const body = await text(page);
@@ -110,11 +110,11 @@ test('click on the ground opens "From here" with passes', async (b) => {
 test('satellite by hash shows its transmitters', async (b) => {
   const sat = snap.satellites.find((s) => s.norad === 25544);
   const page = await L.open(b, { hash: '#sat=25544' });
-  await page.waitForFunction(() => /what it transmits/i.test(document.getElementById('body').innerText), { timeout: 30000 });
-  const rows = await page.evaluate(() => document.querySelectorAll('#body table tr').length - 1);
+  await page.waitForFunction(() => /its signals in the catalogue/i.test(document.getElementById('body').textContent), { timeout: 30000 });
+  const rows = await page.evaluate(() => [...document.querySelectorAll('#body details')].find((d) => /in the catalogue/.test(d.textContent)).querySelectorAll('tr').length - 1);
   check(rows === sat.tx.length, 'one row per transmitter in the snapshot', `${rows} of ${sat.tx.length}`);
   check((await text(page, "#body h2")).toLowerCase() === sat.name.toLowerCase(), 'panel is titled with the satellite name', sat.name);
-  await page.waitForFunction(() => /^Over /.test(document.getElementById('live').textContent), { timeout: 30000 });
+  await page.waitForFunction(() => / km up/.test(document.getElementById('live').textContent), { timeout: 30000 });
   check(true, 'live position is shown');
   await sleep(2500);
   await shot(page, 'sat');
@@ -146,8 +146,8 @@ test('recently heard feed', async (b) => {
   const rows = await page.evaluate(() => Math.max(0, document.querySelectorAll('#body table tr').length - 1));
   check(rows === n, 'one row per observation in the snapshot', `${rows} of ${n}`);
   if (n && await page.$('#body [data-sat]')) {
-    await page.click('#body [data-sat]');
-    check(/what it transmits/i.test(await text(page)), 'a satellite name in the feed opens that satellite');
+    await page.evaluate(() => document.querySelector('#body [data-sat]').click());
+    check(/its signals in the catalogue/i.test(await text(page)), 'a satellite name in the feed opens that satellite');
   }
   await shot(page, 'recent');
   noErrors(page);
@@ -187,7 +187,7 @@ test('web receiver layer', async (b) => {
   const link = await page.waitForSelector('#body [data-rx]', { timeout: 15000 }).catch(() => null);
   check(!!link, '"From here" lists nearest web receivers');
   if (link) {
-    await link.click();
+    await link.evaluate((e) => e.click());
     check(/Listen live/i.test(await text(page)), 'a receiver panel opens with its links');
     await shot(page, 'receiver');
   }

@@ -35,7 +35,7 @@ const SAMPLE = process.argv.includes('--sample');
     }
     return out;
   });
-  for (const re of ['Radiosondes', 'Aircraft', 'Ships']) await click(re);
+  for (const re of ['Weather balloons', 'Aircraft', 'Ships']) await click(re);
   await sleep(1500);
   await pg.evaluate(() => [...document.querySelectorAll('#modbuttons button')].find((x) => x.textContent === 'About this data').click());
   await pg.waitForFunction(() => /Navigation and tracking/.test(document.getElementById('body').innerText), { timeout: 60000 });

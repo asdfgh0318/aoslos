@@ -8,7 +8,7 @@ Anyone opens the page and, without knowing anything about radio, hears and reads
 
 Done when all of these are true:
 
-1. **Easy.** A first-time visitor can say what the page is for and use it within a minute, without help. One question at a time (the six modes). New features go into a mode or make a new question; no loose toggles.
+1. **Easy.** (Reviewed on 24 Dec by an agent playing a first-time visitor; its findings are fixed.) A first-time visitor can say what the page is for and use it within a minute, without help. One question at a time (the six modes). New features go into a mode or make a new question; no loose toggles.
 2. **Fresh.** New messages appear by themselves every hour, day and night.
 3. **Live.** A contact through a repeater is on the page within 15 seconds, from at least one station.
 4. **Honest.** Every text says how sure it is, and there is a measured error rate for speech.

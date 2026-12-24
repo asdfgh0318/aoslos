@@ -109,7 +109,7 @@
   /* ---------- matrix ---------- */
 
   function showMatrix() {
-    if (!table) { api.showPanel(`<h2>Interpreters</h2><div class="sub">${failed ? esc(failed) : 'Still loading, try again in a moment.'}</div>`); return; }
+    if (!table) { api.showPanel(`<h2>What can we read?</h2><div class="sub">${failed ? esc(failed) : 'Still loading, try again in a moment.'}</div>`); return; }
     const x = matrix(table, api.sats);
     const pct = (a, b) => (b ? Math.round((100 * a) / b) : 0);
     const kinds = x.kinds.map((k) => `<tr><td>${dot(k.key)}<span class="link" data-kind="${esc(k.key)}" title="Highlight on the globe">${esc(table.kinds[k.key].label)}</span></td>
@@ -122,7 +122,7 @@
         <td>${r.sats.size}</td><td>${r.tx}</td><td>${r.covered}</td></tr>`;
     }).join('');
     const gaps = x.modes.filter((r) => !r.covered);
-    api.showPanel(`<h2>Interpreters</h2>
+    api.showPanel(`<h2>What can we read?</h2>
       <div class="sub">${x.covered} of ${x.total} active transmitters (${pct(x.covered, x.total)}%; ${x.sats} satellites have active ones) have an interpreter. That is not the same as read: it says that code for this kind of signal exists, not that a station has received it.</div>
       <h3>By kind of data</h3>
       <table id="interp-kinds"><tr><th>Data</th><th>Sats</th><th>Tx</th><th>Covered</th></tr>${kinds}</table>
@@ -171,7 +171,7 @@
     id: 'interpreters',
     init(a) {
       api = a;
-      toggle = api.addToggle('Highlight by data:', false, apply);
+      toggle = api.addToggle('Show those that send', false, apply);
       pick = document.createElement('select');
       pick.id = 'interp-kind';
       pick.title = 'Kind of data to highlight';
@@ -180,7 +180,7 @@
       // choosing a kind switches the highlight on
       pick.onchange = () => { toggle.checked = true; apply(); };
       toggle.parentNode.append(pick);
-      api.addButton('Interpreters', showMatrix);
+      api.addButton('What can we read?', showMatrix);
       api.onPanel('sat', place);
       document.getElementById('body').addEventListener('click', (e) => {
         const t = e.target.closest('[data-kind]');

@@ -53,7 +53,7 @@ def test_event_has_contract_fields_and_flags_help():
     assert CONTRACT_KEYS <= set(e), CONTRACT_KEYS - set(e)
     assert e["live"] is True and e["kind"] == "voice" and e["norad"] == 27607
     assert e["help"] is True and e["help_terms"] == ["mayday"]
-    assert e["callsigns"] == ["SP5XYZ"]
+    assert e["callsigns"] == []                              # none from speech
     assert "evil" not in json.dumps(e)                       # unknown meta keys are dropped
     assert e["time"].endswith("Z") and 4 < e["duration_s"] < 6
     json.dumps(e)

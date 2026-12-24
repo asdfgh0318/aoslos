@@ -10,7 +10,10 @@
 <style>
   :root { --bg:#0b0f14; --panel:#121820ee; --line:#263241; --text:#dbe4ee; --dim:#8a99ab; --acc:#5ec8ff; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, sans-serif; }
-  #globe { position:absolute; inset:0; }
+  #globe, #tags { position:absolute; inset:0; }
+  #tags { overflow:hidden; pointer-events:none; }
+  .tag3d { position:absolute; left:0; top:0; white-space:pre; font-size:12.5px; line-height:1.25; color:#fff; text-shadow:0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
+  .tag3d.click { pointer-events:auto; cursor:pointer; }
   .box { position:absolute; background:var(--panel); border:1px solid var(--line); border-radius:8px; backdrop-filter:blur(6px); }
   #top { top:12px; left:12px; padding:10px 12px; width:300px; }
   #top h1 { margin:0 0 2px; font-size:17px; letter-spacing:.04em; }
@@ -57,12 +60,23 @@
   #mapbox { margin-top:10px; border-top:1px solid var(--line); padding-top:6px; font-size:12px; color:var(--dim); }
   #mapbox summary { cursor:pointer; }
   #mapbox select { margin-top:6px; }
-  [hidden] { display:none !important; }
+  [hidden], body:not([data-mode]) [data-modes] { display:none !important; }
+  body { font-size:15px; } #info .sub, #top #modeaim, label.chk, #legend, details summary { font-size:13px; } td small, #info small { font-size:12.5px; }
+  details { margin:10px 0; } details summary { cursor:pointer; color:var(--acc); }
+  #back { background:none; border:0; color:var(--acc); padding:0 0 8px; font-size:14px; }
+  #results button { display:block; width:100%; text-align:left; background:none; border:0; padding:7px 6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #results button:hover, #results button:focus { background:#263241; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:2px; }
+  .btn { display:inline-block; padding:6px 10px; border:1px solid var(--line); border-radius:6px; background:#1c2633; text-decoration:none; font-size:13px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; } .chips button { padding:5px 11px; border-radius:16px; font-size:13px; }
+  .chips button[aria-pressed=true] { background:var(--acc); color:#06121c; border-color:var(--acc); }
   #hint { left:50%; bottom:70px; transform:translateX(-50%); padding:8px 16px; font-size:14px; border-color:var(--acc); pointer-events:none; }
   body[data-mode=sky] #globe { cursor:crosshair; }
   @media (max-width:760px) {
-    #top { left:8px; right:8px; top:8px; width:auto; max-height:46vh; padding:8px 10px; }
-    #modes { display:flex; overflow-x:auto; } #modes button { flex:0 0 auto; padding:7px 12px; }
+    #top { left:8px; right:8px; top:8px; width:auto; max-height:none; padding:8px 10px; }
+    #top h1 { margin-bottom:4px; } #top #modeaim { display:none; } #modes button { padding:9px 4px; font-size:14px; }
+    #modecard { max-height:26vh; overflow:auto; }
+    #globe, #tags { top:170px; } #legend, #top #counts { display:none; }
     #info { top:auto; bottom:0; left:0; right:0; width:auto; max-width:none; height:48vh; border-radius:12px 12px 0 0; }
     #foot { display:none; } #footlink { display:block !important; } #hint { bottom:20px; white-space:nowrap; } #toasts { left:12px; width:auto; }
     body.panel #modecard, body.panel #mapbox, body.panel #footlink { display:none !important; }
@@ -71,27 +85,28 @@
 </head>
 <body>
 <div id="globe"></div>
+<div id="tags"></div>
 
 <div id="top" class="box">
   <h1>AOSLOS <small>an open ear on the sky</small></h1>
-  <input id="q" type="search" placeholder="Find a satellite or a station…" autocomplete="off">
+  <input id="q" type="search" placeholder="City, satellite or station…" aria-label="Find a city, a satellite or a station" autocomplete="off">
   <div id="results"></div>
-  <nav id="modes" aria-label="What do you want to do?"></nav>
+  <nav id="modes" aria-label="What do you want to do?"><button type="button">Listen</button><button type="button">My sky</button><button type="button">Satellites</button><button type="button">Pictures</button><button type="button">Traffic</button><button type="button">Network</button></nav>
   <section id="modecard" aria-live="polite">
-    <h2 id="modetitle"></h2>
+    <h2 id="modetitle">What are satellites saying?</h2>
     <p id="modeaim"></p>
-    <p id="modedo"></p>
+    <p id="modedo">Loading…</p>
     <button id="locate" type="button" data-modes="sky">Use my location</button>
-    <div class="row" data-modes="explore">
-      <select id="svc" title="Radio service"><option value="">All services</option></select>
-      <select id="mode" title="Modulation"><option value="">All modes</option></select>
-    </div>
     <div id="modules">
       <label class="chk" data-modes="network"><input id="offline" type="checkbox"> Offline stations too</label>
       <label class="chk" data-modes="network sky"><input id="websdr" type="checkbox"> Public web receivers, listen in the browser</label>
       <label class="chk" data-modes="network"><input id="cover" type="checkbox"> How far each station hears (550 km orbit)</label>
     </div>
     <div id="modbuttons" class="row" style="flex-wrap:wrap"><button id="recent" type="button" data-modes="network">Recently heard</button></div>
+    <details data-modes="explore"><summary>Advanced filters</summary><div class="row">
+      <select id="svc" title="Radio service"><option value="">All services</option></select>
+      <select id="mode" title="Modulation"><option value="">All modulations</option></select>
+    </div></details>
     <div id="legend"></div>
     <p id="counts" data-modes="explore">Loading the open grid…</p>
   </section>
@@ -107,7 +122,7 @@
 </div>
 <div id="hint" class="box" hidden></div>
 
-<div id="info" class="box"><button id="close" title="Close">×</button><div id="body"></div></div>
+<div id="info" class="box"><button id="back" type="button" hidden></button><button id="close" title="Close" aria-label="Close">×</button><div id="body"></div></div>
 
 <div id="toasts"></div>
 <div id="foot" class="box">Data: <a href="https://db.satnogs.org" target="_blank" rel="noopener">SatNOGS DB</a> and
@@ -115,7 +130,7 @@
   snapshot <span id="gen">–</span> · map: <span id="basecredit">–</span><span id="rxcredit"></span> ·
   <a href="https://github.com/asdfgh0318/aoslos" target="_blank" rel="noopener">source code</a> (AGPL-3.0) · <a href="privacy.html" target="_blank" rel="noopener">privacy and credits</a></div>
 
-<script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js" integrity="sha384-5oazsHA45lZs9jgvxUv40qbMATfjwmtR/wQePfqDAeIDIhGmSK2V0gpRoCpZVBzJ" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js" integrity="sha384-5oazsHA45lZs9jgvxUv40qbMATfjwmtR/wQePfqDAeIDIhGmSK2V0gpRoCpZVBzJ" crossorigin="anonymous" onerror="document.getElementById('modedo').textContent='The globe did not load. Check the connection and reload the page.'"></script>
 <script src="vendor/satellite.js-5.0.0/satellite.min.js" integrity="sha384-e6V1JVpc+kVNTxT0gEOla7yL4c92Romsw7itPoipfzHbEjzUwPhTv6oeVDMHHzqT" crossorigin="anonymous"></script>
 <script src="app.js"></script>
 </body>

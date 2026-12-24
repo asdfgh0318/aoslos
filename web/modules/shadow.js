@@ -59,9 +59,9 @@
       const shift = '<div class="sub">Radar draws a moving ship beside its true place, often by hundreds of metres. The difference is given after correcting for that, so it is smaller than the distance between the two positions. Up to 800 m counts as agreement.</div>';
 
       function listHtml() {
-        if (error) return `<h2>Radar and AIS check</h2><p>Could not load the scenes (${esc(error)}).</p>`;
-        if (!data) return '<h2>Radar and AIS check</h2><p>Loading…</p>';
-        return `<div id="shadow-panel"><h2>Radar and AIS check</h2>
+        if (error) return `<h2>Do ships report truthfully?</h2><p>Could not load the scenes (${esc(error)}).</p>`;
+        if (!data) return '<h2>Do ships report truthfully?</h2><p>Loading…</p>';
+        return `<div id="shadow-panel"><h2>Do ships report truthfully?</h2>
           <div class="sub">Ships and aircraft broadcast their own position, and that can be switched off or falsified. A satellite image shows where they really were. These are real scenes from the archive, not a live view.</div>
           ${data.scenes.map((s, i) => `<h3><span class="link" data-shadow="${i}">${esc(when(s.time))}</span></h3>
             <div class="sub">${esc(s.sensor)}</div>
@@ -112,14 +112,14 @@
         api.viewer.camera.flyTo({ destination: C.Cartesian3.fromDegrees(mid(lngs), mid(lats), 3.2e5), duration: 1.2 });
       }
 
-      const toggle = api.addToggle('Ships: radar and AIS check (archive)', false, (on) => {
+      const toggle = api.addToggle('Ships checked by radar (archive)', false, (on) => {
         if (layer) layer.show = on;
         if (!on && document.getElementById('shadow-panel')) document.getElementById('close').click();
         if (on) load().then(() => { if (error) api.toast(`Radar and AIS check: ${esc(error)}`); else show(listHtml()); });
       });
-      api.addButton('Radar and AIS check', () => {
+      api.addButton('Do ships report truthfully?', () => {
         show(listHtml());
-        if (!data) load().then(() => { if (document.querySelector('#info h2')?.textContent === 'Radar and AIS check') show(listHtml()); });
+        if (!data) load().then(() => { if (document.querySelector('#info h2')?.textContent === 'Do ships report truthfully?') show(listHtml()); });
       });
 
       document.getElementById('body').addEventListener('click', (ev) => {

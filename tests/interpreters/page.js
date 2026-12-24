@@ -42,7 +42,7 @@ const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) bad++; 
   const after = await state();
   ok(JSON.stringify(after) === JSON.stringify(before), 'switching off restores every point colour and size');
 
-  await pg.evaluate(() => [...document.querySelectorAll('#modbuttons button')].find((x) => x.textContent === 'Interpreters').click());
+  await pg.evaluate(() => [...document.querySelectorAll('#modbuttons button')].find((x) => x.textContent === 'What can we read?').click());
   await sleep(1500);
   const mx = await pg.evaluate(() => ({ modes: document.querySelectorAll('#interp-modes tr[data-mode]').length,
     cov: [...document.querySelectorAll('#interp-modes tr[data-mode]')].map((r) => +r.cells[3].textContent),

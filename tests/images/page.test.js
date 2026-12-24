@@ -23,14 +23,14 @@ async function open(b, prep) {
   const n = await pg.evaluate(() => aoslos.images.data.images.length);
   check('images loaded', n > 0, n);
   check('nothing drawn before the toggle', await pg.evaluate(() => !aoslos.images.source));
-  await clickText(pg, '#modules label', 'Images from stations');
+  await clickText(pg, '#modules label', 'Pictures on the globe');
   await pg.waitForFunction('aoslos.images.source && aoslos.images.source.show');
-  check('one picture and one label per image', await pg.evaluate(() => aoslos.images.source.entities.values.length) === 2 * n);
-  await clickText(pg, '#modbuttons button', 'Station images');
+  check('one picture and one label per image', await pg.evaluate(() => aoslos.images.source.entities.values.length === aoslos.images.data.images.length && document.querySelectorAll('.tag3d').length >= aoslos.images.data.images.length));
+  await clickText(pg, '#modbuttons button', 'Show pictures');
   await pg.waitForFunction(`document.querySelectorAll('#body [data-image] img').length === ${n}`);
-  const text = await pg.evaluate(() => document.getElementById('body').innerText);
+  const text = await pg.evaluate(() => { document.querySelectorAll('#body details').forEach((d) => { d.open = true; }); return document.getElementById('body').innerText; });
   check('panel names station, time and position quality', /received by/.test(text) && /UTC/.test(text) && /Position:/.test(text));
-  check('panel lists rejected pictures', /Not shown \(\d+\)/i.test(text));
+  check('panel lists rejected pictures', /\d+ more were too damaged/i.test(text));
   const ids = await pg.evaluate(() => aoslos.images.data.images.map((i) => i.id));
   for (const id of ids) {
     await pg.evaluate((x) => document.querySelector(`#body [data-image="${x}"] img`).click(), id);
@@ -50,7 +50,7 @@ async function open(b, prep) {
   await pg.evaluate(() => { const s = document.getElementById('base'); s.value = 'ne'; s.onchange({ target: s }); });
   await sleep(1500);
   check('pictures survive a base map change', await pg.evaluate(() => aoslos.images.source.show && __viewer.dataSources.contains(aoslos.images.source)));
-  await clickText(pg, '#modules label', 'Images from stations');
+  await clickText(pg, '#modules label', 'Pictures on the globe');
   await sleep(300);
   check('toggle hides them', await pg.evaluate(() => !aoslos.images.source.show));
   check('no request to SatNOGS', pg.api.length === 0, pg.api.join(' '));
@@ -66,7 +66,7 @@ async function open(b, prep) {
     q.on('request', (r) => (r.url().endsWith('/data/images.json') ? r.respond({ status: 404 })
       : r.url().endsWith('images.sample.json') ? r.respond({ contentType: 'application/json', body: JSON.stringify(sample) }) : r.continue()));
   });
-  await clickText(evil, '#modbuttons button', 'Station images');
+  await clickText(evil, '#modbuttons button', 'Show pictures');
   await sleep(1500);
   const r = await evil.evaluate(() => ({ hacked: !!window.hacked, n: aoslos.images.data.images.length, t: document.getElementById('body').innerText }));
   check('falls back to the sample and says so', /small sample/.test(r.t), r.n + ' images');

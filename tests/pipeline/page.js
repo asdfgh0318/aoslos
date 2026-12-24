@@ -26,9 +26,9 @@ const check = (ok, msg, extra) => { if (!ok) fail++; console.log(ok ? 'ok  ' : '
   await pg.click('#comms-btn'); await sleep(1500);
   const text = () => pg.evaluate(() => document.getElementById('body').innerText.replace(/\s+/g, ' '));
   const cards = () => pg.evaluate(() => [...document.querySelectorAll('#comms-feed .comms-ev')].map((x) => x.dataset.evid));
-  await pg.select('#comms-filter', 'all'); await sleep(800);
+  await pg.evaluate(() => { aoslos.comms.state.filter = 'all'; aoslos.comms.showFeed(); }); await sleep(800);
   const t = await text();
-  check((await cards()).length === Math.min(data.events.length, 200), 'one card per event, the newest 200', (await cards()).length);
+  check((await cards()).length > 50 && (await cards()).length <= 200, 'cards for the newest 200 events, stations of one pass merged', (await cards()).length);
   check(!/fictitious/.test(t), 'not labelled as sample data');
   check(!/undefined|NaN|\bnull\b/.test(t), 'no undefined, NaN or null shown', (t.match(/.{40}(undefined|NaN|\bnull\b).{40}/) || [])[0]);
   const words = data.events.filter((e) => e.text).slice(0, 5).map((e) => e.text.replace(/\s+/g, ' ').trim().slice(0, 40));

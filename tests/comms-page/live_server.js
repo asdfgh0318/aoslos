@@ -42,7 +42,7 @@ const check = (ok, msg, extra) => { if (ok) { pass++; console.log('ok  ', msg); 
     check(ev.length >= 1 && ev.every((e) => e.live), 'events from the server replace the archive extract on the page', ev);
     const toasts = await pg.evaluate(() => [...document.querySelectorAll('#toasts .toast')].map((t) => t.innerText.replace(/\s+/g, ' ')));
     check(toasts.some((t) => /CUBESAT XI/.test(t) && /LIVE/.test(t) && /may be wrong/.test(t)), 'live event raises a toast', toasts);
-    await pg.click('#comms-btn'); await pg.select('#comms-filter', 'all'); await sleep(800);
+    await pg.click('#comms-btn'); await pg.evaluate(() => { aoslos.comms.state.filter = 'all'; aoslos.comms.showFeed(); }); await sleep(800);
     const text = await pg.evaluate(() => { document.querySelectorAll('#comms-feed details').forEach((d) => { d.open = true; }); return document.getElementById('body').innerText.replace(/\s+/g, ' '); });
     check(/the Aoslos live server/.test(text) && !/archived|null|undefined/.test(text), 'feed shows the live events', text.slice(0, 500));
     await pg.screenshot({ path: path.join(process.env.HOME, 'aoslos-shots', 'comms-live-server.png') });

@@ -50,7 +50,7 @@ async function waitReceivers(page) {
   return true;
 }
 
-const text = (page, sel = '#body') => page.evaluate((s) => document.querySelector(s).innerText, sel);
+const text = (page, sel = '#body') => page.evaluate((s) => { document.querySelectorAll('#body details').forEach((d) => { d.open = true; }); return document.querySelector(s).innerText; }, sel); // folded sections count too
 const frames = (page) => page.evaluate(() => window.__frames);
 const camera = (page) => page.evaluate(() => {
   const c = __viewer.camera, q = c.positionCartographic;

@@ -7,7 +7,7 @@
   const RELOAD_MS = 60000;
   const LAYERS = {
     sondes: {
-      label: 'Radiosondes (SondeHub)', title: 'Radiosondes', one: 'Radiosonde', color: '#fb923c', size: 7,
+      label: 'Weather balloons (SondeHub)', title: 'Radiosondes', one: 'Radiosonde', color: '#fb923c', size: 7,
       hz: (i) => (i.freq_mhz ? i.freq_mhz * 1e6 : 403e6), antennaM: 10,
       own: 'Yes, with the hardware of a UHF satellite station: the same SDR and a 400 MHz antenna (a 70 cm one is close), running radiosonde_auto_rx, which uploads to SondeHub. One SDR does one job at a time, so it is taken between satellite passes.',
     },
