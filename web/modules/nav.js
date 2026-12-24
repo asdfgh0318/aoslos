@@ -159,7 +159,6 @@
     if (!any && timer) { clearInterval(timer); timer = null; }
     load().then(() => {
       draw(name);
-      if (state[name].on) open(); // the attribution is on screen whenever a layer is switched on
     });
   }
 
@@ -171,6 +170,7 @@
         state[name] = { on: false };
         api.addToggle(cfg.label, false, (on) => toggle(name, on));
       }
+      api.addButton('About this data', () => load().then(() => open())); // sources and licences; the layer names carry the source too
       // app.js handles the same click first (and treats it as a click on the ground); this runs after it.
       new api.C.ScreenSpaceEventHandler(api.scene.canvas).setInputAction((ev) => {
         const hit = api.scene.pick(ev.position);

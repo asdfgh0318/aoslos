@@ -89,6 +89,7 @@ test('click on the ground opens "From here" with passes', async (b) => {
     }
     return null;
   });
+  await page.click('#modes [data-key=sky]'); await sleep(500);
   await page.mouse.click(spot.x, spot.y);
   await page.waitForFunction(() => /from here/i.test(document.getElementById('body').innerText), { timeout: 30000 });
   check(await panelOpen(page), 'panel is open');
@@ -137,6 +138,7 @@ test('station and point by hash', async (b) => {
 
 test('recently heard feed', async (b) => {
   const page = await L.open(b);
+  await page.click('#modes [data-key=network]');
   await page.click('#recent');
   const body = await text(page);
   check(/recently heard/i.test(body) && await panelOpen(page), 'feed opens');
@@ -171,10 +173,11 @@ test('web receiver layer', async (b) => {
   });
   let l = await layer();
   check(l && l.n === L.readJson('receivers.json').sites.length, 'one point per receiver site', l && l.n);
+  if (await page.evaluate(() => aoslos.mode) !== 'network') await page.click('#modes [data-key=network]');
   await page.click('#websdr');
-  check((await layer()).show === false, 'the checkbox hides the layer');
+  check((await layer()).show === true, 'the checkbox shows the layer');
   await page.click('#websdr');
-  check((await layer()).show === true, 'and shows it again');
+  check((await layer()).show === false, 'and hides it again');
   await page.goto(L.BASE + '#at=52.23,21.01');
   await page.waitForFunction(() => document.querySelector('#body [data-rx]') || false, { timeout: 60000 }).catch(() => {});
   if (!(await page.$('#body [data-rx]'))) { // the point panel was drawn before the receivers arrived: redraw it
@@ -197,6 +200,7 @@ test('map layers, filters and toggles', async (b) => {
   await sleep(2000);
   for (const [key, credit, tiles] of [['viirs', /NASA GIBS/, /gibs\.earthdata\.nasa\.gov/], ['ne', /Natural Earth/, /NaturalEarthII/], ['s2', /Sentinel-2/, /tiles\.maps\.eox\.at/]]) {
     const before = page.errs.length, from = page.responses.length;
+    await page.evaluate(() => { document.getElementById('mapbox').open = true; });
     await page.select('#base', key);
     await page.waitForFunction((re) => new RegExp(re).test(document.getElementById('basecredit').textContent), { timeout: 30000 }, credit.source);
     await sleep(5000);
@@ -207,8 +211,11 @@ test('map layers, filters and toggles', async (b) => {
     check(n === (key === "viirs" ? 2 : 1) && ok > 0 && page.errs.length === before, `map "${key}": right number of layers, tiles loaded, no errors`, `${ok}/${got.length} tile responses ok`);
     await shot(page, 'map-' + key);
   }
-  for (const id of ['offline', 'cover', 'shade']) { await page.click('#' + id); await sleep(1500); await page.click('#' + id); await sleep(300); }
+  await page.click('#shade'); await page.click('#shade');
+  await page.click('#modes [data-key=network]');
+  for (const id of ['offline', 'cover']) { await page.click('#' + id); await sleep(1500); await page.click('#' + id); await sleep(300); }
   await page.click('#cover'); await sleep(2000);
+  await page.click('#modes [data-key=explore]');
   const mode = await page.evaluate(() => document.querySelector('#mode option:nth-child(2)').value);
   const before = await text(page, '#counts');
   await page.select('#mode', mode);

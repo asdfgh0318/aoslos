@@ -47,7 +47,7 @@ async function open(b, url, comms) {
   await pg.waitForFunction('window.aoslos && window.aoslos.comms && window.aoslos.comms.state.loaded && window.aoslos.receivers', { timeout: 60000 });
   return { pg, errs, reqs };
 }
-const text = (pg) => pg.evaluate(() => document.getElementById('body').innerText.replace(/\s+/g, ' '));
+const text = (pg) => pg.evaluate(() => { document.querySelectorAll('#comms-feed details').forEach((d) => { d.open = true; }); return document.getElementById('body').innerText.replace(/\s+/g, ' '); });
 const toasts = (pg) => pg.evaluate(() => [...document.querySelectorAll('#toasts .toast')].map((t) => ({ cls: t.className, text: t.innerText.replace(/\s+/g, ' ') })));
 
 async function phaseA(b) {
@@ -65,27 +65,27 @@ async function phaseA(b) {
 
   await pg.click('#comms-btn'); await sleep(800);
   let t = await text(pg);
-  const mainKinds = await pg.evaluate(() => { const s = aoslos.comms.state.events; return [document.querySelectorAll('#comms-feed > .comms-ev').length, s.filter((e) => e.kind !== 'carrier' && (e.kind !== 'data' || e.text)).length]; });
+  const mainKinds = await pg.evaluate(() => { const s = aoslos.comms.state.events; return [document.querySelectorAll('#comms-feed .comms-pass .comms-ev').length, s.filter((e) => e.help || (e.kind !== 'carrier' && (e.kind !== 'data' || e.text) && !(e.kind === 'morse' && (e.uncertain || !e.text)))).length]; });
   check(mainKinds[0] === mainKinds[1] && mainKinds[0] < 16, 'bare carriers and unreadable data are hidden at first', mainKinds);
   await pg.select('#comms-filter', 'all'); await sleep(300); t = await text(pg);
   check(/^Communications/.test(t) && /archived recordings, without what people said/.test(t), 'feed opens and says what the data is', t.slice(0, 120));
   check(/Possible call for help \(1\)/i.test(t) && /not an emergency service/.test(t) && /112/.test(t), 'pinned call-for-help section with the notice');
-  const order = await pg.evaluate(() => [...document.querySelectorAll('#comms-feed > .comms-ev')].map((x) => x.dataset.evid));
+  const order = await pg.evaluate(() => [...document.querySelectorAll('#comms-feed .comms-pass .comms-ev')].map((x) => x.dataset.evid));
   check(order.length === 16 && order[0] === '16000016-0' && order[15] === '16000015-0', 'feed lists all 16, newest first', order);
   const helpFirst = await pg.evaluate(() => document.querySelector('#comms-help .comms-ev').dataset.evid);
   check(helpFirst === '16000002-0', 'help section holds the help event', helpFirst);
-  check((t.match(/machine interpretation, may be wrong/g) || []).length >= 17, 'every event labelled "machine interpretation, may be wrong"');
+  check(/Read by machine from noisy radio: may be wrong/.test(t) && await pg.evaluate(() => document.querySelectorAll('.comms-pass').length) > 5, 'the feed says it may be wrong and groups events by pass');
   check(/confidence 48%/.test(t) && /Q0TST/.test(t) && /source observation/.test(t), 'confidence, callsigns and source link shown');
   check(/LIVE/.test(t), 'live event marked LIVE');
   await pg.screenshot({ path: path.join(SHOTS, 'comms-feed.png') });
 
   await pg.select('#comms-filter', 'morse'); await sleep(300);
-  const nMorse = await pg.evaluate(() => document.querySelectorAll('#comms-feed > .comms-ev').length);
+  const nMorse = await pg.evaluate(() => document.querySelectorAll('#comms-feed .comms-pass .comms-ev').length);
   check(nMorse === 3, 'filter by kind (3 Morse events)', nMorse);
   await pg.select('#comms-filter', 'all');
 
   // "show on globe" draws a line for a few seconds
-  await pg.evaluate(() => document.querySelector('#comms-feed > .comms-ev [data-cline]').click());
+  await pg.evaluate(() => document.querySelector('#comms-feed .comms-pass [data-cline]').click());
   await sleep(500);
   const nl = await pg.evaluate(() => aoslos.comms.lines.length);
   check(nl === 1, '"show on globe" draws a line station -> satellite', nl);
@@ -150,8 +150,8 @@ async function phaseA(b) {
   // an event without satellite or station names (possible from a live feeder) never prints "null"
   await pg.evaluate((e) => aoslos.comms.ingest(e), ev('N-1', { sat: null, norad: null, sat_name: null, station: null, station_name: null }));
   await pg.click('#comms-btn'); await sleep(800);
-  const nul = await pg.evaluate(() => document.querySelector('[data-evid="N-1"]').innerText);
-  check(/unknown satellite via unknown receiver/.test(nul) && !/null|undefined/.test(nul), 'missing names shown as unknown, not "null"', nul);
+  const nul = await pg.evaluate(() => document.querySelector('.comms-pass [data-evid="N-1"]').closest('.comms-pass').innerText);
+  check(/unknown satellite[\s\S]*heard by unknown receiver/.test(nul) && !/null|undefined/.test(nul), 'missing names shown as unknown, not "null"', nul);
 
   // malformed events are ignored, data is escaped
   check((await pg.evaluate(() => aoslos.comms.ingest([{ id: 'bad' }, { id: 'bad2', kind: 'voice', time: 'never' }, null, 'x']).length)) === 0, 'malformed events are ignored');

@@ -1,6 +1,25 @@
 # Node agent: live audio from a volunteer station
 
-Design, 23 Dec 2026. **Nothing here is built.** Facts marked [V] were read at the source that day; the rest is proposal. Agree the approach with Libre Space before asking any station owner.
+**Built on 24 Dec 2026: `node/aoslos_node.py`.** What follows it is the design of 23 Dec; where they differ, the code is right.
+
+```
+python3 -m venv node-env && node-env/bin/pip install numpy sgp4 websockets
+cp node/node.example.toml ~/.config/aoslos/node.toml        # fill in the position
+node-env/bin/python node/aoslos_node.py check               # receiver, server, next pass
+node-env/bin/python node/aoslos_node.py run
+```
+
+| | State |
+|---|---|
+| `run`: own RTL-SDR, passes, Doppler correction ten times a second (mode B) | tested on simulated signals only, never on a real dongle |
+| `udp`: listen along with satnogs-client (mode A) | tested with made-up packets, never with a real client |
+| Whole chain | read speech as an FM signal on a simulated 81 degree SO-50 pass: 3 of 3 sentences came back, 5 to 9 s after they ended; at 6 dB two were good and one garbled |
+| Handing the receiver back to SatNOGS | by a file: while `~/.config/aoslos/node.pause` exists the agent releases the receiver. The pre- and post-observation scripts are not written |
+| Opus, detection on the node, pairing, one token per node | not built; audio goes as plain 16 kHz samples, about 32 kB/s |
+
+Tests: `.venvs/node/bin/python -m pytest tests/node` (8 tests); `tests/node/_e2e.py` makes the simulated pass.
+
+Design, 23 Dec 2026. Facts marked [V] were read at the source that day; the rest is proposal. Agree the approach with Libre Space before asking any station owner.
 
 ## The main finding
 

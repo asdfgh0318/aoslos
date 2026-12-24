@@ -219,17 +219,48 @@ aoslos.register({
     }
     function feedHtml() {
       const helps = state.events.filter((e) => e.help);
-      const shown = state.events.filter((e) => state.filter === 'all' || (state.filter === 'main' ? e.kind !== 'carrier' && (e.kind !== 'data' || e.text) : e.kind === state.filter));
+      const shown = state.events.filter((e) => state.filter === 'all' || (state.filter === 'main' ? e.help || (e.kind !== 'carrier' && (e.kind !== 'data' || e.text) && !(e.kind === 'morse' && (e.uncertain || !e.text))) : e.kind === state.filter));
       const opts = ['main', 'all', ...KINDS].map((k) => `<option value="${k}"${k === state.filter ? ' selected' : ''}>${k === 'main' ? 'Voice, Morse, packets' : k === 'all' ? 'Everything' : KIND_LABEL[k]}</option>`).join('');
       const live = state.ws === 'open' ? ' · live connection open' : '';
+      const passes = byPass(shown.slice(0, FEED_MAX));
       return `<div id="comms-feed"><h2>Communications</h2>
-        <div class="sub">What ground stations heard through satellites, newest first, from ${isSample() ? '<b>archived recordings</b>, without what people said' : [state.hasFile && state.source !== 'live' ? 'recordings read by Aoslos' : '', state.hasLive ? 'the Aoslos live server' : ''].filter(Boolean).join(' and ')}${state.generated ? ', generated ' + esc(fmtTime(state.generated)) : ''}${live}.
-          All text is a <b>machine interpretation, may be wrong</b>. Amateur-service and openly published signals only; callsigns are shown as heard, never looked up.</div>
+        <div class="sub">Read by machine from noisy radio: <b>may be wrong</b>. Faded lines are uncertain.
+          <details style="margin-top:4px"><summary style="cursor:pointer">About these messages</summary>
+          From ${isSample() ? 'archived recordings, without what people said' : [state.hasFile && state.source !== 'live' ? 'recordings read by Aoslos' : '', state.hasLive ? 'the Aoslos live server' : ''].filter(Boolean).join(' and ')}${state.generated ? ', generated ' + esc(fmtTime(state.generated)) : ''}${live}.
+          Amateur-service and openly published signals only; callsigns are shown as heard, never looked up. Recordings and texts are kept for 7 days.
+          Were you heard and do not want to be shown? <a href="https://github.com/asdfgh0318/aoslos/issues" target="_blank" rel="noopener">Tell us</a> and we remove it.</details></div>
         ${helps.length ? `<div id="comms-help" style="border:1px solid ${RED};background:rgba(248,113,113,.10);border-radius:8px;padding:8px;margin:8px 0">
           <h3 style="color:${RED};margin:0 0 4px">Possible call for help (${helps.length})</h3>${helpNotice}${helps.map(eventHtml).join('')}</div>` : ''}
-        <div style="margin:8px 0">Show <select id="comms-filter">${opts}</select> <small>${shown.length} of ${state.events.length} events</small></div>
-        ${shown.length ? shown.slice(0, FEED_MAX).map(eventHtml).join('') : '<p class="sub">No events.</p>'}
+        <div style="margin:8px 0">Show <select id="comms-filter" style="width:auto">${opts}</select> <small>${shown.length} of ${state.events.length} events</small></div>
+        ${passes.length ? passes.map(passHtml).join('') : '<p class="sub">No events.</p>'}
         ${shown.length > FEED_MAX ? `<div class="sub">Showing the newest ${FEED_MAX}.</div>` : ''}</div>`;
+    }
+    /* Events of one kind that one station heard from one satellite during one pass read as one conversation. */
+    function byPass(list) {
+      const groups = new Map(), order = [];
+      for (const e of list) {
+        const t = Date.parse(e.time), key = [e.source || 'live', e.station ?? e.station_name, e.sat || e.sat_name, e.kind].join('|');
+        let g = groups.get(key);
+        if (!g || g.first - t > 20 * 60000) { g = { events: [], first: t }; groups.set(key, g); order.push(g); }
+        g.events.push(e); g.first = t;
+      }
+      return order;
+    }
+    const clock = (t) => String(t).slice(11, 19);
+    function passHtml(g) {
+      const e = g.events[0], s = satOf(e), st = stOf(e), src = safeSource(e.source);
+      const said = [...g.events].reverse(); // oldest first, as it was said
+      const quiet = said.filter((x) => !x.text), calls = [...new Set(said.flatMap((x) => (Array.isArray(x.callsigns) ? x.callsigns : [])))];
+      const name = satName(e, s), by = stationName(e, st);
+      return `<div class="comms-pass" style="margin:12px 0;padding-top:10px;border-top:1px solid var(--line);overflow-wrap:anywhere">
+        <div><b style="font-size:14.5px">${s ? `<span class="link" data-sat="${esc(s.id)}">${esc(name)}</span>` : esc(name)}</b>
+          <span class="tag" style="margin-left:4px"><code>${esc(ICON[e.kind])}</code> ${esc(kindLabel(e.kind))}</span>${e.live ? `<b style="color:${RED}">LIVE</b>` : ''} <small>${esc(ago(e.time))}</small></div>
+        <div class="sub" style="margin:2px 0 4px">heard by ${st ? `<span class="link" data-st="${esc(st.id)}">${esc(by)}</span>` : esc(by)} · ${esc(fmtTime(said[0].time))} · ${esc(e.mode || '')} ${e.freq ? esc(api.mhz(e.freq)) : ''}</div>
+        ${said.map((x) => (x.text ? `<div class="comms-ev" data-evid="${esc(x.id)}" title="${x.conf == null ? '' : 'confidence ' + Math.round(x.conf * 100) + '%'}" style="margin:3px 0;${x.uncertain && (x.conf || 0) < 0.85 ? 'opacity:.65' : ''}">
+          <small style="color:var(--dim)">${esc(clock(x.time))}</small> “${esc(short(x.text, TEXT_MAX))}”</div>` : `<span class="comms-ev" data-evid="${esc(x.id)}" hidden></span>`)).join('')}
+        ${quiet.length ? `<div class="sub" style="margin:3px 0">${quiet.some((x) => x.withheld) ? 'People talked here; what they said is not published on this copy.' : `${said.length > quiet.length ? 'and ' : ''}${quiet.length} more ${quiet.length === 1 ? 'signal' : 'signals'} without readable text`}</div>` : ''}
+        ${calls.length ? `<small>callsigns heard: ${calls.map((c) => `<b>${esc(c)}</b>`).join(', ')}</small><br>` : ''}
+        <small><span class="link" data-cline="${esc(e.id)}">show on globe</span>${src ? ` · <a href="${esc(src)}" target="_blank" rel="noopener noreferrer">listen to the recording</a>` : ''}</small></div>`;
     }
     function bindFeed() {
       const f = el('comms-filter');
@@ -237,6 +268,7 @@ aoslos.register({
     }
     function showFeed() { api.showPanel(feedHtml()); bindFeed(); }
     function refresh() {
+      if (api.redraw) api.redraw();
       if (btn) {
         const n = state.events.filter((e) => e.help).length;
         btn.textContent = 'Communications' + (n ? ` (${n} possible call${n === 1 ? '' : 's'} for help)` : '');

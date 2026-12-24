@@ -18,6 +18,7 @@ const check = (name, ok, detail = '') => { console.log(`${ok ? 'PASS' : 'FAIL'} 
   await pg.waitForFunction('window.aoslos.receivers', { timeout: 30000 }).catch(() => {});
   await sleep(2000);
   // Turn the layer on through its checkbox.
+  await pg.evaluate(() => { aoslos.setMode('network'); const w = document.getElementById('websdr'); if (!w.checked) w.click(); });
   const label = await pg.evaluateHandle(() => [...document.querySelectorAll('#modules label')].find((l) => /Coverage gap map/.test(l.textContent)));
   check('toggle exists', !!(await label.evaluate((l) => !!l)));
   await (await label.$('input')).click();

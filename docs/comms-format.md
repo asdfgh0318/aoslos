@@ -37,4 +37,4 @@ returning the dict, so the pipeline can import it.
 - Optional fields: `uncertain` (always true for speech, and for Morse under 0.75), `withheld` (people said something, it is not
   published), `frames` (number of unreadable data frames), `offset_s`, `wpm`; live only: `pending`, `delay_s`, `interpreters`.
 
-`web/data/comms.json` is for this machine. What may be published is `comms.sample.json`, made with `python3 -m comms.pipeline --public`.
+`web/data/comms.json` goes to the public page, never into the repository. The repository gets `comms.sample.json`, made with `python3 -m comms.pipeline --public`.

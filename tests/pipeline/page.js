@@ -25,7 +25,7 @@ const check = (ok, msg, extra) => { if (!ok) fail++; console.log(ok ? 'ok  ' : '
   check(st.ids.length === data.events.length, `all ${data.events.length} events loaded`, st.ids.length);
   await pg.click('#comms-btn'); await sleep(1500);
   const text = () => pg.evaluate(() => document.getElementById('body').innerText.replace(/\s+/g, ' '));
-  const cards = () => pg.evaluate(() => [...document.querySelectorAll('#comms-feed > .comms-ev')].map((x) => x.dataset.evid));
+  const cards = () => pg.evaluate(() => [...document.querySelectorAll('#comms-feed .comms-ev')].map((x) => x.dataset.evid));
   await pg.select('#comms-filter', 'all'); await sleep(800);
   const t = await text();
   check((await cards()).length === Math.min(data.events.length, 200), 'one card per event, the newest 200', (await cards()).length);
@@ -35,7 +35,7 @@ const check = (ok, msg, extra) => { if (!ok) fail++; console.log(ok ? 'ok  ' : '
   for (const w of words) check(t.includes(w), 'the feed shows the text of an event');
   await pg.screenshot({ path: path.join(shots, 'pipeline-feed.png') });
   for (const id of process.env.SHOW ? process.env.SHOW.split(',') : data.events.filter((e) => e.text).slice(0, 2).map((e) => e.id)) {
-    await pg.evaluate((i) => document.querySelector(`#comms-feed > [data-evid="${i}"]`).scrollIntoView({ block: 'center' }), id);
+    await pg.evaluate((i) => document.querySelector(`#comms-feed [data-evid="${i}"]`).scrollIntoView({ block: 'center' }), id);
     await sleep(500); await pg.screenshot({ path: path.join(shots, `pipeline-${id}.png`) });
   }
   check(!reqs.some((u) => /satnogs/i.test(new URL(u).hostname)), 'no request to SatNOGS');

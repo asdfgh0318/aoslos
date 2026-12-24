@@ -16,7 +16,7 @@ const launch = (gl = SWIFTSHADER) => p.launch({ executablePath: CHROMIUM, headle
 
 /* A loaded page. modules:false answers 404 for web/modules/*, so that only app.js is under test.
    page.errs collects page errors, console errors and Cesium render errors; page.requests every URL. */
-async function open(browser, { hash = '', modules = false } = {}) {
+async function open(browser, { hash = '#mode=explore', modules = false } = {}) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   await page.setViewport({ width: 1400, height: 850 });

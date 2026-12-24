@@ -150,6 +150,7 @@ class StreamPipeline:
             # letters guessed from noise often look like a callsign, so none are taken from unsure Morse
             cs, cs_src = ([], "skipped (unsure)") if kind == "morse" and uncertain else self.interp.callsigns(text, kind == "voice")
             ds, ds_src = self.interp.distress(text, kind)
+            cs = [c for c in cs if kind != "voice" or len(c) > 3]    # "whiskey one fox" is a fragment
         else:
             cs, cs_src, ds, ds_src = [], "n/a", {"flag": False, "terms": []}, "n/a"
         now = self.clock()

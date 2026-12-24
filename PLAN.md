@@ -2,6 +2,20 @@
 
 Read with `research/00-synthesis.md`. This file is the work queue; the research governs facts.
 
+## Goal
+
+Anyone opens the page and, without knowing anything about radio, hears and reads what satellites are saying **while it happens**, sees who is listening, and can join with a station of their own.
+
+Done when all of these are true:
+
+1. **Easy.** A first-time visitor can say what the page is for and use it within a minute, without help. One question at a time (the six modes). New features go into a mode or make a new question; no loose toggles.
+2. **Fresh.** New messages appear by themselves every hour, day and night.
+3. **Live.** A contact through a repeater is on the page within 15 seconds, from at least one station.
+4. **Honest.** Every text says how sure it is, and there is a measured error rate for speech.
+5. **Open.** A stranger can set up a station with the instructions, and stop it at any time.
+
+State on 24 December 2026: 1 built, not tried on strangers; 2 works while Adam's laptop is on mains power; 3 works on a simulated pass; 4 marks exist, no error rate; 5 agent written, no instructions tried by anyone else.
+
 ## Guiding requirement (Adam, 22 Dec 2026)
 
 The app must have **built-in interpretation of every kind of data we can receive**: sound, pictures, navigation, anything else. A visitor should never get a raw file and be told to decode it elsewhere. Every transmitter mode in the catalogue therefore maps to an interpreter, and the globe shows the interpreted result.
@@ -24,17 +38,17 @@ When choosing what to build next, prefer the interpreter that turns the most rec
 
 ## Next, in order
 
-1. **New recordings every hour:** written and tested by hand (`tools/update.sh`), not on a timer yet.
-2. **Listen to the voice recordings** (a person, about an hour) and correct the transcripts, so there is a real error rate. Until then speech is not published.
-3. **Ask for live audio:** BATC and AMSAT-UK about the QO-100 WebSDR, Libre Space about the node agent. Drafts are ready; a person sends them. The server side already works on replays.
-4. **First node agent** on Adam's station, after 3 January 2027 (`docs/node-agent.md`). The SatNOGS client already offers Doppler-corrected signal on the station's own network during an observation, so the agent need not touch the radio.
-5. **Record AIS** from Digitraffic for two weeks, then test when a ship's silence means anything (`docs/shadow.md`, `tools/ais_gaps.js`).
-6. **Hosting**, with page and live server behind one address. Before that, ask receiverbook.de about reusing its list.
-7. Raise the share of transmitters we can read. Largest gaps first: telemetry modes without a decoder, then the unknown FM entries.
+1. **First real station** (after 3 January 2027, Adam): `node/aoslos_node.py check`, then `run`. Compare what it hears with SatNOGS recordings of the same pass.
+2. **A home for the live server**, reachable from the public page over TLS. GitHub Pages cannot do it. Until then live events are visible only on the computer that runs the server. The same machine can take over the hourly update from the laptop.
+3. **Try the page on three people** who know nothing about satellites. Watch, do not explain. Fix what stops them.
+4. **Error rate for speech:** a person corrects the transcripts of the clearest recordings (about an hour).
+5. **Ask for more ears:** BATC and AMSAT-UK about the QO-100 receiver, Libre Space about the agent, receiverbook.de about its list. Drafts are ready; a person sends them.
+6. **Record ships' positions** for two weeks, then test when silence means anything (`docs/shadow.md`).
+7. Raise the share of transmitters we can read (13% now).
 
 ## Open for Adam
 
-1. Communications scope: amateur traffic only (built that way)? Publish callsigns and speech one day, with which retention and takedown route?
+1. Decided 24 Dec: the public page shows what people say, for 7 days, with a way to ask for removal. Amateur traffic only.
 2. NLnet application (deadline 3 Jan 2027, 12:00 CET), yes or no. The text has to be written by a person.
 3. Is `simplifaisoul/osiris` the "Osiris" you meant?
 4. The decisions at the end of `docs/shadow.md`.

@@ -21,5 +21,8 @@ aoslos.register({
 `passes` blocks the page for up to a second or two on a point with a wide antenna range; call it sparingly.
 Object shapes are those of `web/data/snapshot.json` (see `ingest/snapshot.py`).
 
+A module's controls appear only in its mode: `MODULE_MODE` in `app.js` says which. The modes are in `MODES` there, each with the
+question it answers. A new module either belongs to one of those questions or needs a new one; there are no loose toggles.
+
 Rules: a module reads only files under `web/data/` or our own server; the browser never calls SatNOGS.
 Escape everything that comes from data with `api.esc`. Do not edit `app.js` or `index.html`.

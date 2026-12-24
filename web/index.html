@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aoslos</title>
+<title>Aoslos: what satellites are saying</title>
+<meta name="description" content="An open globe of satellites and volunteer ground stations, with what they hear: voice, Morse, packets, telemetry, pictures.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5' fill='%235ec8ff'/></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Widgets/widgets.css" integrity="sha384-ghEeMdcWWzRv/BPeUcX835vcKDGrxvROXisl/Btpv3GeekBUXTSPVcFJpI1Tcrgp" crossorigin="anonymous">
 <style>
   :root { --bg:#0b0f14; --panel:#121820ee; --line:#263241; --text:#dbe4ee; --dim:#8a99ab; --acc:#5ec8ff; }
@@ -42,44 +44,67 @@
   .toast.alert { border-left-color:#f87171; }
   #top { max-height:calc(100vh - 104px); overflow:auto; }
   .cesium-widget-credits { display:none !important; }
-  @media (max-width:760px) { #top { width:calc(100vw - 50px); } #info { top:auto; height:50vh; left:12px; width:auto; } }
+  #top h1 small { font-size:11.5px; font-weight:400; color:var(--dim); letter-spacing:0; margin-left:6px; }
+  #top h1 { margin-bottom:8px; }
+  #modes { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-top:8px; }
+  #modes button { padding:7px 4px; font-size:13px; }
+  #modes button[aria-current=true] { background:var(--acc); border-color:var(--acc); color:#06121c; font-weight:600; }
+  #modecard { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); }
+  #modetitle { margin:0 0 4px; font-size:15.5px; line-height:1.3; }
+  #top #modeaim { font-size:12.5px; margin:0 0 6px; }
+  #top #modedo { font-size:13px; color:var(--text); margin:0 0 6px; padding-left:8px; border-left:3px solid var(--acc); }
+  #top #counts { margin:6px 0 0; }
+  #mapbox { margin-top:10px; border-top:1px solid var(--line); padding-top:6px; font-size:12px; color:var(--dim); }
+  #mapbox summary { cursor:pointer; }
+  #mapbox select { margin-top:6px; }
+  [hidden] { display:none !important; }
+  #hint { left:50%; bottom:70px; transform:translateX(-50%); padding:8px 16px; font-size:14px; border-color:var(--acc); pointer-events:none; }
+  body[data-mode=sky] #globe { cursor:crosshair; }
+  @media (max-width:760px) {
+    #top { left:8px; right:8px; top:8px; width:auto; max-height:46vh; padding:8px 10px; }
+    #modes { display:flex; overflow-x:auto; } #modes button { flex:0 0 auto; padding:7px 12px; }
+    #info { top:auto; bottom:0; left:0; right:0; width:auto; max-width:none; height:48vh; border-radius:12px 12px 0 0; }
+    #foot { display:none; } #hint { bottom:20px; white-space:nowrap; } #toasts { left:12px; width:auto; }
+    body.panel #modecard, body.panel #mapbox { display:none; }
+  }
 </style>
 </head>
 <body>
 <div id="globe"></div>
 
 <div id="top" class="box">
-  <h1>AOSLOS</h1>
-  <p id="counts">Loading the open grid…</p>
-  <input id="q" type="search" placeholder="Search satellite, NORAD id, station…" autocomplete="off">
+  <h1>AOSLOS <small>an open ear on the sky</small></h1>
+  <input id="q" type="search" placeholder="Find a satellite or a station…" autocomplete="off">
   <div id="results"></div>
-  <div class="row">
-    <select id="svc" title="Radio service"><option value="">All services</option></select>
-    <select id="mode" title="Modulation"><option value="">All modes</option></select>
-  </div>
-  <div class="row">
+  <nav id="modes" aria-label="What do you want to do?"></nav>
+  <section id="modecard" aria-live="polite">
+    <h2 id="modetitle"></h2>
+    <p id="modeaim"></p>
+    <p id="modedo"></p>
+    <button id="locate" type="button" data-modes="sky">Use my location</button>
+    <div class="row" data-modes="explore">
+      <select id="svc" title="Radio service"><option value="">All services</option></select>
+      <select id="mode" title="Modulation"><option value="">All modes</option></select>
+    </div>
+    <div id="modules">
+      <label class="chk" data-modes="network"><input id="offline" type="checkbox"> Offline stations too</label>
+      <label class="chk" data-modes="network sky"><input id="websdr" type="checkbox"> Public web receivers, listen in the browser</label>
+      <label class="chk" data-modes="network"><input id="cover" type="checkbox"> How far each station hears (550 km orbit)</label>
+    </div>
+    <div id="modbuttons" class="row" style="flex-wrap:wrap"><button id="recent" type="button" data-modes="network">Recently heard</button></div>
+    <div id="legend"></div>
+    <p id="counts" data-modes="explore">Loading the open grid…</p>
+  </section>
+  <details id="mapbox"><summary>Map</summary>
     <select id="base" title="Map imagery">
-      <option value="s2">Map: Sentinel-2, detailed</option>
-      <option value="viirs">Map: yesterday's clouds (NASA)</option>
-      <option value="ne">Map: Natural Earth, simple</option>
+      <option value="s2">Sentinel-2, detailed</option>
+      <option value="viirs">Yesterday's clouds (NASA)</option>
+      <option value="ne">Natural Earth, simple</option>
     </select>
-    <button id="recent" type="button">Recently heard</button>
-  </div>
-  <label class="chk"><input id="offline" type="checkbox"> Show offline stations</label>
-  <label class="chk"><input id="websdr" type="checkbox" checked> Public web receivers (WebSDR, OpenWebRX, KiwiSDR)</label>
-  <label class="chk"><input id="cover" type="checkbox"> Station coverage for a 550 km orbit</label>
-  <label class="chk"><input id="shade" type="checkbox" checked> Day and night shading</label>
-  <div id="modules"></div>
-  <div id="modbuttons" class="row" style="flex-wrap:wrap"></div>
-  <p style="margin:8px 0 0">Click anywhere on the Earth to see what can be heard from there.</p>
-  <div id="legend">
-    <span class="dot" style="background:#5ec8ff"></span>satellite with an active transmitter<br>
-    <span class="dot" style="background:#56677a"></span>satellite, no active transmitter<br>
-    <span class="dot" style="background:#4ade80"></span>station online
-    <span class="dot" style="background:#facc15;margin-left:10px"></span>testing<br>
-    <span class="dot" style="background:#c084fc"></span>public web receiver, listen live in a browser
-  </div>
+    <label class="chk"><input id="shade" type="checkbox"> Day and night shading</label>
+  </details>
 </div>
+<div id="hint" class="box" hidden></div>
 
 <div id="info" class="box"><button id="close" title="Close">×</button><div id="body"></div></div>
 

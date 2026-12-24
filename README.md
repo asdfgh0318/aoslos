@@ -1,5 +1,9 @@
 # Aoslos
 
+**Open it: https://asdfgh0318.github.io/aoslos/**
+
+![Aoslos in Listen mode: messages from satellites on the right, the satellites and the stations that heard them on the globe](docs/screenshot.jpg)
+
 > **Working draft, 24 Dec 2026.** Where this file and `research/` disagree, `research/` governs. The name comes from AOS/LOS, acquisition and loss of signal: the moments a satellite rises above and sets below a station's horizon. (Local folder and early notes still say "OpenSpace", the first working name.)
 
 ## The main idea
@@ -7,6 +11,31 @@
 Volunteers around the world run radio ground stations (about 300 online at any moment, several thousand registered), and well over a thousand satellites transmit signals anyone may receive. Together they form a **grid**: an open communications and data constellation that nobody owns and anybody can join. Today that grid is hard to see and hard to use unless you are a radio amateur.
 
 This project makes the grid visible and usable for everyone, for free: one globe in the browser that shows what is in orbit, who on the ground can hear it, what it is sending, and lets you look and listen yourself. Open source, community run, built on top of existing open networks and not as a replacement for them.
+
+## What it is for: six questions
+
+The page answers one question at a time. Each mode says what it is for and what to do next, and shows only its own things.
+
+| Mode | Question |
+|---|---|
+| **Listen** | What are satellites saying? |
+| **My sky** | What can I hear from here? |
+| **Satellites** | What is up there, and what does it send? |
+| **Pictures** | What do satellites see? |
+| **Traffic** | Who is moving down here? |
+| **Network** | Who is listening, and where is a station missing? |
+
+## What we have caught so far
+
+From recordings of 22 and 23 December 2026, read by our own software, as first seen on 24 December:
+
+- **People talking through a satellite.** Several amateurs in contact through SO-50 on 23 December, with "73" (best regards) and "Merry Christmas". Two stations recorded the same contact and our transcripts agree in places. Many words are wrong.
+- **LASARsat** (Czech) in Morse: `DE OK0LSR = 73 FROM LASARSAT`.
+- **KKS-1** (Japanese), badly garbled but readable: "HELLO THIS IS KKS-1".
+- **KOSEN-1, SEEDS II, CUTE-1.7, XI-IV and XI-V**: names, callsigns and rows of sensor values in Morse. XI-IV was launched in 2003 and still sends its web address.
+- **SATURN and LAPAN-A2**: telemetry and status in data packets.
+- **Meteor-M weather pictures** from volunteers' antennas, placed on the globe.
+- Calls for help: none.
 
 ## Concepts
 
@@ -42,17 +71,18 @@ This project makes the grid visible and usable for everyone, for free: one globe
 
 - Research done and fact-checked: start with `research/00-synthesis.md`, details in `research/01`-`07`, raw evidence in `research/evidence/`. Claims are tagged verified, secondary or unconfirmed.
 - Related work: `confinia/overwatch` (AGPL) already shows 23 decodable satellites and their receiving stations on a globe. We add the full catalogue, live listening, weather and messages, and want to cooperate, not compete.
-- Works locally, not hosted anywhere yet: the globe and catalogue, orbits, footprints, passes for any clicked point, recent receptions, three map layers, public web receivers (WebSDR, OpenWebRX, KiwiSDR).
+- Public since 24 December 2026, refreshed from a laptop when it is on mains power: the globe and catalogue, orbits, footprints, passes for any clicked point, recent receptions, three map layers, public web receivers (WebSDR, OpenWebRX, KiwiSDR).
 - Built on 23 Dec 2026, each with tests and a document that says how well it works:
 
 | Part | State | Document |
 |---|---|---|
-| Communications feed | real events from SatNOGS recordings of the last days, minutes to hours after the pass; what people said is not published | `docs/pipeline.md`, `docs/comms-page.md` |
+| Communications feed | real events from SatNOGS recordings of the last days, minutes to hours after the pass. The public page shows what people said for 7 days, marked as uncertain; the repository never holds it | `docs/pipeline.md`, `docs/comms-page.md` |
 | Morse | good on strong beacons: 6 of 8 real satellite recordings confirmed | `docs/morse.md` |
 | Speech | Cohere Transcribe 2.0 Nano, runs locally; partly wrong on real satellite audio, always marked uncertain | `docs/speech.md` |
 | Activity detector | finds and classifies transmissions, also live | `docs/activity.md` |
 | Packets, callsigns, calls for help | text packets parsed; help phrases in several languages, tested on phrases, never on a real call | `docs/packets.md` |
-| Live server | works on replayed recordings; **no live radio is connected yet** | `docs/live.md`, `docs/node-agent.md` |
+| Live server | works on replayed recordings; **no live radio is connected yet** | `docs/live.md` |
+| Station agent | tunes an RTL-SDR, corrects Doppler, sends the audio; a simulated SO-50 pass came back as text 5 to 9 s later. **Not tried on a real radio** | `docs/node-agent.md`, `node/` |
 | Telemetry | named values for 7 of 30 satellites tried | `docs/telemetry.md` |
 | Pictures | Meteor-M images placed on the globe, about 10 to 40 km off; SSTV decoder tested on synthetic audio | `docs/images.md` |
 | Radiosondes, aircraft, Baltic ships | snapshots from open feeds | `docs/nav.md` |
@@ -61,6 +91,7 @@ This project makes the grid visible and usable for everyone, for free: one globe
 | Meshtastic | message bridge tested without a radio; the map shows only nodes whose owners ask | `docs/mesh.md` |
 | Interpreters | what we can read per satellite, and the gaps: 13% of active transmitters have an interpreter | `docs/interpreters.md` |
 
+- The public page leaves out the list of web receivers, because its source states no terms of reuse.
 - What needs a person: listen to the voice recordings and correct the transcripts, and ask the owners of live receivers. `PLAN.md` is the work queue.
 - Open decisions are listed at the end of the synthesis. The original brief is in `1.md`.
 

@@ -223,7 +223,8 @@ def interpret(rec: dict, obs: dict, tools, report: dict, budget: list[int], cach
         snr = snr if isinstance(snr, (int, float)) and math.isfinite(snr) else None
         # single letters are a spelled callsign in speech, but only broken characters in Morse
         return {"start": start, "end": end, "kind": kind, "text": text, "lang": lang, "conf": conf,
-                "callsigns": list(extract(src, spelled=kind == "voice")) if extract and src else [],
+                # three characters out of speech are a fragment ("whiskey one fox") more often than a callsign
+                "callsigns": [c for c in extract(src, spelled=kind == "voice") if kind != "voice" or len(c) > 3] if extract and src else [],
                 "help": bool(flag["flag"]), "help_terms": list(flag["terms"]) if flag["flag"] else [], "snr_db": snr, **extra}
 
     segs = run("activity", "--tx-mode", rec["mode"]) or []

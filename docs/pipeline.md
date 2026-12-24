@@ -55,7 +55,8 @@ Nothing was missing or broken in this run. Rules the pipeline adds:
 - **Speech is always marked `"uncertain": true`**, whatever its confidence.
 - **If an interpreter fails**, the finished feed stays as it is and the partial result goes to `comms.incomplete.json`.
 
-**What is published.** `web/data/comms.json` stays on this machine (git-ignored). The repo and the public page get
+**What is published.** The public page carries the full `comms.json`, including what people said, for 7 days (Adam, 24 Dec 2026);
+`tools/publish.sh` replaces the whole site each time, so nothing stays in the git history. The repo itself gets only
 `comms.sample.json`, made with `--public`: the same real events, without bare carriers, and without the text and callsigns of speech,
 of Morse on voice and packet repeaters, and of every packet that is not known to be a satellite's own beacon.
 
