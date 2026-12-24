@@ -71,7 +71,7 @@ From recordings of 22 and 23 December 2026, read by our own software, as first s
 
 - Research done and fact-checked: start with `research/00-synthesis.md`, details in `research/01`-`07`, raw evidence in `research/evidence/`. Claims are tagged verified, secondary or unconfirmed.
 - Related work: `confinia/overwatch` (AGPL) already shows 23 decodable satellites and their receiving stations on a globe. We add the full catalogue, live listening, weather and messages, and want to cooperate, not compete.
-- Public since 24 December 2026, refreshed from a laptop when it is on mains power: the globe and catalogue, orbits, footprints, passes for any clicked point, recent receptions, three map layers, public web receivers (WebSDR, OpenWebRX, KiwiSDR).
+- Public since 24 December 2026, refreshed by hand for now: the globe and catalogue, orbits, footprints, passes for any clicked point, recent receptions, three map layers, public web receivers (WebSDR, OpenWebRX, KiwiSDR).
 - Built on 23 Dec 2026, each with tests and a document that says how well it works:
 
 | Part | State | Document |

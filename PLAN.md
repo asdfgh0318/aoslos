@@ -14,7 +14,7 @@ Done when all of these are true:
 4. **Honest.** Every text says how sure it is, and there is a measured error rate for speech.
 5. **Open.** A stranger can set up a station with the instructions, and stop it at any time.
 
-State on 24 December 2026: 1 built, not tried on strangers; 2 works while Adam's laptop is on mains power; 3 works on a simulated pass; 4 marks exist, no error rate; 5 agent written, no instructions tried by anyone else.
+State on 24 December 2026: 1 built, not tried on strangers; 2 the round is written (`tools/update.sh publish`) but not on a timer; 3 works on a simulated pass; 4 marks exist, no error rate; 5 agent written, no instructions tried by anyone else.
 
 ## Guiding requirement (Adam, 22 Dec 2026)
 
