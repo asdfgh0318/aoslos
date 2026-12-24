@@ -360,7 +360,7 @@ def build(index: list[dict], observations: dict, snapshot: dict, budget: int = 0
             events.append({
                 "id": eid if used[eid] == 1 else f"{eid}-{used[eid]}", "time": iso(t0 + timedelta(seconds=start)), "duration_s": round(end - start, 1),
                 "kind": e.pop("kind"), "sat": sat["id"] if sat else "", "norad": rec["norad"], "sat_name": sat["name"] if sat else rec["sat"],
-                "station": obs["ground_station"], "station_name": obs.get("station_name") or rec["station"],
+                "station": obs["ground_station"], "station_name": CONTACT.sub("(contact withheld)", obs.get("station_name") or rec["station"]),
                 "freq": rec["freq"], "mode": rec["mode"], **e, "live": False,
                 "source": f"https://network.satnogs.org/observations/{rec['id']}/", "offset_s": round(start, 1)})
         print(f"{rec['id']} {rec['mode']:4} {rec['sat'][:18]:18} {len(bare)} events, {sum(bool(e['text']) for e in bare)} with text", file=sys.stderr)

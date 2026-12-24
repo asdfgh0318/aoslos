@@ -111,7 +111,7 @@ def main():
             continue
         stations.append({
             "id": g["id"],
-            "name": g["name"],
+            "name": f"station {g['id']}" if "@" in g["name"] else g["name"],     # one is named after an e-mail address
             "lat": round(g["lat"], 2),            # often somebody's home: about 1 km is enough here
             "lng": round(g["lng"], 2),
             "alt": g["altitude"] or 0,
