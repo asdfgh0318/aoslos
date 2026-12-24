@@ -16,7 +16,7 @@ const launch = (gl = SWIFTSHADER) => p.launch({ executablePath: CHROMIUM, headle
 
 /* A loaded page. modules:false answers 404 for web/modules/*, so that only app.js is under test.
    page.errs collects page errors, console errors and Cesium render errors; page.requests every URL. */
-async function open(browser, { hash = '#mode=explore', modules = false } = {}) {
+async function open(browser, { hash = '#mode=explore', modules = false, without = null } = {}) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
   await page.setViewport({ width: 1400, height: 850 });
@@ -28,9 +28,9 @@ async function open(browser, { hash = '#mode=explore', modules = false } = {}) {
   });
   page.on('request', (r) => page.requests.push(r.url()));
   page.on('response', (r) => page.responses.push({ url: r.url(), status: r.status() }));
-  if (!modules) {
+  if (!modules || without) { // without: a pattern of files this site does not have
     await page.setRequestInterception(true);
-    page.on('request', (r) => (/\/modules\/[\w-]+\.js(\?|$)/.test(r.url()) ? r.respond({ status: 404, body: '' }) : r.continue()));
+    page.on('request', (r) => ((!modules && /\/modules\/[\w-]+\.js(\?|$)/.test(r.url())) || (without && without.test(r.url())) ? r.respond({ status: 404, body: '' }) : r.continue()));
   }
   await page.goto(BASE + hash, { waitUntil: 'domcontentloaded', timeout: 90000 });
   await page.waitForFunction(() => /satellites shown/.test(document.getElementById('counts').textContent), { timeout: 90000 });

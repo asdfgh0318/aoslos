@@ -191,7 +191,8 @@ function applyFilter() {
   }
   const ground = mode === 'sky' || mode === 'explore' || mode === 'network' || pick === 'sat';
   for (const st of stations) st.point.show = st === item || (h && h.station.has(String(st.id))) || (ground && (st.status !== 'Offline' || (mode === 'network' && filter.offline)));
-  receiverPoints.show = $('websdr').checked && !$('websdr').closest('label').hidden;
+  const rx = $('websdr'); // gone when this site does not carry the receiver list
+  receiverPoints.show = !!rx && rx.checked && !rx.closest('label').hidden;
   names(h);
   const online = stations.filter((g) => g.status === 'Online').length;
   $('counts').textContent = `${shown} of ${sats.filter((s) => s.rec).length} satellites shown · ${online} stations online of ${stations.length} registered`

@@ -44,6 +44,13 @@ const state = (page) => page.evaluate(() => {
       check(s.mode === mode && s.info, `link ${hash} opens in ${mode}`, s.mode);
       await page.done();
     }
+    // the public site has no receiver list
+    page = await L.open(b, { hash: '', modules: true, without: /receivers\.json/ });
+    await page.waitForFunction(() => document.getElementById('comms-feed'), { timeout: 60000 }).catch(() => {});
+    await page.click('#modes [data-key=network]'); await sleep(1500);
+    s = await state(page);
+    check(s.stations > 0 && !page.errs.filter((e) => !/WebSocket/.test(e)).length, 'works without the receiver list', page.errs);
+    await page.done();
   } finally { await b.close(); }
   L.finish();
 })().catch((e) => { console.log('FAIL', e.message); process.exit(1); });
